@@ -13,11 +13,11 @@ The list of tools to block lives in one place: `set_blocked_in_connector_setting
 ## 1. Install collective from the one repository, auto-update on (4 min)
 
 1. In Claude (desktop app or claude.ai), open **Customize > Plugins > Add**, and add the marketplace from GitHub: the collective repository. Cowork asks to connect GitHub and install the Claude GitHub App on that repository; accept for that repository only.
-2. Install **collective**. If they are B2B accounts or on the learning and experience team, also install **collective-roles**.
+2. Install **collective** first. Then the directors for their role, from `roles` in `policy.json`: everyone gets **collective-catch-up** and **collective-drafting**; B2B accounts add **collective-accounts**; the learning and experience team add **collective-programs-mentors**. In chat and Cowork, install collective before any director: whether they install it for you is not documented. Directors can be turned off and on later under **Customize > Plugins**.
 3. Turn on automatic updates for the marketplace, so the weekly release reaches them. Cowork and chat: open the marketplace under **Customize > Plugins** and turn on **Sync automatically**.
 4. Never install from a zip for the pilot: a zip never updates.
 
-Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective@collective-agent`. Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It is off by default for private marketplaces. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, collective asks them to sync when their copy is more than 14 days older than `released`.
+Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective-<director>@collective-agent` for each director (core comes with it). Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It is off by default for private marketplaces. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, collective asks them to sync when their copy is more than 14 days older than `released`.
 
 ## 2. Connect their own accounts (3 min)
 

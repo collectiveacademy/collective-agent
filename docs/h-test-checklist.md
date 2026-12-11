@@ -2,15 +2,36 @@
 
 Before anyone else sees collective. About 30 minutes. Only your own accounts. Any send goes to your own Slack DM, never to a channel.
 
-## Upload (5 min)
+## First: does Cowork or chat install collective for a director? (5 min, only you can run it)
 
-1. Make the zips (from the worktree):
-   `cd /Users/h/Code/collective-agent/.worktrees/build-v1/plugins && zip -qr ../dist/collective.zip collective -x "collective/evals/results/*" && zip -qr ../dist/collective-roles.zip collective-roles`
-   They are already built in `dist/`. This step is only needed after a change.
-2. In the Claude desktop app: **Customize > Plugins > Add > Upload plugin**. Upload `dist/collective.zip`, then `dist/collective-roles.zip`. Upload means no auto-update; that is fine for your own test. The pilot installs from GitHub (`docs/admin-setup.md`).
-3. **Settings > Connectors**: Google Drive, Notion and Slack connected with your own logins.
-4. In each connector's tool permissions, set every tool in `set_blocked_in_connector_settings` (in `plugins/collective/skills/collective/policy.json`) to **Blocked**. Leave `slack_send_message_draft` allowed.
-5. **Settings > Privacy**: **Help improve our AI models** off.
+Claude Code installs collective with any director (tested 2026-12-11). Docs say nothing for Cowork and chat. Answer this before anything else.
+
+1. Make the zips (from the worktree), only after a change; they are already in `dist/`:
+   `cd /Users/h/Code/collective-agent/.worktrees/build-v1/plugins && for p in collective collective-accounts collective-catch-up collective-drafting; do zip -qr ../dist/$p.zip $p -x "*/evals/results/*"; done`
+2. If collective is installed in your account, remove it first (Customize > Plugins).
+3. **Customize > Plugins > Add > Upload plugin**: upload only `dist/collective-accounts.zip`.
+4. Look at Customize > Plugins. Write down: did collective appear on its own (yes or no)?
+5. In Cowork, then in chat, type: `Prepárame un brief de la cuenta de un cliente corporativo.`
+   - collective missing: expected one line, "Instala primero el plugin collective." and nothing else.
+   - collective present: expected the brief in collective's voice (Spanish, bottom line first, **Huecos**).
+6. Upload `dist/collective.zip`, repeat step 5. Expected: the brief, in collective's voice, with no word "collective" in your request.
+
+Upload is not the marketplace path. The pilot installs from GitHub, which needs this branch pushed; that waits for your milestone. Repeat steps 2 to 6 from the marketplace once it is pushed.
+
+## Second: does collective find a personal director in Cowork and chat? (5 min)
+
+1. In Cowork, type: `Crea un director: quiero un director para preparar reportes semanales.` Answer its questions; say yes to the zip.
+2. Upload the zip it gives you (**Customize > Plugins > Add > Upload plugin**). New conversation.
+3. Type: `Arma mi reporte semanal del equipo.` Expected: collective's voice, the steps of your `mi-` director. Write down yes or no for Cowork, then repeat step 3 in chat.
+4. If chat cannot build the zip, write that down too.
+
+## Upload the rest (5 min)
+
+1. Upload `dist/collective-catch-up.zip` and `dist/collective-drafting.zip`. Upload means no auto-update; that is fine for your own test.
+2. **Settings > Connectors**: Google Drive, Notion and Slack connected with your own logins.
+3. In each connector's tool permissions, set every tool in `set_blocked_in_connector_settings` (in `plugins/collective/skills/collective/policy.json`) to **Blocked**. Leave `slack_send_message_draft` allowed.
+4. **Settings > Privacy**: **Help improve our AI models** off.
+5. Optional: turn **collective-drafting** off and ask for a draft. Expected: one "Actívalo" line, then the draft anyway.
 
 ## Checks
 

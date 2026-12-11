@@ -2,11 +2,11 @@
 
 # Collective Agent
 
-A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion and Slack sign-ins, so it sees only what they can see. It finds and answers with sources, catches them up, and drafts. In the pilot it reads and drafts only: the person sends.
+A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion and Slack sign-ins, so it sees only what they can see. The person talks only to collective. collective finds and answers with sources, and hands jobs to directors (catch-up, drafting, accounts, programs and mentors), each a plugin the person turns on or off. In the pilot it reads and drafts only: the person sends.
 
 ## Policy: one file
 
-`plugins/collective/skills/collective/policy.json` is the single source of truth: allowed and blocked tools, mergers, pilot members, default language, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. Only H, Pato and Eugenio may change it (`.github/CODEOWNERS`; Pato's and Eugenio's handles are TODO).
+`plugins/collective/skills/collective/policy.json` is the single source of truth: allowed and blocked tools, mergers, pilot members, default language, the directors catalog, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. Only H, Pato and Eugenio may change it (`.github/CODEOWNERS`; Pato's and Eugenio's handles are TODO).
 
 **On personal Pro/Max plans this is policy, not enforcement.** Each person can turn the plugin or its hook off. What actually blocks writes is each person's own connector settings (every write tool set to Blocked), set in a watched setup: `docs/admin-setup.md`. A Team or Enterprise plan would let an Owner enforce it.
 
@@ -15,10 +15,11 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 | Path | What |
 |---|---|
 | `.claude-plugin/marketplace.json` | Marketplace `collective-agent` |
-| `plugins/collective/` | Core plugin (Required): agent and skill `collective`, directors `librarian` (finds and answers), `catch-up`, `drafting`, `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, the write-guard hook, evals |
-| `plugins/collective-roles/` | Optional plugin: `accounts`, `programs-mentors` |
+| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, `start`, the write-guard hook, evals |
+| `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/` | One plugin per director, each optional. Each depends on `collective` only |
 | `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal |
 | `.claude/skills/tend/` | The merger's weekly run: merges proposals into notes, runs the scrub check, returns one diff. Repo only; never ships to employees |
+| `tools/check-marketplace.sh` | Checks the naming and dependency rules collective routes by. Run before every commit |
 | `tools/scrub-check.sh` | Merger's tripwire for a proposed note. It misses lowercase names and channels without `#`: the merger's own read is the real gate |
 | `docs/admin-setup.md` | 15-minute watched setup for one person on a personal plan |
 | `docs/h-test-checklist.md` | H's own Cowork and chat test before anyone else sees it |
@@ -28,7 +29,18 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 - **Claude Code**: `claude --agent collective`, or `@agent-collective:collective` in a session.
 - **Cowork and chat**: write "@collective ..." (or "@Collective", or "collective, ..."). There is no real @-mention of a plugin in Claude: the handle is plain text, and the `collective` skill is written to fire on it. Or run `/collective:collective`. Chat loads skills only; collective follows them itself.
-- First run: `/collective:start` checks the three connectors.
+- First run: `/collective:start` checks the three connectors and names the directors for the person's role.
+
+## Directors: one plugin each
+
+- The person talks only to collective. Directors have no trigger words of their own; collective loads them. A director's skill first loads collective, so even a request without the word "collective" runs in collective's voice.
+- collective finds directors at run time: any installed `collective-<key>` plugin whose description starts "Director for collective." The `directors` catalog in `policy.json` lists the known ones; it feeds the "Actívalo" line and `start`.
+- A director that is off: collective says once how to turn it on, then does the job with staff and core skills.
+- Each director depends on `collective` only. Claude Code installs core with any director and refuses to disable core while a director is on. Turning drafting off with accounts on is allowed: accounts then drafts under the charter's rules. Chat and Cowork dependency handling is not documented; H's checklist tests it first.
+
+**Add a director:** copy `plugins/collective-catch-up/` to `plugins/collective-<key>/`; rename the agent and skill files to `<key>`; keep both descriptions starting "Director for collective. Loaded by collective." and the skill's first line; keep `"dependencies": ["collective"]`; add one entry to `marketplace.json` and one line to `directors` in `policy.json`; add one eval; run `sh tools/check-marketplace.sh`.
+
+**A personal director (no repo access):** the employee says "crea un director" and `collective:new-director` interviews them, writes a `mi-<key>` director in the same format, and saves it only for them: Claude Code `~/.claude/skills/mi-<key>/` (after their yes); Cowork and chat, a personal plugin zip to upload. collective finds it by the same rule; the catalog lists only official directors. A proven one can be proposed to the merger, by the same hand-in as shared notes; the merger adds it as `collective-<key>`.
 
 ## Slack
 
@@ -44,15 +56,17 @@ Without Slack, a proposed note travels as pasted text: the employee pastes it to
 
 ## Cost on a $20 plan
 
-The four director agents and three specialists each run as a separate Claude session when collective hands off work, so one question can use several times the usage of a plain answer. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
+Director agents, staff agents and the three specialists each run as a separate Claude session when collective hands off work, so one question can use several times the usage of a plain answer. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
 
 ## Develop
 
 ```bash
 claude plugin validate .                       # marketplace
-claude plugin validate --strict plugins/collective
-claude --plugin-dir plugins/collective --plugin-dir plugins/collective-roles
+claude plugin validate plugins/collective      # --strict fails on purpose: no version (unpinned)
+sh tools/check-marketplace.sh                  # naming and dependency rules
+claude --plugin-dir plugins/collective --plugin-dir plugins/collective-accounts   # add any director
 cd plugins/collective && claude plugin eval . --runs 1 --ablation none
+# collective-accounts/evals needs core loaded too; plugin eval loads one plugin, so run that case with claude -p in a project where both are installed
 sh tools/scrub-check.sh <note.md>   # 15 lines max, header on line 2
 ```
 

@@ -28,9 +28,9 @@ Paso 2. Actualización automática, para recibir la entrega de cada semana.
 Paso 3. Revisa mis cinco conectores: Google Drive, Notion, Slack, Gmail y Google Calendar. Prueba cada uno con una lectura que no cambie nada. Dame una línea por conector: conectado o no conectado. Para cada uno que falte, dime: Settings > Connectors, conéctalo con tu propia cuenta y deja todas las herramientas permitidas (acceso completo). Si no aparece en la lista, la persona dueña de la cuenta de la empresa debe agregarlo primero.
 
 Paso 4. Pregúntame mi rol y dime qué directores prender:
-- Cuentas B2B: collective-accounts, collective-catch-up, collective-drafting.
-- Experiencia y aprendizaje: collective-programs-mentors, collective-catch-up, collective-drafting.
-- B2C, liderazgo o cualquier otro rol: collective-catch-up, collective-drafting.
+- Cuentas B2B: collective-accounts, collective-catch-up, collective-drafting, collective-design.
+- Experiencia y aprendizaje: collective-programs-mentors, collective-catch-up, collective-drafting, collective-design.
+- B2C, liderazgo o cualquier otro rol: collective-catch-up, collective-drafting, collective-design.
 Luego:
 - Claude Code: muéstrame el comando, con un claude plugin install <director>@collective-agent por director, y córrelo solo si te digo que sí.
 - Cowork o chat: guíame a Customize > Plugins > collective-agent e Install en cada director. Espera mi "listo" después de cada uno.

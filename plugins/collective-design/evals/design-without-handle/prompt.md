@@ -1,0 +1,7 @@
+---
+max_turns: 12
+allowed_tools: [Skill, Read, Write]
+tags: [routing, director]
+---
+
+Dibújame un diagrama de cómo pasa una solicitud de un cliente B2B desde el primer correo hasta la propuesta firmada.

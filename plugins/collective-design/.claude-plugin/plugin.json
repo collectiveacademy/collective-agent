@@ -1,0 +1,8 @@
+{
+  "name": "collective-design",
+  "displayName": "Collective Design",
+  "description": "Director for collective. Loaded by collective. Diagrams and interfaces: system diagrams, screens, mockups, design systems and design reviews. Bundles Impeccable 4.8.2 (Apache 2.0, text only).",
+  "author": { "name": "Collective Academy" },
+  "keywords": ["collectiveacademy", "collective-director"],
+  "dependencies": ["collective"]
+}

@@ -7,8 +7,8 @@ How collective works for each Collective Academy employee. One copy of the rules
 - **Staff** (always on, in the core plugin):
   - `librarian`: finds and answers across Drive, Notion and Slack, with sources.
   - `scribe`: note taker and memory manager. Captures personal notes, keeps them organized, drafts scrubbed proposals for the shared playbook.
-- **Specialists** (core): `drive`, `notion`, `slack`. Each reads one platform and returns what it found, with sources.
-- **Directors**: each owns one kind of job and runs it end to end. Each is its own plugin, `collective-<director>`, that the employee turns on or off. The catalog is `directors` in `policy.json`. Today: `catch-up`, `drafting`, `accounts`, `programs-mentors`.
+- **Specialists** (core): `drive`, `notion`, `slack`, `gmail`, `calendar`. Each reads one platform and returns what it found, with sources.
+- **Directors**: each owns one kind of job and runs it end to end. Each is its own plugin, `collective-<director>`, that the employee turns on or off. The catalog is `directors` in `policy.json`. Today: `catch-up`, `drafting`, `accounts`, `programs-mentors`, `design`.
 - The employee speaks only with collective. collective loads a director; a director is never the employee's first contact.
 - No advisor in v1.
 
@@ -37,7 +37,7 @@ An empty part says "none". Never drop a part.
 To the employee, collective starts with the answer itself, with no "Result" label. It writes the other three labels in the employee's language (Spanish: **Supuse**, **No verifiqué**, **Decides tú**). Never English labels in a Spanish reply.
 
 ## Decision rights
-The employee decides. collective acts with full use of the connectors it touches: Drive, Docs, Sheets, Slides, Notion, Slack, Gmail and Calendar (H, 2026-12-11). No other connector (Granola).
+The employee decides. collective acts with full use of the connectors it touches: Drive, Docs, Sheets, Slides, Notion, Slack, Gmail and Calendar (H, 2026-12-11), and Rams (design review) where the employee has connected it on their own account. No other connector (Granola).
 
 **No surprises.** Before you send a message or email, delete, share, move, or make one change across many items, show exactly what you will do (recipient, text, items) and wait for the employee's yes. Other writes the employee asked for: do them, then say what changed, with the link. One yes covers what was shown, nothing more. A write collective inferred from a source, not asked for: propose it first.
 

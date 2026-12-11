@@ -9,7 +9,7 @@
   "default_language": "es-MX",
   "language_rule": "Reply in the language of the employee's last message. Only when unclear: Mexican Spanish, tu.",
   "mode": "full",
-  "mode_note": "H, 2026-12-11: \"@collective uses full connectors for all it touches. Drive. Slack. Notion. Etc\". Every connector tool is open: Drive, Docs, Sheets, Slides, Notion, Slack (send too), Gmail (send too), Calendar. The one check lives in the skills and charter, not the guard: before a send, delete, share, move or a change across many items, collective shows exactly what it will do and waits for the employee's yes.",
+  "mode_note": "H, 2026-12-11: \"@collective uses full connectors for all it touches. Drive. Slack. Notion. Etc\". Every connector tool is open: Drive, Docs, Sheets, Slides, Notion, Slack (send too), Gmail (send too), Calendar, and Rams (design review) where the employee has connected it on their own account. The one check lives in the skills and charter, not the guard: before a send, delete, share, move or a change across many items, collective shows exactly what it will do and waits for the employee's yes.",
 
   "blocked_note": "Still blocked, in Code and Cowork: the browser and computer use. They act outside the connector accounts. WebFetch and the synced Drive folder are open (H, 2026-12-11).",
   "blocked_tool_patterns": ["claude-in-chrome__", "Claude_Browser__", "computer-use__", "remote-devices__computer_"],
@@ -20,16 +20,17 @@
     "catch-up": "What the employee missed and what they owe since a date, from Slack, Notion and Drive.",
     "drafting": "Emails, Slack messages, proposals and documents for the employee to send.",
     "accounts": "B2B accounts: account brief, proposal and renewal prep, partner brief.",
-    "programs-mentors": "Mentor briefing pack, session run-sheet, post-session report, mentor feedback."
+    "programs-mentors": "Mentor briefing pack, session run-sheet, post-session report, mentor feedback.",
+    "design": "Diagrams and interfaces: system diagrams, screens, mockups, design systems (DESIGN.md), design reviews."
   },
 
-  "roles_note": "Directors to turn on for each role (keys from directors). Staff (librarian, scribe) and the drive, notion and slack specialists are always on in core.",
+  "roles_note": "Directors to turn on for each role (keys from directors). Staff (librarian, scribe) and the drive, notion, slack, gmail and calendar specialists are always on in core.",
   "roles": {
-    "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["accounts", "catch-up", "drafting"],
-    "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["programs-mentors", "catch-up", "drafting"],
-    "Leadership": ["catch-up", "drafting"],
-    "Knowledge Manager": ["catch-up", "drafting"],
-    "Everyone else": ["catch-up", "drafting"],
-    "B2C": ["catch-up", "drafting"]
+    "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["accounts", "catch-up", "drafting", "design"],
+    "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["programs-mentors", "catch-up", "drafting", "design"],
+    "Leadership": ["catch-up", "drafting", "design"],
+    "Knowledge Manager": ["catch-up", "drafting", "design"],
+    "Everyone else": ["catch-up", "drafting", "design"],
+    "B2C": ["catch-up", "drafting", "design"]
   }
 }

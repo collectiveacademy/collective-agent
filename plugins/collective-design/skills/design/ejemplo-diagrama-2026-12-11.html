@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- Ejemplo de calidad de collective-design, fechado 2026-12-11. No muestra la arquitectura actual. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo funciona @collective</title>
+<style>
+html{background:#F4F3EF;} body{margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#141414;font-kerning:normal}
+.w{max-width:1280px;margin:0 auto} svg{display:block;width:100%;height:auto}
+.m{display:none;padding:24px 20px 40px;max-width:560px} .m h1{font-size:28px;margin:0 0 6px} .s{color:#55554F;font-size:14px;margin:0 0 20px}
+.m h2{font-size:15px;border-top:1px solid #141414;padding-top:10px;margin:22px 0 8px} .m ul,.m ol{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.m li{margin-bottom:4px} .a{border-left:4px solid #E8492F;padding-left:8px;margin-left:-12px;list-style-position:inside}
+.g{border-top:3px solid #E8492F;padding-top:8px;font-size:15px;margin-top:22px} code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@media (max-width:760px){.w{display:none} .m{display:block}}
+</style></head><body><div class="w"><svg id="d" viewBox="0 0 1280 1190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t dsc" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif">
+<title id="t">Cómo funciona @collective</title>
+<desc id="dsc">Diagrama en capas: distribución, plugins, agentes, conectores y datos, gobierno, y el flujo de información en siete pasos.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+</defs>
+<rect width="1280" height="1190" fill="#F4F3EF"/>
+<text x="64" y="70" font-size="40" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Cómo funciona @collective</text>
+<text x="64" y="98" font-size="14" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Un Chief of Staff para cada persona de Collective Academy: qué lo compone y cómo viaja la información.</text>
+<text x="1216" y="70" font-size="13" font-weight="700" fill="#141414" text-anchor="end" letter-spacing="0">2026-12-11</text>
+<text x="1216" y="98" font-size="12" font-weight="400" fill="#55554F" text-anchor="end" letter-spacing="0">Estado: build/v1 = main (73d2600)</text>
+<line x1="64" y1="130" x2="1216" y2="130" stroke="#141414" stroke-width="1"/>
+<text x="64" y="152" font-size="12" font-weight="700" fill="#55554F" text-anchor="start" letter-spacing="1.5">A</text>
+<text x="86" y="152" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Distribución</text>
+<text x="64" y="170" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Cómo llega a cada</text>
+<text x="64" y="184" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">persona.</text>
+<rect x="232" y="144" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="244" y="166" font-size="13" font-weight="700" font-family="inherit" fill="#141414">GitHub</text>
+<text x="244" y="182" font-size="12" fill="#55554F">collectiveacademy/</text>
+<text x="244" y="196" font-size="12" fill="#55554F">collective-agent (privado)</text>
+<rect x="433" y="144" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="445" y="166" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Marketplace</text>
+<text x="445" y="182" font-size="12" fill="#55554F">collective-agent</text>
+<text x="445" y="196" font-size="12" fill="#55554F">5 plugins</text>
+<rect x="634" y="144" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="646" y="166" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Se instala en</text>
+<text x="646" y="182" font-size="12" fill="#55554F">Claude Code, Cowork</text>
+<text x="646" y="196" font-size="12" fill="#55554F">o chat (claude.ai)</text>
+<rect x="835" y="144" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="166" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Plan de Claude</text>
+<text x="847" y="182" font-size="12" fill="#55554F">Pro o Max de cada</text>
+<text x="847" y="196" font-size="12" fill="#55554F">persona. Sin servidor.</text>
+<rect x="1036" y="144" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="1048" y="166" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Actualización</text>
+<text x="1048" y="182" font-size="12" fill="#55554F">Entrega semanal;</text>
+<text x="1048" y="196" font-size="12" fill="#55554F">Sync automático</text>
+<line x1="412" y1="176.0" x2="433" y2="176.0" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="613" y1="176.0" x2="634" y2="176.0" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="814" y1="176.0" x2="835" y2="176.0" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="1015" y1="176.0" x2="1036" y2="176.0" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="64" y1="228" x2="1216" y2="228" stroke="#141414" stroke-width="1"/>
+<text x="64" y="250" font-size="12" font-weight="700" fill="#55554F" text-anchor="start" letter-spacing="1.5">B</text>
+<text x="86" y="250" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Plugins</text>
+<text x="64" y="268" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Cada director es un</text>
+<text x="64" y="282" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">plugin que se prende</text>
+<text x="64" y="296" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">y se apaga.</text>
+<rect x="232" y="242" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1.5"/>
+<text x="244" y="264" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">collective</text>
+<text x="244" y="280" font-size="12" fill="#55554F">Plugin núcleo,</text>
+<text x="244" y="294" font-size="12" fill="#55554F">obligatorio</text>
+<rect x="433" y="242" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="445" y="264" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">catch-up</text>
+<text x="445" y="280" font-size="12" fill="#55554F">Plugin director,</text>
+<text x="445" y="294" font-size="12" fill="#55554F">opcional</text>
+<rect x="634" y="242" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="646" y="264" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">drafting</text>
+<text x="646" y="280" font-size="12" fill="#55554F">Plugin director,</text>
+<text x="646" y="294" font-size="12" fill="#55554F">opcional</text>
+<rect x="835" y="242" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="264" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">accounts</text>
+<text x="847" y="280" font-size="12" fill="#55554F">Plugin director,</text>
+<text x="847" y="294" font-size="12" fill="#55554F">opcional</text>
+<rect x="1036" y="242" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="1048" y="264" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">programs-mentors</text>
+<text x="1048" y="280" font-size="12" fill="#55554F">Plugin director,</text>
+<text x="1048" y="294" font-size="12" fill="#55554F">opcional</text>
+<text x="232" y="322" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Cada director es collective-&lt;key&gt; y depende de collective. Director personal mi-&lt;key&gt;: lo crea new-director y queda solo para esa persona.</text>
+<line x1="64" y1="346" x2="1216" y2="346" stroke="#141414" stroke-width="1"/>
+<text x="64" y="368" font-size="12" font-weight="700" fill="#55554F" text-anchor="start" letter-spacing="1.5">C</text>
+<text x="86" y="368" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Agentes</text>
+<text x="64" y="386" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Lo que corre en la</text>
+<text x="64" y="400" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">sesión. La persona habla</text>
+<text x="64" y="414" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">solo con @collective.</text>
+<rect x="232" y="360" width="180" height="76" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="244" y="382" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Persona</text>
+<text x="244" y="398" font-size="12" fill="#55554F">Escribe &quot;@collective ...&quot;</text>
+<text x="244" y="412" font-size="12" fill="#55554F">en español o inglés</text>
+<rect x="433" y="360" width="381" height="76" rx="6" fill="#E8492F" stroke="#141414" stroke-width="1.5"/>
+<text x="445" y="382" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">@collective</text>
+<text x="445" y="398" font-size="12" fill="#141414">Chief of Staff. Enruta, revisa, responde.</text>
+<text x="445" y="412" font-size="12" fill="#141414">Lee policy.json y la carta (charter).</text>
+<text x="802" y="426" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">sonnet</text>
+<rect x="835" y="360" width="180" height="76" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="382" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">librarian</text>
+<text x="847" y="398" font-size="12" fill="#55554F">Staff. Busca y responde</text>
+<text x="847" y="412" font-size="12" fill="#55554F">con citas.</text>
+<text x="1003" y="426" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">sonnet</text>
+<rect x="1036" y="360" width="180" height="76" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="1048" y="382" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">scribe</text>
+<text x="1048" y="398" font-size="12" fill="#55554F">Staff. Notas y memoria;</text>
+<text x="1048" y="412" font-size="12" fill="#55554F">propone al equipo.</text>
+<text x="1204" y="426" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">sonnet</text>
+<line x1="412" y1="398.0" x2="433" y2="398.0" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="814" y1="398.0" x2="835" y2="398.0" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="232" y="462" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="244" y="484" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Skills del núcleo</text>
+<text x="244" y="500" font-size="12" fill="#55554F">start, mi-dia, tablero,</text>
+<text x="244" y="514" font-size="12" fill="#55554F">new-director, my-notes</text>
+<rect x="433" y="462" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="445" y="484" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">catch-up</text>
+<text x="445" y="500" font-size="12" fill="#55554F">Qué te perdiste y</text>
+<text x="445" y="514" font-size="12" fill="#55554F">qué debes</text>
+<text x="601" y="516" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">sonnet</text>
+<rect x="634" y="462" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="646" y="484" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">drafting</text>
+<text x="646" y="500" font-size="12" fill="#55554F">Borradores para que</text>
+<text x="646" y="514" font-size="12" fill="#55554F">tú envíes</text>
+<text x="802" y="516" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">sonnet</text>
+<rect x="835" y="462" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="484" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">accounts</text>
+<text x="847" y="500" font-size="12" fill="#55554F">Briefs B2B, propuesta,</text>
+<text x="847" y="514" font-size="12" fill="#55554F">renovación</text>
+<text x="1003" y="516" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">sonnet</text>
+<rect x="1036" y="462" width="180" height="64" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="1048" y="484" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">programs-mentors</text>
+<text x="1048" y="500" font-size="12" fill="#55554F">Brief de mentor,</text>
+<text x="1048" y="514" font-size="12" fill="#55554F">guion de sesión</text>
+<text x="1204" y="516" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">sonnet</text>
+<line x1="713.5" y1="436" x2="713.5" y2="450" stroke="#141414" stroke-width="1.25"/>
+<line x1="322.0" y1="450" x2="1126.0" y2="450" stroke="#141414" stroke-width="1.25"/>
+<line x1="322.0" y1="450" x2="322.0" y2="462" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="523.0" y1="450" x2="523.0" y2="462" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="724.0" y1="450" x2="724.0" y2="462" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="925.0" y1="450" x2="925.0" y2="462" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="1126.0" y1="450" x2="1126.0" y2="462" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<line x1="713.5" y1="526" x2="713.5" y2="552" stroke="#141414" stroke-width="1.25"/>
+<line x1="322.0" y1="552" x2="1126.0" y2="552" stroke="#141414" stroke-width="1.25"/>
+<text x="723.5" y="546" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Una pregunta por plataforma, en paralelo</text>
+<line x1="322.0" y1="552" x2="322.0" y2="568" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="232" y="568" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="244" y="590" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">drive</text>
+<text x="244" y="606" font-size="12" fill="#55554F">Archivos y Docs</text>
+<text x="400" y="614" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">haiku</text>
+<line x1="523.0" y1="552" x2="523.0" y2="568" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="433" y="568" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="445" y="590" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">notion</text>
+<text x="445" y="606" font-size="12" fill="#55554F">Páginas y bases</text>
+<text x="601" y="614" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">haiku</text>
+<line x1="724.0" y1="552" x2="724.0" y2="568" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="634" y="568" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="646" y="590" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">slack</text>
+<text x="646" y="606" font-size="12" fill="#55554F">Fase siguiente</text>
+<text x="802" y="614" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">haiku</text>
+<line x1="925.0" y1="552" x2="925.0" y2="568" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="835" y="568" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="590" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">gmail</text>
+<text x="847" y="606" font-size="12" fill="#55554F">Correo</text>
+<text x="1003" y="614" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">haiku</text>
+<line x1="1126.0" y1="552" x2="1126.0" y2="568" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="1036" y="568" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="1048" y="590" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">calendar</text>
+<text x="1048" y="606" font-size="12" fill="#55554F">Agenda</text>
+<text x="1204" y="614" font-size="12" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">haiku</text>
+<text x="64" y="584" font-size="12" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Especialistas</text>
+<text x="64" y="598" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Una plataforma cada uno.</text>
+<line x1="232" y1="648" x2="1216" y2="648" stroke="#E8492F" stroke-width="3"/>
+<text x="64" y="636" font-size="12" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="1.5">PUERTA</text>
+<text x="64" y="652" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Antes de enviar, borrar,</text>
+<text x="64" y="666" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">compartir o mover, te</text>
+<text x="64" y="680" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">muestra y espera tu sí.</text>
+<line x1="64" y1="718" x2="1216" y2="718" stroke="#141414" stroke-width="1"/>
+<text x="64" y="740" font-size="12" font-weight="700" fill="#55554F" text-anchor="start" letter-spacing="1.5">D</text>
+<text x="86" y="740" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Conectores y datos</text>
+<text x="64" y="758" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Con la cuenta de cada</text>
+<text x="64" y="772" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">persona: ve solo lo</text>
+<text x="64" y="786" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">que esa persona ve.</text>
+<line x1="322.0" y1="624" x2="322.0" y2="746" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)" marker-start="url(#as)"/>
+<rect x="232" y="746" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="244" y="768" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Google Drive</text>
+<text x="244" y="784" font-size="12" fill="#55554F">Docs, Sheets, Slides</text>
+<line x1="523.0" y1="624" x2="523.0" y2="746" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)" marker-start="url(#as)"/>
+<rect x="433" y="746" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="445" y="768" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Notion</text>
+<text x="445" y="784" font-size="12" fill="#55554F">Lee y escribe</text>
+<line x1="724.0" y1="624" x2="724.0" y2="746" stroke="#141414" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#ah)" marker-start="url(#as)"/>
+<rect x="634" y="746" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="646" y="768" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Slack</text>
+<text x="646" y="784" font-size="12" fill="#55554F">Fase siguiente</text>
+<line x1="925.0" y1="624" x2="925.0" y2="746" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)" marker-start="url(#as)"/>
+<rect x="835" y="746" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="768" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Gmail</text>
+<text x="847" y="784" font-size="12" fill="#55554F">Lee, borrador, envío</text>
+<line x1="1126.0" y1="624" x2="1126.0" y2="746" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)" marker-start="url(#as)"/>
+<rect x="1036" y="746" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="1048" y="768" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Calendar</text>
+<text x="1048" y="784" font-size="12" fill="#55554F">Lee y crea</text>
+<rect x="232" y="816" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="244" y="838" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Memoria personal</text>
+<text x="244" y="854" font-size="12" fill="#55554F">Notas privadas del scribe</text>
+<rect x="433" y="816" width="180" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="445" y="838" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Mi tablero</text>
+<text x="445" y="854" font-size="12" fill="#55554F">Debo, Me deben, Decisiones</text>
+<rect x="835" y="816" width="381" height="56" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="838" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Notas del equipo</text>
+<text x="847" y="854" font-size="12" fill="#55554F">team-playbook: 5 notas base, 15 líneas máx.</text>
+<text x="847" y="868" font-size="12" fill="#55554F">Solo cambian por una propuesta aprobada.</text>
+<line x1="523.0" y1="802" x2="523.0" y2="816" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)" marker-start="url(#as)"/>
+<line x1="64" y1="892" x2="1216" y2="892" stroke="#141414" stroke-width="1"/>
+<text x="64" y="914" font-size="12" font-weight="700" fill="#55554F" text-anchor="start" letter-spacing="1.5">E</text>
+<text x="86" y="914" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Gobierno</text>
+<text x="64" y="932" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Reglas y entrega</text>
+<text x="64" y="946" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">semanal.</text>
+<rect x="232" y="920" width="381" height="76" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1.5"/>
+<text x="244" y="942" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">policy.json</text>
+<text x="244" y="958" font-size="12" fill="#55554F">Única fuente: herramientas bloqueadas,</text>
+<text x="244" y="972" font-size="12" fill="#55554F">directores, roles, idioma, fecha de entrega.</text>
+<rect x="634" y="920" width="180" height="76" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="646" y="942" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Hooks</text>
+<text x="646" y="958" font-size="12" fill="#55554F">guard.sh: bloquea navegador</text>
+<text x="646" y="972" font-size="12" fill="#55554F">y control del equipo.</text>
+<text x="646" y="986" font-size="12" fill="#55554F">directors.sh: ve directores.</text>
+<rect x="835" y="920" width="180" height="76" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="847" y="942" font-size="13" font-weight="700" font-family="inherit" fill="#141414">Aprobadores</text>
+<text x="847" y="958" font-size="12" fill="#55554F">Tres roles. Revisan policy</text>
+<text x="847" y="972" font-size="12" fill="#55554F">y hooks cada semana.</text>
+<rect x="1036" y="920" width="180" height="76" rx="6" fill="#FBFAF7" stroke="#141414" stroke-width="1"/>
+<text x="1048" y="942" font-size="13" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#141414">tend</text>
+<text x="1048" y="958" font-size="12" fill="#55554F">Fusiona propuestas en</text>
+<text x="1048" y="972" font-size="12" fill="#55554F">notas. Solo en el repo.</text>
+<line x1="64" y1="1018" x2="1216" y2="1018" stroke="#141414" stroke-width="1"/>
+<text x="64" y="1040" font-size="12" font-weight="700" fill="#55554F" text-anchor="start" letter-spacing="1.5">F</text>
+<text x="86" y="1040" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Flujo de información</text>
+<text x="64" y="1058" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">De la pregunta a lo</text>
+<text x="64" y="1072" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">aprendido.</text>
+<rect x="232.0" y="1032" width="128" height="84" rx="6" fill="#FBFAF7" stroke="#141414"/>
+<text x="242.0" y="1056" font-size="20" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">1</text>
+<text x="262.0" y="1056" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Pides</text>
+<text x="242.0" y="1078" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Escribes</text>
+<text x="242.0" y="1092" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">@collective ...</text>
+<line x1="360.0" y1="1074" x2="374.6666666666667" y2="1074" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="374.7" y="1032" width="128" height="84" rx="6" fill="#FBFAF7" stroke="#141414"/>
+<text x="384.66666666666663" y="1056" font-size="20" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">2</text>
+<text x="404.66666666666663" y="1056" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Enruta</text>
+<text x="384.66666666666663" y="1078" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Director primero,</text>
+<text x="384.66666666666663" y="1092" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">luego staff</text>
+<line x1="502.66666666666663" y1="1074" x2="517.3333333333333" y2="1074" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="517.3" y="1032" width="128" height="84" rx="6" fill="#FBFAF7" stroke="#141414"/>
+<text x="527.3333333333333" y="1056" font-size="20" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">3</text>
+<text x="547.3333333333333" y="1056" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Lee</text>
+<text x="527.3333333333333" y="1078" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Especialistas en</text>
+<text x="527.3333333333333" y="1092" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">paralelo, tu acceso</text>
+<line x1="645.3333333333333" y1="1074" x2="659.9999999999999" y2="1074" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="660.0" y="1032" width="128" height="84" rx="6" fill="#FBFAF7" stroke="#141414"/>
+<text x="670.0" y="1056" font-size="20" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">4</text>
+<text x="690.0" y="1056" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Cita</text>
+<text x="670.0" y="1078" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Archivo, página o</text>
+<text x="670.0" y="1092" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">mensaje de origen</text>
+<line x1="788.0" y1="1074" x2="802.6666666666666" y2="1074" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="802.7" y="1032" width="128" height="84" rx="6" fill="#FBFAF7" stroke="#141414"/>
+<text x="812.6666666666666" y="1056" font-size="20" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">5</text>
+<text x="832.6666666666666" y="1056" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Responde</text>
+<text x="812.6666666666666" y="1078" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Con Supuse, No</text>
+<text x="812.6666666666666" y="1092" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">verifiqué, Decides tú</text>
+<line x1="930.6666666666666" y1="1074" x2="945.3333333333333" y2="1074" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="945.3" y="1032" width="128" height="84" rx="6" fill="#E8492F" stroke="#141414"/>
+<text x="955.3333333333333" y="1056" font-size="20" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">6</text>
+<text x="975.3333333333333" y="1056" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Pregunta</text>
+<text x="955.3333333333333" y="1078" font-size="12" font-weight="400" fill="#141414" text-anchor="start" letter-spacing="0">Puerta antes de</text>
+<text x="955.3333333333333" y="1092" font-size="12" font-weight="400" fill="#141414" text-anchor="start" letter-spacing="0">escribir o enviar</text>
+<line x1="1073.3333333333333" y1="1074" x2="1088.0" y2="1074" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<rect x="1088.0" y="1032" width="128" height="84" rx="6" fill="#FBFAF7" stroke="#141414"/>
+<text x="1098.0" y="1056" font-size="20" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">7</text>
+<text x="1118.0" y="1056" font-size="13" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="0">Aprende</text>
+<text x="1098.0" y="1078" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Nota, propuesta,</text>
+<text x="1098.0" y="1092" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">entrega semanal</text>
+<line x1="64" y1="1132" x2="1216" y2="1132" stroke="#141414"/>
+<line x1="64" y1="1146" x2="96" y2="1146" stroke="#141414" stroke-width="1.25" marker-end="url(#ah)"/>
+<text x="104" y="1150" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">llama o pasa información</text>
+<line x1="300" y1="1146" x2="332" y2="1146" stroke="#141414" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="340" y="1150" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">punteado: fase siguiente</text>
+<line x1="540" y1="1146" x2="572" y2="1146" stroke="#E8492F" stroke-width="3"/>
+<text x="580" y="1150" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">naranja: @collective y la puerta de tu sí</text>
+<text x="64" y="1170" font-size="12" font-weight="400" fill="#55554F" text-anchor="start" letter-spacing="0">Modelos: sonnet o haiku por agente. Fuente: repo collective-agent, rama build/v1.</text>
+</svg></div><main class="m"><h1>Cómo funciona @collective</h1><p class="s">2026-12-11 · build/v1 = main (73d2600)</p>
+<section><h2>A. Distribución</h2><ul><li>GitHub privado <code>collectiveacademy/collective-agent</code></li><li>Marketplace <code>collective-agent</code>: 5 plugins</li><li>Se instala en Claude Code, Cowork o chat</li><li>Plan Pro o Max de cada persona. Sin servidor.</li><li>Entrega semanal, Sync automático</li></ul></section>
+<section><h2>B. Plugins</h2><ul><li><code>collective</code>: núcleo, obligatorio</li><li><code>collective-catch-up</code>, <code>-drafting</code>, <code>-accounts</code>, <code>-programs-mentors</code>: directores opcionales</li><li>Director personal <code>mi-&lt;key&gt;</code>, solo para su dueño</li></ul></section>
+<section><h2>C. Agentes</h2><ul><li>Persona, escribe "@collective ..."</li><li class="a"><code>@collective</code> (sonnet): Chief of Staff, enruta y responde</li><li>Staff (sonnet): <code>librarian</code> busca y cita; <code>scribe</code> notas y propuestas</li><li>Directores (sonnet): catch-up, drafting, accounts, programs-mentors</li><li>Especialistas (haiku), uno por plataforma: drive, notion, slack (fase siguiente), gmail, calendar</li></ul></section>
+<p class="g">Puerta: antes de enviar, borrar, compartir o mover, te muestra y espera tu sí.</p>
+<section><h2>D. Conectores y datos</h2><ul><li>Drive, Notion, Gmail, Calendar con la cuenta de cada persona</li><li>Slack: fase siguiente</li><li>Memoria personal, Mi tablero (Notion), Notas del equipo</li></ul></section>
+<section><h2>E. Gobierno</h2><ul><li><code>policy.json</code>: única fuente de reglas</li><li>Hooks: <code>guard.sh</code> bloquea navegador y control del equipo; <code>directors.sh</code> ve directores</li><li>Tres aprobadores revisan cada semana; <code>tend</code> fusiona propuestas</li></ul></section>
+<section><h2>F. Flujo</h2><ol><li>Pides</li><li>Enruta</li><li>Lee en paralelo</li><li>Cita</li><li>Responde (Supuse, No verifiqué, Decides tú)</li><li>Pregunta antes de escribir</li><li>Aprende</li></ol></section></main></body></html>

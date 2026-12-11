@@ -2,7 +2,7 @@
 
 # Collective Agent
 
-A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion, Slack, Gmail and Calendar sign-ins, so it sees only what they can see. The person talks only to @collective. @collective finds and answers with sources, and hands jobs to directors (catch-up, drafting, accounts, programs and mentors), each a plugin the person turns on or off. It keeps one page of state per person ("Mi tablero") and gives a morning brief on request ("mi día"). It has full use of the connectors it touches: Drive, Docs, Sheets, Slides, Notion, Slack, Gmail and Calendar, sending included. Before it sends, deletes, shares, moves or changes many items, it shows exactly what it will do and waits for the person's yes.
+A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion, Slack, Gmail and Calendar sign-ins, so it sees only what they can see. The person talks only to @collective. @collective finds and answers with sources, and hands jobs to directors (catch-up, drafting, accounts, programs and mentors, design), each a plugin the person turns on or off. It keeps one page of state per person ("Mi tablero") and gives a morning brief on request ("mi día"). It has full use of the connectors it touches: Drive, Docs, Sheets, Slides, Notion, Slack, Gmail and Calendar, sending included. Before it sends, deletes, shares, moves or changes many items, it shows exactly what it will do and waits for the person's yes.
 
 ## Policy: one file
 
@@ -16,7 +16,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 |---|---|
 | `.claude-plugin/marketplace.json` | Marketplace `collective-agent` |
 | `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, `gmail`, `calendar`, skills `start`, `mi-dia`, `tablero`, `new-director`, the guard (non-connector tools) and directors hooks, evals |
-| `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/` | One plugin per director, each optional. Each depends on `collective` only |
+| `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/`, `collective-design/` | One plugin per director, each optional. Each depends on `collective` only. `collective-design` bundles Impeccable 4.8.2 (Apache 2.0), text only, no scripts or binary; see its `NOTICE.md` |
 | `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal. Five seed notes, draft for the Knowledge Manager's review |
 | `plugins/collective/skills/team-playbook/company.md` | Company facts from the public site, draft for the Knowledge Manager's review |
 | `.claude/skills/tend/` | An approver's weekly run: merges proposals into notes, runs the scrub check, returns one diff. Repo only; never ships to employees |
@@ -63,7 +63,7 @@ Without Slack, a proposed note travels as pasted text: the employee pastes it to
 
 ## Cost on a $20 plan
 
-Director agents, staff agents and the three specialists each run as a separate Claude session when @collective hands off work, so one question can use several times the usage of a plain answer. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
+Director agents, staff agents and the five specialists each run as a separate Claude session when @collective hands off work, so one question can use several times the usage of a plain answer. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
 
 ## Develop
 

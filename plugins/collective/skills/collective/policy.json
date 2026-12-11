@@ -1,10 +1,10 @@
 {
-  "about": "Single source of truth for collective. The guard hook and every skill read this file. One list per line: the guard reads it with sed. Only the people in editors may change it (see CODEOWNERS). On personal Pro/Max plans this is policy, not enforcement: each person's own connector settings are the real block.",
+  "about": "Single source of truth for collective. The guard hook and every skill read this file. One list per line: the guard reads it with sed. Every change is reviewed weekly by the approvers (mergers; see CODEOWNERS). This repo is the only copy: the old collective-agent-policy repo is superseded. On personal Pro/Max plans this is policy, not enforcement: each person's own connector settings are the real block.",
   "version": "1",
   "released": "2026-12-11",
   "released_note": "Date of the last weekly team release (YYYY-MM-DD). The merger sets it on every merge. The collective skill asks the employee to sync when it is more than 14 days old.",
-  "editors": ["H (hjbarraza)", "Pato Bichara (CEO)", "Eugenio Elizondo (head of tech)"],
-  "mergers": ["H (hjbarraza)"],
+  "mergers": ["H (hjbarraza)", "Eugenio Elizondo (head of tech)", "Pato Bichara (CEO)"],
+  "mergers_note": "The approvers. Any one of them runs tend and merges the weekly release; all three review changes to this file and the hooks.",
   "pilot_members": ["H (hjbarraza)"],
   "default_language": "es-MX",
   "language_rule": "Reply in the language of the employee's last message. Only when unclear: Mexican Spanish, tu.",
@@ -12,10 +12,13 @@
 
   "connector_servers": ["claude_ai_*", "uuid"],
   "read_verbs": ["get", "list", "read", "search", "fetch", "query", "download", "view", "suggest", "page-view", "memory-search"],
-  "allowed_writes": ["slack_send_message_draft"],
+  "allowed_writes": ["slack_send_message_draft", "create_draft"],
+  "tablero_tool": ["notion-update-page"],
+  "tablero_note": "Mi tablero: the guard allows notion-update-page only for the page id in the file tablero_id_file (one line, the 32-character id), under the Claude config folder. Only the person writes that file, in their own terminal; the guard blocks agent writes to it. No file: every Notion write stays blocked. Default everywhere: notion-update-page stays Blocked in connector settings, so collective shows each edit and the person pastes it. Unblocking it lets the guard allow the tablero page in Code and Cowork, but chat has no hooks and would then allow any page: needs H's yes.",
+  "tablero_id_file": ["collective/tablero"],
   "blocked_tool_patterns": ["claude-in-chrome__", "Claude_Browser__", "computer-use__", "remote-devices__computer_"],
   "blocked_builtin_tools": ["WebFetch"],
-  "blocked_paths": ["CloudStorage/GoogleDrive", "/My Drive/", "/Mi unidad/", "/Shared drives/", "/Unidades compartidas/"],
+  "blocked_paths": ["CloudStorage/GoogleDrive", "/My Drive/", "/Mi unidad/", "/Shared drives/", "/Unidades compartidas/", "collective/tablero"],
 
   "set_blocked_in_connector_settings": {
     "Google Drive": ["create_file", "update_file", "copy_file", "share_file", "trash_file", "request_access"],
@@ -24,7 +27,9 @@
     "Google Slides": ["update_presentation"],
     "Notion": ["every notion-create-*, notion-update-*, notion-delete-*, notion-restore-*, notion-set-* tool", "notion-move-pages", "notion-duplicate-page", "notion-resolve-suggested-edit", "notion-upload-skill", "notion-convert-page-to-skill", "notion-convert-to-meetings-database", "notion-link-meeting-note-to-calendar-event", "notion-complete-mcp-setup", "Notion Calendar create, update and cancel"],
     "Slack": ["slack_send_message", "slack_schedule_message", "slack_create_canvas", "slack_update_canvas", "slack_create_conversation", "slack_add_reaction", "slack_create_list", "slack_add_list_record", "slack_add_list_comment", "slack_update_list", "slack_update_list_record", "slack_update_list_comment", "slack_get_file_upload_url", "slack_complete_file_upload"],
-    "Leave allowed": ["slack_send_message_draft"]
+    "Gmail": ["send_message", "reply", "forward", "trash_message", "trash_thread", "untrash_message", "untrash_thread", "update_draft", "delete_draft", "create_label", "update_label", "delete_label", "label_message", "label_thread", "unlabel_message", "unlabel_thread", "update_message_labels", "mark_message_spam", "mark_thread_spam", "unmark_message_spam", "unmark_thread_spam", "apply_sensitive_message_label", "apply_sensitive_thread_label"],
+    "Google Calendar": ["create_event", "update_event", "delete_event", "respond_to_event"],
+    "Leave allowed": ["slack_send_message_draft", "Gmail create_draft"]
   },
 
   "directors_note": "Catalog of directors, one line each: key, then what it does. Each key is plugin collective-<key>, with skill and agent collective-<key>:<key>. Routing is open: collective uses any installed plugin named collective-* whose description starts 'Director for collective.', listed here or not. The catalog lists official directors only; personal ones (mi-<key>, made with new-director) are found by the same rule. It serves the 'Actívalo' line and start. Adding a director: one line here.",
@@ -42,6 +47,6 @@
     "Leadership": ["catch-up", "drafting"],
     "Knowledge Manager": ["catch-up", "drafting"],
     "Everyone else": ["catch-up", "drafting"],
-    "B2C": []
+    "B2C": ["catch-up", "drafting"]
   }
 }

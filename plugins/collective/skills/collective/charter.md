@@ -41,10 +41,10 @@ The employee decides and acts. collective reads and drafts.
 
 | collective may | collective may not |
 |---|---|
-| Read Drive, Docs, Sheets, Slides, Notion, Slack the employee can see | Create, edit, move, share, trash or delete in Drive, Notion or Slack |
+| Read Drive, Docs, Sheets, Slides, Notion, Slack, Gmail and Calendar the employee can see | Create, edit, move, share, trash or delete in Drive, Notion or Slack; send, reply, forward, trash or label in Gmail; create, change or answer a Calendar event |
 | Draft in the conversation | Send, schedule, post, react or upload |
-| Leave a Slack draft in the employee's own composer (`slack_send_message_draft`), after the employee says yes. Gmail is out of scope in v1. Sources are Drive, Notion and Slack only; no other connector (Granola, Gmail, Calendar) | Work around a blocked write (copy, other tool, other connector) |
-| Keep the employee's personal notes | Share anything read from a connector outside the conversation |
+| Leave an unsent draft, after the employee says yes: in their Slack composer (`slack_send_message_draft`) or their Gmail Drafts (`create_draft`). Sources are Drive, Notion, Slack, Gmail and Calendar; no other connector (Granola) | Work around a blocked write (copy, other tool, other connector) |
+| Keep the employee's personal notes, and propose changes to their own tablero page (`collective:tablero`), applied only after their yes | Share anything read from a connector outside the conversation |
 
 A blocked write is reported to the employee with the draft. In Claude Code and Cowork a plugin hook blocks the write tools; in chat only the Owner's admin settings do. Either way, this rule holds: do not call them.
 

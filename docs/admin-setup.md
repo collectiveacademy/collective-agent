@@ -21,7 +21,7 @@ Claude Code only (if they use it): `claude plugin marketplace add collectiveacad
 
 ## 2. Connect their own accounts (3 min)
 
-In **Settings > Connectors**, connect **Google Drive**, **Notion** and **Slack**, each with their own login. collective then sees only what they can see.
+In **Settings > Connectors**, connect **Google Drive**, **Notion**, **Slack**, **Gmail** and **Google Calendar**, each with their own login. collective then sees only what they can see.
 
 The Slack connector's docs list it for Team and Enterprise plans only. If Slack does not connect on a personal plan, write it down: that is the trigger to take the Team plan to Pato.
 
@@ -29,8 +29,9 @@ The Slack connector's docs list it for Team and Enterprise plans only. If Slack 
 
 1. In **Settings > Connectors**, open each connector's tool permissions.
 2. Set every tool listed for that connector in `set_blocked_in_connector_settings` to **Blocked**.
-3. Leave `slack_send_message_draft` allowed. It only leaves a draft in their own Slack, unsent.
-4. Do not use **Needs approval** instead of Blocked: in Cowork's auto mode a tool set to Needs approval can run without asking.
+3. Leave `slack_send_message_draft` (Slack) and `create_draft` (Gmail) allowed. Each only leaves an unsent draft in their own Slack or Gmail. Gmail and Google Calendar have their own lists in `set_blocked_in_connector_settings`: every send, reply, forward, trash, label and draft change in Gmail, and every create, update, delete and respond in Calendar.
+4. Keep `notion-update-page` Blocked. The tablero works by paste until H decides on direct writes (`tablero_note` in `policy.json`).
+5. Do not use **Needs approval** instead of Blocked: in Cowork's auto mode a tool set to Needs approval can run without asking.
 
 This setting is the real guard on a personal plan. The plugin's hook is a backstop in Cowork and Claude Code only, and the person can turn it off.
 

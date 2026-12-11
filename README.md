@@ -2,11 +2,11 @@
 
 # Collective Agent
 
-A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion and Slack sign-ins, so it sees only what they can see. The person talks only to collective. collective finds and answers with sources, and hands jobs to directors (catch-up, drafting, accounts, programs and mentors), each a plugin the person turns on or off. In the pilot it reads and drafts only: the person sends.
+A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion, Slack, Gmail and Calendar sign-ins, so it sees only what they can see. The person talks only to collective. collective finds and answers with sources, and hands jobs to directors (catch-up, drafting, accounts, programs and mentors), each a plugin the person turns on or off. It keeps one page of state per person ("Mi tablero") and gives a morning brief on request ("mi día"). In the pilot it reads and drafts only: the person sends.
 
 ## Policy: one file
 
-`plugins/collective/skills/collective/policy.json` is the single source of truth: allowed and blocked tools, mergers, pilot members, default language, the directors catalog, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. Only H, Pato and Eugenio may change it (`.github/CODEOWNERS`; Pato's and Eugenio's handles are TODO).
+`plugins/collective/skills/collective/policy.json` is the single source of truth: allowed and blocked tools, mergers, pilot members, default language, the directors catalog, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. It lives only here; the old `collective-agent-policy` repo is superseded. Changes are reviewed weekly by the approvers: H, Eugenio and Pato (`mergers`, `.github/CODEOWNERS`).
 
 **On personal Pro/Max plans this is policy, not enforcement.** Each person can turn the plugin or its hook off. What actually blocks writes is each person's own connector settings (every write tool set to Blocked), set in a watched setup: `docs/admin-setup.md`. A Team or Enterprise plan would let an Owner enforce it.
 
@@ -15,15 +15,16 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 | Path | What |
 |---|---|
 | `.claude-plugin/marketplace.json` | Marketplace `collective-agent` |
-| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, `start`, the write-guard hook, evals |
+| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, `gmail`, `calendar`, skills `start`, `mi-dia`, `tablero`, `new-director`, the write-guard and directors hooks, evals |
 | `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/` | One plugin per director, each optional. Each depends on `collective` only |
-| `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal |
-| `.claude/skills/tend/` | The merger's weekly run: merges proposals into notes, runs the scrub check, returns one diff. Repo only; never ships to employees |
+| `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal. Five seed notes, draft for the Knowledge Manager's review |
+| `plugins/collective/skills/team-playbook/company.md` | Company facts from the public site, draft for the Knowledge Manager's review |
+| `.claude/skills/tend/` | An approver's weekly run: merges proposals into notes, runs the scrub check, returns one diff. Repo only; never ships to employees |
 | `tools/check-marketplace.sh` | Checks the naming and dependency rules collective routes by. Run before every commit |
 | `tools/scrub-check.sh` | Merger's tripwire for a proposed note. It misses lowercase names and channels without `#`: the merger's own read is the real gate |
 | `docs/admin-setup.md` | 15-minute watched setup for one person on a personal plan |
 | `docs/h-test-checklist.md` | H's own Cowork and chat test before anyone else sees it |
-| `.github/CODEOWNERS` | Who approves changes to the policy and the guard |
+| `.github/CODEOWNERS` | Who reviews changes to the policy and the hooks |
 
 ## Use it
 
@@ -41,6 +42,12 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 **Add a director:** copy `plugins/collective-catch-up/` to `plugins/collective-<key>/`; rename the agent and skill files to `<key>`; keep both descriptions starting "Director for collective. Loaded by collective." and the skill's first line; keep `"dependencies": ["collective"]`; add one entry to `marketplace.json` and one line to `directors` in `policy.json`; add one eval; run `sh tools/check-marketplace.sh`.
 
 **A personal director (no repo access):** the employee says "crea un director" and `collective:new-director` interviews them, writes a `mi-<key>` director in the same format, and saves it only for them: Claude Code `~/.claude/skills/mi-<key>/` (after their yes); Cowork and chat, a personal plugin zip to upload. collective finds it by the same rule; the catalog lists only official directors. A proven one can be proposed to the merger, by the same hand-in as shared notes; the merger adds it as `collective-<key>`.
+
+## Mi tablero and mi día
+
+- **Mi tablero**: one private Notion page per person: Debo, Me deben, Decisiones pendientes, Hecho. The person creates it from the template collective gives; collective reads it first and proposes each change; the person says yes.
+- **Who writes it.** Default, every surface: collective shows the edit, the person pastes it (`notion-update-page` stays Blocked in connector settings). Optional in Claude Code and Cowork: the person writes the page link to `~/.claude/collective/tablero` in their own terminal; the guard then allows `notion-update-page` for that page id only and blocks agent writes to that file. This needs `notion-update-page` unblocked at the connector, which chat would not guard: H decides before anyone turns it on.
+- **Mi día**: on request ("mi día", "buenos días"): today's meetings with prep, what is owed, who owes, decisions, what is new in Gmail and Slack, and proposed tablero changes. No schedule.
 
 ## Slack
 

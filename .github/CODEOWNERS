@@ -1,5 +1,6 @@
 # Who must approve changes. GitHub handles: H @hjbarraza, Pato @pbichara, Eugenio @eugenioej.
-# Only these three may change the policy (permissions, mergers, roles, language).
+# The approvers (mergers in policy.json). Changes to the policy and the hooks are reviewed weekly by them.
+# This file requests reviews; it changes no GitHub permission.
 *                                           @hjbarraza @pbichara @eugenioej
 /plugins/collective/skills/collective/policy.json  @hjbarraza @pbichara @eugenioej
 /plugins/collective/hooks/                  @hjbarraza @pbichara @eugenioej

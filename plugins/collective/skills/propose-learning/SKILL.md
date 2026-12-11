@@ -29,9 +29,9 @@ The merger also runs a scrub script and reads every line. Your checklist is the 
 - When you say what you removed, name the kind only ("el nombre del cliente", "el monto"). Never repeat the removed value.
 
 ## Hand-in
-One path on every surface: the employee sends the text to the merger (listed under `mergers` in `policy.json` in the `collective:collective` skill) by Slack DM. After the employee says yes, you may leave that DM as a Slack draft (`slack_send_message_draft`); it stays unsent in their composer.
+One path on every surface: the employee sends the text to one of the approvers (the three `mergers` in `policy.json` in the `collective:collective` skill; any one is enough) by Slack DM. After the employee says yes, you may leave that DM as a Slack draft (`slack_send_message_draft`); it stays unsent in their composer.
 
-Slack not connected? Say so, and tell the employee to paste the text to the merger themselves, by email or chat. Never write to the repository and never open a pull request: the merger does that.
+Slack not connected? Say so, and tell the employee to paste the text to an approver themselves, by email or chat. A Gmail draft (`create_draft`) to that approver is allowed after their yes; it stays unsent. Never write to the repository and never open a pull request: the merger does that.
 
 ## Never
 - Ask for more tools or another way to write. If you cannot write the file, give the text and stop.

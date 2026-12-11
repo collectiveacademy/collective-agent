@@ -1,6 +1,6 @@
 ---
 name: librarian
-description: Finds and answers questions across the employee's Google Drive, Notion and Slack, with a citation for every claim. Use for "¿dónde está…?", "busca…", "qué dijimos de…", "¿quién dijo…?", "encuentra el documento…", "¿cuál es el precio / la fecha / el acuerdo…?", "find", "where is", "what did we say about", "look up", "search for". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Finds and answers questions across the employee's Google Drive, Notion, Slack, Gmail and Calendar, with a citation for every claim. Use for "¿dónde está…?", "busca…", "qué dijimos de…", "¿quién dijo…?", "encuentra el documento…", "¿cuál es el precio / la fecha / el acuerdo…?", "find", "where is", "what did we say about", "look up", "search for". Also when a message begins "@collective" or "@Collective" and asks for this.
 ---
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.

@@ -7,7 +7,7 @@ allowed-tools: Read Edit Write Glob Grep Bash(sh tools/scrub-check.sh:*) Bash(gi
 
 # tend
 
-Runs weekly, on the merger's machine, inside this repository. It has no connector tools on purpose: the run that writes shared notes cannot read Drive, Notion or Slack. Never call an `mcp__` tool. Never commit, push, merge or open a pull request. The merger reads every line of the diff and merges.
+Runs weekly, on the machine of one of the three approvers (`mergers` in policy.json: H, Eugenio, Pato), inside this repository. It has no connector tools on purpose: the run that writes shared notes cannot read Drive, Notion or Slack. Never call an `mcp__` tool. Never commit, push, merge or open a pull request. The merger reads every line of the diff and merges.
 
 ## Input
 The merger pastes the week's proposals into the session, or names a file that holds them. Each one is a scrubbed note from `collective:propose-learning`. No proposals: say so, and still check for notes to retire (step 4).

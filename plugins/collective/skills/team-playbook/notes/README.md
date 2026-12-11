@@ -26,7 +26,7 @@ Frases cortas. Verbos en infinitivo o imperativo. Sin adornos.
 - Una propuesta rechazada se vuelve un caso de evaluación (`plugins/collective/evals/`).
 
 ## Quién integra
-El integrador (the merger) es quien aparece en `mergers` de `skills/collective/policy.json`. En la v1 es H.
+El integrador (the merger) es quien aparece en `mergers` de `skills/collective/policy.json`. Son tres aprobadores; cualquiera de ellos integra la entrega semanal.
 
 Una propuesta llega al integrador por mensaje directo de Slack. Si Slack no está conectado, la persona pega el texto al integrador por el canal que use (correo, chat). El integrador corre la habilidad `tend` cada semana en el repositorio: junta las propuestas, corre `tools/scrub-check.sh`, revisa cada línea y hace el merge. Nada se integra solo. Cada merge semanal actualiza `released` en `policy.json`.
 

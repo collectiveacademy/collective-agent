@@ -44,6 +44,8 @@ Blocked: every create, update, delete, move, duplicate, restore and set tool (pa
 2. Give the text as a draft in the conversation, ready to paste.
 3. The employee creates or edits the page.
 
+One exception: the employee's own tablero page, through `collective:tablero` only, after their yes, and only where the guard allows it.
+
 If a write tool is refused, do not retry and do not use a workaround (no copy, no other tool, no other connector).
 
 ## Never share

@@ -1,7 +1,7 @@
 # Empezar con collective
 
 ## Qué hace
-collective es tu jefe de gabinete. Hablas solo con él: escribe "@collective" y lo que necesitas. Busca y responde con fuentes en tu Drive, Notion, Slack, Gmail y Calendar. Te da tu día ("@collective mi día" o "buenos días"). Lleva tu tablero en Notion: lo que debes, lo que te deben y las decisiones pendientes. Redacta, envía y organiza por ti. Ve solo lo que tú ves.
+collective es tu Chief of Staff. Hablas solo con él: escribe "@collective" y lo que necesitas. Busca y responde con fuentes en tu Drive, Notion, Slack, Gmail y Calendar. Te da tu día ("@collective mi día" o "buenos días"). Lleva tu tablero en Notion: lo que debes, lo que te deben y las decisiones pendientes. Redacta, envía y organiza por ti. Ve solo lo que tú ves.
 
 ## Antes de empezar
 - Un plan de Claude Pro o Max, con la app de escritorio (Cowork) o Claude Code.

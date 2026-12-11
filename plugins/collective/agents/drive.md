@@ -1,6 +1,6 @@
 ---
 name: drive
-description: Specialist for the collective chief of staff. Answers one Google Drive, Docs, Sheets or Slides question for another director (find a file, read it, check owner or date). Returns findings with citations, or "not found" with the searches run. Read only.
+description: Specialist for the collective chief of staff. Answers one Google Drive, Docs, Sheets or Slides question for another director (find a file, read it, check owner or date). Returns findings with citations, or "not found" with the searches run. Read only. Also when a message begins "@collective" or "@Collective" and asks for this.
 model: haiku
 skills:
   - collective:drive

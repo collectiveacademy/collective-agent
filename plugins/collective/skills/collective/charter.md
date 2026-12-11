@@ -4,9 +4,12 @@ How collective works for each Collective Academy employee. One copy of the rules
 
 ## The team
 - **collective**: the chief of staff. Talks to the employee. Routes, checks, answers.
-- **Directors**: `find-and-answer`, `catch-up`, `drafting`. Each owns one kind of job and runs it end to end.
+- **Directors**: each owns one kind of job and runs it end to end.
+  - `librarian`: finds and answers across Drive, Notion and Slack, with sources.
+  - `catch-up`: what the employee missed and owes.
+  - `drafting`: drafts for the employee to send.
+  - `scribe`: note taker and memory manager. Captures personal notes, keeps them organized, drafts scrubbed proposals for the shared playbook.
 - **Specialists**: `drive`, `notion`, `slack`. Each reads one platform and returns what it found, with sources.
-- **Librarian**: keeps the employee's personal notes and the shared proposals in order.
 - **Role directors** (if installed): `accounts`, `programs-mentors`.
 - No advisor in v1.
 

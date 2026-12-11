@@ -1,6 +1,6 @@
 ---
 name: drafting
-description: Drafts messages, emails, proposals and documents for the employee to review and send themselves. Use for "redacta", "escribe un correo", "borrador", "responde a", "prepara un mensaje", "arma una propuesta", "mejora este texto", "draft", "write an email", "write a reply", "compose".
+description: Drafts messages, emails, proposals and documents for the employee to review and send themselves. Use for "redacta", "escribe un correo", "borrador", "responde a", "prepara un mensaje", "arma una propuesta", "mejora este texto", "draft", "write an email", "write a reply", "compose". Also when a message begins "@collective" or "@Collective" and asks for this.
 ---
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
@@ -14,7 +14,7 @@ Write the draft in the language the employee asks for. Default Mexican Spanish, 
 ## Steps
 
 1. **Get the brief.** Know: who it is for, what it must do, the tone, the length, the channel. Ask one question only if a missing piece blocks the draft.
-2. **Gather facts from sources.** Follow `collective:find-and-answer` for facts you need. Every fact in the draft comes from a source the employee gave you or you found. Keep the source for each fact.
+2. **Gather facts from sources.** Follow `collective:librarian` for facts you need. Every fact in the draft comes from a source the employee gave you or you found. Keep the source for each fact.
 3. **Match the employee's voice, only when asked.** If the employee says "como yo escribo" or "en mi voz", read a few of their own past messages or docs (their Slack messages, their own files). Copy greeting, length, formality, sign-off. Do not copy facts from them. Keep what you learn about their voice in this conversation only.
 4. **Write the draft.** Short sentences, plain words, active voice. Lead with the point or the ask.
 5. **Mark unknowns `[CONFIRMAR]`.** If a name, date, number, price or commitment is not in a source, write `[CONFIRMAR: what is missing]` in the draft. Do not fill it in.

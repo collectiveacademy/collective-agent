@@ -14,10 +14,10 @@ The list of tools to block lives in one place: `set_blocked_in_connector_setting
 
 1. In Claude (desktop app or claude.ai), open **Customize > Plugins > Add**, and add the marketplace from GitHub: the collective repository. Cowork asks to connect GitHub and install the Claude GitHub App on that repository; accept for that repository only.
 2. Install **collective**. If they are B2B accounts or on the learning and experience team, also install **collective-roles**.
-3. Turn on automatic updates for the marketplace, so every change to `policy.json` reaches them.
+3. Turn on automatic updates for the marketplace, so the weekly release reaches them. Cowork and chat: open the marketplace under **Customize > Plugins** and turn on **Sync automatically**.
 4. Never install from a zip for the pilot: a zip never updates.
 
-Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective@collective-agent`.
+Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective@collective-agent`. Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It is off by default for private marketplaces. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, collective asks them to sync when their copy is more than 14 days older than `released`.
 
 ## 2. Connect their own accounts (3 min)
 
@@ -56,4 +56,12 @@ Collective work holds client and staff data, so it stays off for every pilot mem
 
 Write down for each person: date, plan (Pro or Max), Slack connected (yes or no), send test held in Cowork (yes or no), in chat (yes or no), training setting off (yes or no). That record is the pilot's evidence for Pato.
 
-What the hook also does in their Cowork and Claude Code sessions, as long as collective is installed: it blocks every claude.ai connector write (Gmail and Calendar too), WebFetch, the browser and computer-use tools, and writes into the Google Drive for desktop folder.
+## Tell the person: what the hook blocks, and where
+
+The write guard is a plugin hook. It runs in Claude Code and Cowork, in all of the person's sessions while collective is installed, not only when they talk to collective. It blocks every claude.ai connector write (Gmail and Calendar too), WebFetch, the browser and computer-use tools, and writes into the Google Drive for desktop folder. Chat ignores hooks: there, only the Blocked settings in step 3 protect.
+
+Say this plainly at setup. A person who finds the hook in the way can turn the plugin off on a personal plan. Write down who does, and why.
+
+## Tell the person: one memory per surface
+
+Claude Code keeps personal notes in the scribe's own memory. Cowork and chat keep them in Claude's memory (Settings > Memory). The two do not sync. Pick one surface for "recuerda que..." or say it on each.

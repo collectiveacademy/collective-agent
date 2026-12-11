@@ -6,7 +6,7 @@
     {
       "name": "collective",
       "source": "./plugins/collective",
-      "description": "collective: chief of staff with find-and-answer, catch-up, drafting and librarian directors, plus Drive, Notion and Slack know-how. Read and draft only."
+      "description": "collective: chief of staff with librarian, catch-up, drafting and scribe directors, plus Drive, Notion and Slack know-how. Read and draft only."
     },
     {
       "name": "collective-roles",

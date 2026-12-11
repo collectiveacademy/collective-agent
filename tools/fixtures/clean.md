@@ -1,4 +1,5 @@
 # Preparar una renovación
+actualizado: 2026-12-11 · confirmaciones: 2
 
 ## Qué funciona
 - Enviar un resumen de una página un día antes de la llamada.

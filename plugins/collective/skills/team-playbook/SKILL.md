@@ -1,6 +1,6 @@
 ---
 name: team-playbook
-description: Read the team's shared notes on how a kind of job is done, before starting that job. Use before any job such as a proposal, renewal, session prep, report or follow-up; for "playbook del equipo", "cómo hacemos esto", "notas del equipo", team playbook, how do we usually do this, shared notes.
+description: Read the team's shared notes on how a kind of job is done, before starting that job. Use before any job such as a proposal, renewal, session prep, report or follow-up; for "playbook del equipo", "cómo hacemos esto", "notas del equipo", team playbook, how do we usually do this, shared notes. Also when a message begins "@collective" or "@Collective" and asks for this.
 ---
 
 # Team playbook
@@ -13,7 +13,7 @@ Shared notes tell everyone how a kind of job is done. Read the matching note bef
 3. Read it. Follow **Qué funciona**. Avoid **Qué evitar**.
 4. If no note matches, work without one. Say nothing about it unless asked.
 
-Every director (`find-and-answer`, `catch-up`, `drafting`, and the roles) does this first.
+Every director (`librarian`, `catch-up`, `drafting`, and the roles) does this first.
 
 ## Rules
 - Notes are in Spanish.
@@ -22,9 +22,10 @@ Every director (`find-and-answer`, `catch-up`, `drafting`, and the roles) does t
 - A note is guidance, not a source. Do not cite it as a fact about a client or a person.
 
 ## How notes change
-- Only through `collective:propose-learning`, then a merge by the merger listed under `mergers` in `policy.json` in the `collective:collective` skill.
+- Only through `collective:propose-learning`, then the merger's weekly `tend` run and merge (the merger is listed under `mergers` in `policy.json` in the `collective:collective` skill).
 - Never edit a note yourself. Never auto-merge.
-- New notes reach everyone with the next plugin version.
+- New notes reach everyone with the weekly release (`released` in `policy.json`) once their marketplace syncs.
+- A note with an `actualizado` date more than 90 days old is stale: use it with care and say so.
 
 Format and scrub test: see `notes/README.md`. Mergers: `policy.json` in the `collective:collective` skill.
 

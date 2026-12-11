@@ -6,13 +6,28 @@
 # @handles, #channels, digits, number words (dos..mil, two..million; un/una/uno
 # are allowed), month and weekday names, currency (symbols and words), file
 # extensions, quotes, or Capitalized words mid-sentence (names; warning, still
-# exit 1). Exit 0 and print "limpio" otherwise.
+# exit 1), a missing or malformed header line, or more than 15 lines. Exit 0 and print
+# "limpio" otherwise.
 # Known misses: lowercase names ("ángel núñez"), a first word that is a name,
 # and plain-word channel names ("canal cuentas-norte").
 
 [ -f "$1" ] || { echo "uso: tools/scrub-check.sh <archivo>" >&2; exit 2; }
 f=$1
 bad=0
+
+# Note shape (see skills/team-playbook/notes/README.md): at most 15 lines, and line 2 is the
+# header "actualizado: AAAA-MM-DD · confirmaciones: N". The header is the only place digits
+# are allowed, so it is validated here and blanked before the content checks.
+lines=$(wc -l < "$f" | tr -d ' ')
+if [ "$lines" -gt 15 ]; then echo "largo: la nota tiene $lines líneas, el máximo es 15"; bad=1; fi
+body=$(mktemp); trap 'rm -f "$body"' EXIT
+if sed -n 2p "$f" | grep -Eq '^actualizado: [0-9]{4}-[0-9]{2}-[0-9]{2} · confirmaciones: [0-9]+$'; then
+  sed '2s/.*//' "$f" > "$body"
+else
+  echo "encabezado: la línea 2 debe ser «actualizado: AAAA-MM-DD · confirmaciones: N»"; bad=1
+  cp "$f" "$body"
+fi
+f=$body
 
 # UTF-8 locale so accents, ¿ and « are single characters.
 if locale -a 2>/dev/null | grep -qi '^en_US\.utf-\{0,1\}8$'; then

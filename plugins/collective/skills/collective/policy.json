@@ -1,6 +1,8 @@
 {
   "about": "Single source of truth for collective. The guard hook and every skill read this file. One list per line: the guard reads it with sed. Only the people in editors may change it (see CODEOWNERS). On personal Pro/Max plans this is policy, not enforcement: each person's own connector settings are the real block.",
   "version": "1",
+  "released": "2026-12-11",
+  "released_note": "Date of the last weekly team release (YYYY-MM-DD). The merger sets it on every merge. The collective skill asks the employee to sync when it is more than 14 days old.",
   "editors": ["H (hjbarraza)", "Pato Bichara (CEO)", "Eugenio Elizondo (head of tech)"],
   "mergers": ["H (hjbarraza)"],
   "pilot_members": ["H (hjbarraza)"],
@@ -26,11 +28,11 @@
   },
 
   "roles": {
-    "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["collective-roles:accounts", "collective:find-and-answer", "collective:catch-up", "collective:drafting"],
-    "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["collective-roles:programs-mentors", "collective:find-and-answer", "collective:catch-up", "collective:drafting"],
-    "Leadership": ["collective:find-and-answer", "collective:catch-up", "collective:drafting"],
-    "Knowledge Manager": ["collective:find-and-answer", "collective:catch-up", "collective:drafting", "collective:propose-learning"],
-    "Everyone else": ["collective:find-and-answer", "collective:catch-up", "collective:drafting"],
+    "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["collective-roles:accounts", "collective:librarian", "collective:catch-up", "collective:drafting"],
+    "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["collective-roles:programs-mentors", "collective:librarian", "collective:catch-up", "collective:drafting"],
+    "Leadership": ["collective:librarian", "collective:catch-up", "collective:drafting"],
+    "Knowledge Manager": ["collective:librarian", "collective:catch-up", "collective:drafting", "collective:propose-learning"],
+    "Everyone else": ["collective:librarian", "collective:catch-up", "collective:drafting"],
     "B2C": ["none in v1"]
   }
 }

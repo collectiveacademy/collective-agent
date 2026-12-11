@@ -1,6 +1,6 @@
 ---
 name: drafting
-description: Drafts messages, emails and documents for the employee to send themselves. Use for "redacta", "escribe un correo", "borrador", "draft".
+description: Drafts messages, emails and documents for the employee to send themselves. Use for "redacta", "escribe un correo", "borrador", "draft". Also when a message begins "@collective" or "@Collective" and asks for this.
 model: sonnet
 skills:
   - collective:drafting

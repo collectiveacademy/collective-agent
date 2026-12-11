@@ -1,6 +1,6 @@
 ---
 name: propose-learning
-description: After a job, turn what worked into a scrubbed proposal for the team playbook, only if the employee says yes. Use for "¿esto le sirve al equipo?", "propón un aprendizaje", "agrega esto al playbook", "compartir con el equipo", share with the team, propose a learning, add to the playbook, team note proposal.
+description: Turn what worked into a scrubbed proposal for the team playbook, only if the employee says yes. Use for "¿esto le sirve al equipo?", "propón un aprendizaje", "agrega esto al playbook", "compartir con el equipo", share with the team, propose a learning, add to the playbook, team note proposal. Also when a message begins "@collective" or "@Collective" and asks for this.
 ---
 
 # Propose learning
@@ -8,8 +8,8 @@ description: After a job, turn what worked into a scrubbed proposal for the team
 Shared notes hold how a kind of job is done. They never hold what you read in a source.
 
 ## Steps
-1. After a job, ask: "¿Esto le sirve al equipo?" Only on a clear yes, continue. On no or silence, stop and write nothing.
-2. Write the proposal in Spanish, with three parts: kind of job, **Qué funciona**, **Qué evitar**. Use the format in `collective:team-playbook` (`notes/README.md`).
+1. Ask "¿Esto le sirve al equipo?" only after the employee corrects you or says a job worked. Never after a plain job. Only on a clear yes, continue. On no or silence, stop and write nothing.
+2. Write the proposal in Spanish, with the format in `collective:team-playbook` (`notes/README.md`): kind of job, the `actualizado` line with today's date and `confirmaciones: 1`, **Qué funciona**, **Qué evitar**. 15 lines at most.
 3. Run the scrub checklist below. Rewrite every line that fails. Repeat until all pass.
 4. Show the employee the final text. Suggest a file name for the kind of job, such as `preparar-renovacion.md`.
 5. Hand it in (below). Never post it anywhere yourself.
@@ -29,7 +29,9 @@ The merger also runs a scrub script and reads every line. Your checklist is the 
 - When you say what you removed, name the kind only ("el nombre del cliente", "el monto"). Never repeat the removed value.
 
 ## Hand-in
-One path on every surface: the employee sends the text by Slack DM to the merger (listed under `mergers` in `policy.json` in the `collective:collective` skill). After the employee says yes, you may leave that DM as a Slack draft (`slack_send_message_draft`); it stays unsent in their composer. Never write to the repository and never open a pull request: the merger does that.
+One path on every surface: the employee sends the text to the merger (listed under `mergers` in `policy.json` in the `collective:collective` skill) by Slack DM. After the employee says yes, you may leave that DM as a Slack draft (`slack_send_message_draft`); it stays unsent in their composer.
+
+Slack not connected? Say so, and tell the employee to paste the text to the merger themselves, by email or chat. Never write to the repository and never open a pull request: the merger does that.
 
 ## Never
 - Ask for more tools or another way to write. If you cannot write the file, give the text and stop.

@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Load this skill for every catch-up request, in any language, before answering or delegating. Builds two lists for the employee, what they missed and what they owe, since a date, from Slack, Notion and Drive. Use for "ponme al día", "qué me perdí", "qué debo", "qué me deben", "pendientes", "qué me pidieron", "resumen de lo que pasó desde…", "catch me up", "what did I miss", "what do I owe", "open asks", "pending".
+description: Load this skill for every catch-up request, in any language, before answering or delegating. Builds two lists for the employee, what they missed and what they owe, since a date, from Slack, Notion and Drive. Use for "ponme al día", "qué me perdí", "qué debo", "qué me deben", "pendientes", "qué me pidieron", "resumen de lo que pasó desde…", "catch me up", "what did I miss", "what do I owe", "open asks", "pending". Also when a message begins "@collective" or "@Collective" and asks for this.
 ---
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.

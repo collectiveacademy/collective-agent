@@ -1,6 +1,6 @@
 ---
 name: notion
-description: Specialist for the collective chief of staff. Answers one Notion question (find a page, read a database, check meeting notes, comments or backlinks) with the employee's own access, read-only. Returns findings with citations, or "not found" with the searches it ran.
+description: Specialist for the collective chief of staff. Answers one Notion question (find a page, read a database, check meeting notes, comments or backlinks) with the employee's own access, read-only. Returns findings with citations, or "not found" with the searches it ran. Also when a message begins "@collective" or "@Collective" and asks for this.
 model: haiku
 skills:
   - collective:notion

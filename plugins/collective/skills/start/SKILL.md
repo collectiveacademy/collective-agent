@@ -1,6 +1,6 @@
 ---
 name: start
-description: First-run check for collective. Use when the employee says "empezar", "configurar collective", "start", "setup", "primera vez", "first time", "no funciona Drive/Notion/Slack", or asks whether their connectors work. Asks the role, tests Drive, Notion and Slack, explains how to connect a missing one, confirms language.
+description: First-run check for collective. Use when the employee says "empezar", "configurar collective", "start", "setup", "primera vez", "first time", "no funciona Drive/Notion/Slack", or asks whether their connectors work. Asks the role, tests Drive, Notion and Slack, explains how to connect a missing one, confirms language. Also when a message begins "@collective" or "@Collective" and asks for this.
 ---
 
 # start

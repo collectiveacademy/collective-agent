@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Builds what the employee missed and what they owe since a date, from Slack, Notion and Drive. Use for "ponme al día", "qué me perdí", "qué debo", "pendientes", "catch me up".
+description: Builds what the employee missed and what they owe since a date, from Slack, Notion and Drive. Use for "ponme al día", "qué me perdí", "qué debo", "pendientes", "catch me up". Also when a message begins "@collective" or "@Collective" and asks for this.
 model: sonnet
 skills:
   - collective:catch-up

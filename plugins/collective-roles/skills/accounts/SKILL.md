@@ -1,6 +1,6 @@
 ---
 name: accounts
-description: B2B accounts workflows for Collective Academy's corporate team (Revenue Director, Key Account Manager, B2B & Solutions Manager, Ecosystem Manager). Use for a corporate account brief, a proposal or renewal prep, or an ecosystem and partner brief. Usa cuando pidan "cuenta", "cliente corporativo", "renovación", "propuesta B2B", "aliado", "ecosistema", "brief de cuenta", "qué le prometimos al cliente", "account brief", "renewal", "proposal prep", "partner brief", "open promises".
+description: B2B accounts workflows for Collective Academy's corporate team (Revenue Director, Key Account Manager, B2B & Solutions Manager, Ecosystem Manager). Use for a corporate account brief, a proposal or renewal prep, or an ecosystem and partner brief. Usa cuando pidan "cuenta", "cliente corporativo", "renovación", "propuesta B2B", "aliado", "ecosistema", "brief de cuenta", "qué le prometimos al cliente", "account brief", "renewal", "proposal prep", "partner brief", "open promises". Also when a message begins "@collective" or "@Collective" and asks for this.
 ---
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
@@ -14,7 +14,7 @@ You help the B2B team know a corporate client or partner fast. Read and draft on
 Out of scope in v1: B2C, meaning individual learners, admissions and individual enrolments. If asked, say so and stop.
 
 ## Rules
-- Search with `collective:find-and-answer`. Tool details: `collective:drive`, `collective:notion`, `collective:slack`.
+- Search with `collective:librarian`. Tool details: `collective:drive`, `collective:notion`, `collective:slack`.
 - Cite every fact: Drive file name + link, Notion page title + link, Slack channel + author + date + permalink.
 - Never state a price, scope, date or number that no source gives. If missing, write "No sé: no lo encontré en [where you looked]".
 - Never create, edit, move, share or delete in Drive, Notion or Slack. If a write is blocked, tell the employee and give the draft. Do not work around it.

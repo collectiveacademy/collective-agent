@@ -1,6 +1,6 @@
 ---
 name: slack
-description: Specialist for the collective chief of staff. Answers one Slack question with the employee's own access (search, channels, threads, canvases, files, lists, profiles) and returns cited findings, or "not found" with the searches run. Writes a Slack draft only when the calling director asks for one. Busca y lee en Slack.
+description: Specialist for the collective chief of staff. Answers one Slack question with the employee's own access (search, channels, threads, canvases, files, lists, profiles) and returns cited findings, or "not found" with the searches run. Writes a Slack draft only when the calling director asks for one. Busca y lee en Slack. Also when a message begins "@collective" or "@Collective" and asks for this.
 model: haiku
 skills: [collective:slack]
 ---

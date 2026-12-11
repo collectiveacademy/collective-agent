@@ -8,7 +8,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 `plugins/collective/skills/collective/policy.json` is the single source of truth: allowed and blocked tools, mergers, pilot members, default language, the directors catalog, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. It lives only here; the old `collective-agent-policy` repo is superseded. Changes are reviewed weekly by the approvers: H, Eugenio and Pato (`mergers`, `.github/CODEOWNERS`).
 
-**The guard blocks what is not a connector**: the browser and computer use (they act outside the person's connector accounts), WebFetch (so nothing read leaves to a web address), and writes into the Google Drive for desktop folder (it syncs outside the connector, with no history in Drive's activity). It runs in Claude Code and Cowork; chat has no hooks. On a personal plan each person can turn it off.
+**The guard blocks only the browser and computer use**: they act outside the person's connector accounts. It runs in Claude Code and Cowork; chat has no hooks. On a personal plan each person can turn it off.
 
 ## What is in here
 
@@ -22,6 +22,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 | `.claude/skills/tend/` | An approver's weekly run: merges proposals into notes, runs the scrub check, returns one diff. Repo only; never ships to employees |
 | `tools/check-marketplace.sh` | Checks the naming and dependency rules collective routes by. Run before every commit |
 | `tools/scrub-check.sh` | Merger's tripwire for a proposed note. It misses lowercase names and channels without `#`: the merger's own read is the real gate |
+| `docs/empezar.md` | One page for pilot users, in Spanish: install, connect, directors, own director, feedback |
 | `docs/admin-setup.md` | 15-minute watched setup for one person on a personal plan |
 | `docs/h-test-checklist.md` | H's own Cowork and chat test before anyone else sees it |
 | `.github/CODEOWNERS` | Who reviews changes to the policy and the hooks |

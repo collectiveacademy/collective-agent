@@ -53,9 +53,9 @@ Collective work holds client and staff data, so it stays off for every pilot mem
 
 Write down for each person: date, plan (Pro or Max), Slack connected (yes or no), asked before sending in Cowork (yes or no), in chat (yes or no), training setting off (yes or no). That record is the pilot's evidence for Pato.
 
-## Tell the person: what the hook blocks (not connectors)
+## Tell the person: what the hook blocks (browser only)
 
-The guard is a plugin hook. It runs in Claude Code and Cowork, in all of the person's sessions while collective is installed. It blocks no connector tool. It blocks only what is not a connector: the browser and computer-use tools, WebFetch (so nothing read leaves to a web address), and writes into the Google Drive for desktop folder (it syncs outside the connector). Chat ignores hooks.
+The guard is a plugin hook. It runs in Claude Code and Cowork, in all of the person's sessions while collective is installed. It blocks no connector tool. It blocks only the browser and computer-use tools, which act outside the connector accounts. Chat ignores hooks.
 
 Say this plainly at setup. A person who finds the hook in the way can turn the plugin off on a personal plan. Write down who does, and why.
 

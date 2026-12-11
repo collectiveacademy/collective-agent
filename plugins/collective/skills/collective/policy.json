@@ -11,10 +11,8 @@
   "mode": "full",
   "mode_note": "H, 2026-12-11: \"@collective uses full connectors for all it touches. Drive. Slack. Notion. Etc\". Every connector tool is open: Drive, Docs, Sheets, Slides, Notion, Slack (send too), Gmail (send too), Calendar. The one check lives in the skills and charter, not the guard: before a send, delete, share, move or a change across many items, collective shows exactly what it will do and waits for the employee's yes.",
 
-  "blocked_note": "Not connectors, so still blocked: the browser and computer use, WebFetch (nothing read leaves to a web address), and writes into the Google Drive for desktop folder (it syncs outside the connector).",
+  "blocked_note": "Still blocked, in Code and Cowork: the browser and computer use. They act outside the connector accounts. WebFetch and the synced Drive folder are open (H, 2026-12-11).",
   "blocked_tool_patterns": ["claude-in-chrome__", "Claude_Browser__", "computer-use__", "remote-devices__computer_"],
-  "blocked_builtin_tools": ["WebFetch"],
-  "blocked_paths": ["CloudStorage/GoogleDrive", "/My Drive/", "/Mi unidad/", "/Shared drives/", "/Unidades compartidas/"],
 
 
   "directors_note": "Catalog of directors, one line each: key, then what it does. Each key is plugin collective-<key>, with skill and agent collective-<key>:<key>. Routing is open: collective uses any installed plugin named collective-* whose description starts 'Director for collective.', listed here or not. The catalog lists official directors only; personal ones (mi-<key>, made with new-director) are found by the same rule. It serves the 'Actívalo' line and start. Adding a director: one line here.",

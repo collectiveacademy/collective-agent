@@ -1,0 +1,8 @@
+{
+  "name": "collective-accounts",
+  "displayName": "Collective Accounts",
+  "description": "Director for collective. Loaded by collective. B2B accounts: account history, proposal and renewal prep, partner briefs. Read and draft only.",
+  "author": { "name": "Collective Academy" },
+  "keywords": ["collectiveacademy", "collective-director"],
+  "dependencies": ["collective"]
+}

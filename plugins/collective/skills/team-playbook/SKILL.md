@@ -13,7 +13,7 @@ Shared notes tell everyone how a kind of job is done. Read the matching note bef
 3. Read it. Follow **Qué funciona**. Avoid **Qué evitar**.
 4. If no note matches, work without one. Say nothing about it unless asked.
 
-Every director (`librarian`, `catch-up`, `drafting`, and the roles) does this first.
+Staff (`librarian`) and every director do this first.
 
 ## Rules
 - Notes are in Spanish.

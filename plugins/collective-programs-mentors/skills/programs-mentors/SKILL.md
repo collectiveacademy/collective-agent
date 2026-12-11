@@ -1,7 +1,9 @@
 ---
 name: programs-mentors
-description: Learning and experience team workflows for preparing mentors for corporate programs (Enterprise Experience Managers, Learning Experience Analyst, Learning and Experience Associates, People & Experience Analyst). Use for a mentor briefing pack, a session run-sheet, a post-session report draft, or collecting mentor feedback. Usa cuando pidan "brief para mentor", "preparar sesión", "run sheet", "reporte de sesión", "retro de mentores", "feedback de mentores", "mentor brief", "session prep", "session report". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Director for collective. Loaded by collective. Learning and experience team workflows for preparing mentors for corporate programs: mentor briefing pack, session run-sheet, post-session report draft, mentor feedback.
 ---
+
+If the `collective` skill is not loaded in this conversation, load it first (`collective:collective`); if it is absent, stop and say: "Instala primero el plugin collective."
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
 
@@ -34,7 +36,7 @@ Ask for client, cohort and session date if unclear. Search the client, the cohor
 A timed outline for the session: block, minutes, goal, material. Use only times and goals the sources give. Mark the rest "por definir" for the employee.
 
 ## Post-session report draft
-The employee gives notes, pasted or as a file. Draft: session data, what happened, agreements and next steps (owner and date only if the notes give them), open questions. Add nothing the notes do not say. Mark gaps. Follow `collective:drafting`. The employee sends it.
+The employee gives notes, pasted or as a file. Draft: session data, what happened, agreements and next steps (owner and date only if the notes give them), open questions. Add nothing the notes do not say. Mark gaps. For the draft, if the `collective-drafting:drafting` skill is installed, follow it; otherwise follow the read-and-draft rules in the `collective` skill's `charter.md`. The employee sends it.
 
 ## Mentor feedback threads
 For a channel such as #mentors-general: read the threads, group what mentors said by theme, cite each message. Keep it in the conversation. Do not rate or rank mentors.

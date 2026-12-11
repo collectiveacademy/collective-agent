@@ -1,7 +1,9 @@
 ---
 name: accounts
-description: B2B accounts workflows for Collective Academy's corporate team (Revenue Director, Key Account Manager, B2B & Solutions Manager, Ecosystem Manager). Use for a corporate account brief, a proposal or renewal prep, or an ecosystem and partner brief. Usa cuando pidan "cuenta", "cliente corporativo", "renovación", "propuesta B2B", "aliado", "ecosistema", "brief de cuenta", "qué le prometimos al cliente", "account brief", "renewal", "proposal prep", "partner brief", "open promises". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Director for collective. Loaded by collective. B2B accounts workflows for Collective Academy's corporate team: corporate account brief, proposal or renewal prep, ecosystem and partner brief, open promises to a client.
 ---
+
+If the `collective` skill is not loaded in this conversation, load it first (`collective:collective`); if it is absent, stop and say: "Instala primero el plugin collective."
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
 
@@ -47,4 +49,4 @@ Do not propose a price, scope, date or discount. Show sources; the employee deci
 For an ally or partner: who they are, what Collective did with them, open items, latest contacts, people on both sides. Same format and rules as the account brief.
 
 ## Drafts
-For any email, Slack message or proposal text, follow `collective:drafting`. Draft in the conversation, or as a Slack draft. Never send.
+For any email, Slack message or proposal text, if the `collective-drafting:drafting` skill is installed, follow it; otherwise follow the read-and-draft rules in the `collective` skill's `charter.md`. Draft in the conversation, or as a Slack draft. Never send.

@@ -1,0 +1,8 @@
+{
+  "name": "collective-catch-up",
+  "displayName": "Collective Catch-up",
+  "description": "Director for collective. Loaded by collective. Builds what the employee missed and what they owe, from their own Slack, Notion and Drive. Read and draft only.",
+  "author": { "name": "Collective Academy" },
+  "keywords": ["collectiveacademy", "collective-director"],
+  "dependencies": ["collective"]
+}

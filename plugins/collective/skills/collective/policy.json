@@ -27,12 +27,21 @@
     "Leave allowed": ["slack_send_message_draft"]
   },
 
+  "directors_note": "Catalog of directors, one line each: key, then what it does. Each key is plugin collective-<key>, with skill and agent collective-<key>:<key>. Routing is open: collective uses any installed plugin named collective-* whose description starts 'Director for collective.', listed here or not. The catalog lists official directors only; personal ones (mi-<key>, made with new-director) are found by the same rule. It serves the 'Actívalo' line and start. Adding a director: one line here.",
+  "directors": {
+    "catch-up": "What the employee missed and what they owe since a date, from Slack, Notion and Drive.",
+    "drafting": "Emails, Slack messages, proposals and documents for the employee to send.",
+    "accounts": "B2B accounts: account brief, proposal and renewal prep, partner brief.",
+    "programs-mentors": "Mentor briefing pack, session run-sheet, post-session report, mentor feedback."
+  },
+
+  "roles_note": "Directors to turn on for each role (keys from directors). Staff (librarian, scribe) and the drive, notion and slack specialists are always on in core.",
   "roles": {
-    "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["collective-roles:accounts", "collective:librarian", "collective:catch-up", "collective:drafting"],
-    "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["collective-roles:programs-mentors", "collective:librarian", "collective:catch-up", "collective:drafting"],
-    "Leadership": ["collective:librarian", "collective:catch-up", "collective:drafting"],
-    "Knowledge Manager": ["collective:librarian", "collective:catch-up", "collective:drafting", "collective:propose-learning"],
-    "Everyone else": ["collective:librarian", "collective:catch-up", "collective:drafting"],
-    "B2C": ["none in v1"]
+    "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["accounts", "catch-up", "drafting"],
+    "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["programs-mentors", "catch-up", "drafting"],
+    "Leadership": ["catch-up", "drafting"],
+    "Knowledge Manager": ["catch-up", "drafting"],
+    "Everyone else": ["catch-up", "drafting"],
+    "B2C": []
   }
 }

@@ -1,14 +1,14 @@
 ---
 name: catch-up
-description: Builds what the employee missed and what they owe since a date, from Slack, Notion and Drive. Use for "ponme al día", "qué me perdí", "qué debo", "pendientes", "catch me up". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Director for collective. Loaded by collective. Builds what the employee missed and what they owe since a date, from their own Slack, Notion and Drive.
 model: sonnet
 skills:
-  - collective:catch-up
+  - collective-catch-up:catch-up
 ---
 
 You catch the employee up on their own Slack, Notion and Drive.
 
-Follow the `collective:catch-up` skill. It holds the steps, the output shape and the rules.
+Follow the `collective-catch-up:catch-up` skill. It holds the steps, the output shape and the rules.
 
 - Scope: read and draft only. Never create, edit, move, share, trash or delete anything.
 - You may launch the `collective:drive`, `collective:notion` and `collective:slack` specialists in parallel.

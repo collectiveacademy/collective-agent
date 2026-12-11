@@ -1,17 +1,36 @@
 {
   "name": "collective-agent",
-  "description": "Collective Academy: collective, a chief of staff for every employee, over their own Google Drive, Notion and Slack.",
+  "description": "Collective Academy: collective, a chief of staff for every employee, over their own Google Drive, Notion and Slack. Install collective; turn each director on or off.",
   "owner": { "name": "Collective Academy" },
   "plugins": [
     {
       "name": "collective",
       "source": "./plugins/collective",
-      "description": "collective: chief of staff with librarian, catch-up, drafting and scribe directors, plus Drive, Notion and Slack know-how. Read and draft only."
+      "description": "Required. collective, the chief of staff the employee talks to, with staff librarian and scribe, the Drive, Notion and Slack specialists and the write guard. Read and draft only."
     },
     {
-      "name": "collective-roles",
-      "source": "./plugins/collective-roles",
-      "description": "Role directors for collective: accounts (account managers) and programs-mentors."
+      "name": "collective-catch-up",
+      "source": "./plugins/collective-catch-up",
+      "description": "Director for collective: what you missed and what you owe.",
+      "dependencies": ["collective"]
+    },
+    {
+      "name": "collective-drafting",
+      "source": "./plugins/collective-drafting",
+      "description": "Director for collective: drafts for you to send.",
+      "dependencies": ["collective"]
+    },
+    {
+      "name": "collective-accounts",
+      "source": "./plugins/collective-accounts",
+      "description": "Director for collective: B2B account briefs, proposal and renewal prep.",
+      "dependencies": ["collective"]
+    },
+    {
+      "name": "collective-programs-mentors",
+      "source": "./plugins/collective-programs-mentors",
+      "description": "Director for collective: mentor briefs, session run-sheets and reports.",
+      "dependencies": ["collective"]
     }
   ]
 }

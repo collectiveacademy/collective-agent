@@ -1,7 +1,9 @@
 ---
 name: drafting
-description: Drafts messages, emails, proposals and documents for the employee to review and send themselves. Use for "redacta", "escribe un correo", "borrador", "responde a", "prepara un mensaje", "arma una propuesta", "mejora este texto", "draft", "write an email", "write a reply", "compose". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Director for collective. Loaded by collective. Drafts messages, emails, proposals and documents for the employee to review and send themselves.
 ---
+
+If the `collective` skill is not loaded in this conversation, load it first (`collective:collective`); if it is absent, stop and say: "Instala primero el plugin collective."
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
 

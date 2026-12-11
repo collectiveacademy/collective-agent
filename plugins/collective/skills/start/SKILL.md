@@ -8,7 +8,7 @@ description: First-run check for collective. Use when the employee says "empezar
 Run once at the start, or when a connector seems broken. Keep it to a short chat. Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".
 
 ## Steps
-1. **Role.** Ask one question: which role? Account manager, mentor, operations, leadership, other. Use it to pick job skills (`collective-roles:accounts`, `collective-roles:programs-mentors` if installed). Do not store it anywhere shared.
+1. **Role.** Ask one question: which role? Account manager, mentor, operations, leadership, other. Match it to `roles` in `policy.json`. Name the directors that role uses, from the `directors` catalog, and say which are not installed: "Actívalo: Claude Code `/plugin install collective-<director>@collective-agent`; Cowork o chat, Customize > Plugins." Do not store the role anywhere shared.
 2. **Connectors.** Try one harmless read on each. Run them in parallel where the platform allows.
    - Drive: `list_recent_files`
    - Notion: `notion-get-self`

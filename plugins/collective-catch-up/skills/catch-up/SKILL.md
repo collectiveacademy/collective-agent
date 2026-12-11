@@ -1,7 +1,9 @@
 ---
 name: catch-up
-description: Load this skill for every catch-up request, in any language, before answering or delegating. Builds two lists for the employee, what they missed and what they owe, since a date, from Slack, Notion and Drive. Use for "ponme al día", "qué me perdí", "qué debo", "qué me deben", "pendientes", "qué me pidieron", "resumen de lo que pasó desde…", "catch me up", "what did I miss", "what do I owe", "open asks", "pending". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Director for collective. Loaded by collective. Builds two lists for the employee, what they missed and what they owe since a date, from their own Slack, Notion and Drive.
 ---
+
+If the `collective` skill is not loaded in this conversation, load it first (`collective:collective`); if it is absent, stop and say: "Instala primero el plugin collective."
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
 
@@ -51,4 +53,4 @@ If a list is empty, say "nada" and where you looked.
 - Never guess a deadline, name or number. If it is not in the source, leave it out.
 - Report what each source says. Do not judge a person's work or performance.
 - Never share items outside this conversation: client, learner and staff names, message text, file names, links.
-- Offer to draft replies with `collective:drafting`. Do not send anything.
+- Offer to draft replies (with `collective-drafting:drafting` if it is installed). Do not send anything.

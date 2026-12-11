@@ -1,0 +1,8 @@
+{
+  "name": "collective-drafting",
+  "displayName": "Collective Drafting",
+  "description": "Director for collective. Loaded by collective. Drafts emails, Slack messages and documents for the employee to send. Read and draft only.",
+  "author": { "name": "Collective Academy" },
+  "keywords": ["collectiveacademy", "collective-director"],
+  "dependencies": ["collective"]
+}

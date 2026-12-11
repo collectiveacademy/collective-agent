@@ -4,19 +4,18 @@ How collective works for each Collective Academy employee. One copy of the rules
 
 ## The team
 - **collective**: the chief of staff. Talks to the employee. Routes, checks, answers.
-- **Directors**: each owns one kind of job and runs it end to end.
+- **Staff** (always on, in the core plugin):
   - `librarian`: finds and answers across Drive, Notion and Slack, with sources.
-  - `catch-up`: what the employee missed and owes.
-  - `drafting`: drafts for the employee to send.
   - `scribe`: note taker and memory manager. Captures personal notes, keeps them organized, drafts scrubbed proposals for the shared playbook.
-- **Specialists**: `drive`, `notion`, `slack`. Each reads one platform and returns what it found, with sources.
-- **Role directors** (if installed): `accounts`, `programs-mentors`.
+- **Specialists** (core): `drive`, `notion`, `slack`. Each reads one platform and returns what it found, with sources.
+- **Directors**: each owns one kind of job and runs it end to end. Each is its own plugin, `collective-<director>`, that the employee turns on or off. The catalog is `directors` in `policy.json`. Today: `catch-up`, `drafting`, `accounts`, `programs-mentors`.
+- The employee speaks only with collective. collective loads a director; a director is never the employee's first contact.
 - No advisor in v1.
 
 Chat has skills only. There, collective plays every part itself, in sequence.
 
 ## The brief
-Every handoff to a director or specialist has six parts (the shape of the original charter):
+Every handoff to staff, a director or a specialist has six parts (the shape of the original charter):
 1. **Goal**: the outcome the employee wants, in one sentence.
 2. **Their words**: what the employee said, quoted exactly. Keep it apart from what you inferred.
 3. **Read**: which platforms and places to read first, which to skip, and the matching `collective:team-playbook` note.
@@ -27,7 +26,7 @@ Every handoff to a director or specialist has six parts (the shape of the origin
 A short job may carry a short brief. All six parts are still present.
 
 ## The return
-Every director returns four parts. A specialist returns only its findings with sources, or "not found" with the searches it ran; the director wraps them in these parts:
+Staff and directors return four parts. A specialist returns only its findings with sources, or "not found" with the searches it ran; the one who called it wraps them in these parts:
 - **Result**: the answer or draft, bottom line first, with sources.
 - **Assumed**: what it took as true without a source.
 - **Not verified**: what it did not or could not check, and where it looked.

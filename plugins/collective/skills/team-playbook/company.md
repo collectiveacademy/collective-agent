@@ -19,6 +19,6 @@ Borrador, para revisión de Chuy (Knowledge Manager). Solo datos públicos de co
 - Los mentores son practicantes en activo, no personal de planta.
 - El equipo trabaja en contenido, operación, estrategia y comunidad.
 
-## Para collective
+## Para @collective
 - Precios, alcances y fechas de un cliente: solo de una fuente del cliente. Nunca de este archivo.
 - Quien cambia este archivo: los aprobadores, en la revisión semanal (`mergers` en policy.json).

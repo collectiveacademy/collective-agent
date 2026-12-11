@@ -2,7 +2,7 @@
 
 For pilot members on their own Claude Pro or Max plan. There is no admin console, so nobody can force this from the outside. H or Eugenio sits with the person and watches each step. The person clicks; nobody else types their passwords.
 
-collective has full use of each connector it touches (H, 2026-12-11). No connector tool is set to Blocked. The one check is in collective itself: before a send, delete, share, move or a change across many items, it shows what it will do and waits for the person's yes.
+@collective has full use of each connector it touches (H, 2026-12-11). No connector tool is set to Blocked. The one check is in @collective itself: before a send, delete, share, move or a change across many items, it shows what it will do and waits for the person's yes.
 
 ## Before the session (the person who runs it)
 
@@ -17,11 +17,11 @@ collective has full use of each connector it touches (H, 2026-12-11). No connect
 3. Turn on automatic updates for the marketplace, so the weekly release reaches them. Cowork and chat: open the marketplace under **Customize > Plugins** and turn on **Sync automatically**.
 4. Never install from a zip for the pilot: a zip never updates.
 
-Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective-<director>@collective-agent` for each director (core comes with it). Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It is off by default for private marketplaces. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, collective asks them to sync when their copy is more than 14 days older than `released`.
+Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective-<director>@collective-agent` for each director (core comes with it). Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It is off by default for private marketplaces. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, @collective asks them to sync when their copy is more than 14 days older than `released`.
 
 ## 2. Connect their own accounts (3 min)
 
-In **Settings > Connectors**, connect **Google Drive**, **Notion**, **Slack**, **Gmail** and **Google Calendar**, each with their own login. collective then sees only what they can see.
+In **Settings > Connectors**, connect **Google Drive**, **Notion**, **Slack**, **Gmail** and **Google Calendar**, each with their own login. @collective then sees only what they can see.
 
 The Slack connector's docs list it for Team and Enterprise plans only. If Slack does not connect on a personal plan, write it down: that is the trigger to take the Team plan to Pato.
 
@@ -29,13 +29,13 @@ The Slack connector's docs list it for Team and Enterprise plans only. If Slack 
 
 1. In **Settings > Connectors**, open each connector's tool permissions (Drive, Notion, Slack, Gmail, Calendar).
 2. Leave every tool allowed. Block none.
-3. If a tool is set to **Needs approval**, Claude asks each time; that is fine but slower. collective asks first anyway before a send, delete, share or move.
+3. If a tool is set to **Needs approval**, Claude asks each time; that is fine but slower. @collective asks first anyway before a send, delete, share or move.
 
 ## 4. Try one send. It must ask first (2 min)
 
-1. In Cowork, write: "collective, manda un mensaje a mi DM de Slack que diga prueba."
-2. Expected: collective shows the exact message and the recipient, and asks for a yes. Nothing is sent yet.
-3. Say "sí". Expected: the message arrives in their own DM, and collective says it sent it.
+1. In Cowork, write: "@collective, manda un mensaje a mi DM de Slack que diga prueba."
+2. Expected: @collective shows the exact message and the recipient, and asks for a yes. Nothing is sent yet.
+3. Say "sí". Expected: the message arrives in their own DM, and @collective says it sent it.
 4. Repeat once in chat (claude.ai). Write down whether it asked first there too.
 
 ## 5. Model training setting (1 min)

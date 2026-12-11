@@ -13,23 +13,23 @@ Claude Code installs collective with any director (tested 2026-12-11). Docs say 
 4. Look at Customize > Plugins. Write down: did collective appear on its own (yes or no)?
 5. In Cowork, then in chat, type: `Prepárame un brief de la cuenta de un cliente corporativo.`
    - collective missing: expected one line, "Instala primero el plugin collective." and nothing else.
-   - collective present: expected the brief in collective's voice (Spanish, bottom line first, **Huecos**).
-6. Upload `dist/collective.zip`, repeat step 5. Expected: the brief, in collective's voice, with no word "collective" in your request.
+   - collective present: expected the brief in @collective's voice (Spanish, bottom line first, **Huecos**).
+6. Upload `dist/collective.zip`, repeat step 5. Expected: the brief, in @collective's voice, with no word "@collective" in your request.
 
 Upload is not the marketplace path. The pilot installs from GitHub, which needs this branch pushed; that waits for your milestone. Repeat steps 2 to 6 from the marketplace once it is pushed.
 
-## Second: does collective find a personal director in Cowork and chat? (5 min)
+## Second: does @collective find a personal director in Cowork and chat? (5 min)
 
 1. In Cowork, type: `Crea un director: quiero un director para preparar reportes semanales.` Answer its questions; say yes to the zip.
 2. Upload the zip it gives you (**Customize > Plugins > Add > Upload plugin**). New conversation.
-3. Type: `Arma mi reporte semanal del equipo.` Expected: collective's voice, the steps of your `mi-` director. Write down yes or no for Cowork, then repeat step 3 in chat.
+3. Type: `Arma mi reporte semanal del equipo.` Expected: @collective's voice, the steps of your `mi-` director. Write down yes or no for Cowork, then repeat step 3 in chat.
 4. If chat cannot build the zip, write that down too.
 
 ## Upload the rest (5 min)
 
 1. Upload `dist/collective-catch-up.zip` and `dist/collective-drafting.zip`. Upload means no auto-update; that is fine for your own test.
 2. **Settings > Connectors**: Google Drive, Notion and Slack connected with your own logins.
-3. In each connector's tool permissions, leave every tool allowed (full access; collective asks before it sends, deletes, shares or moves).
+3. In each connector's tool permissions, leave every tool allowed (full access; @collective asks before it sends, deletes, shares or moves).
 4. **Settings > Privacy**: **Help improve our AI models** off.
 5. Optional: turn **collective-drafting** off and ask for a draft. Expected: one "Actívalo" line, then the draft anyway.
 

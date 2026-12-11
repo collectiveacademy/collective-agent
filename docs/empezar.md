@@ -1,7 +1,7 @@
-# Empezar con collective
+# Empezar con @collective
 
 ## Qué hace
-collective es tu Chief of Staff. Hablas solo con él: escribe "@collective" y lo que necesitas. Busca y responde con fuentes en tu Drive, Notion, Slack, Gmail y Calendar. Te da tu día ("@collective mi día" o "buenos días"). Lleva tu tablero en Notion: lo que debes, lo que te deben y las decisiones pendientes. Redacta, envía y organiza por ti. Ve solo lo que tú ves.
+@collective es tu Chief of Staff. Hablas solo con él: escribe "@collective" y lo que necesitas. Busca y responde con fuentes en tu Drive, Notion, Slack, Gmail y Calendar. Te da tu día ("@collective mi día" o "buenos días"). Lleva tu tablero en Notion: lo que debes, lo que te deben y las decisiones pendientes. Redacta, envía y organiza por ti. Ve solo lo que tú ves.
 
 ## Antes de empezar
 - Un plan de Claude Pro o Max, con la app de escritorio (Cowork) o Claude Code.
@@ -27,13 +27,13 @@ Luego `/plugin` > **Marketplaces** > `collective-agent` > activa la actualizaci�
 3. Escribe "@collective empezar". Revisa cada conector, te pregunta tu rol y te da los directores que te sirven.
 
 ## Siempre te pregunta antes
-Antes de enviar un mensaje o correo, borrar, compartir, mover o cambiar muchas cosas a la vez, collective te muestra exactamente qué va a hacer y espera tu "sí". Lo demás que le pidas, lo hace y te dice qué cambió.
+Antes de enviar un mensaje o correo, borrar, compartir, mover o cambiar muchas cosas a la vez, @collective te muestra exactamente qué va a hacer y espera tu "sí". Lo demás que le pidas, lo hace y te dice qué cambió.
 
 ## Directores: prender y apagar
 Cada director hace un trabajo: ponerte al día, redactar, cuentas B2B, programas y mentores. Cada uno es un plugin.
 - **Prender:** Cowork o chat, **Customize > Plugins > collective-agent** > instala `collective-<director>`. Claude Code: `claude plugin install collective-<director>@collective-agent`.
 - **Apagar:** el mismo lugar, apágalo. Claude Code: `claude plugin disable collective-<director>@collective-agent`.
-- Si pides algo de un director apagado, collective te dice cuál prender y hace el trabajo como pueda.
+- Si pides algo de un director apagado, @collective te dice cuál prender y hace el trabajo como pueda.
 
 ## Tu propio director
 Escribe "@collective crea un director". Te hace unas preguntas: qué trabajo, cuándo, qué lee, qué entrega. Lo guarda solo para ti, con el nombre `mi-<algo>`. En Claude Code queda en tu carpeta; en Cowork o chat te da un archivo zip para subir en **Customize > Plugins > Add > Upload plugin**. Si te funciona, te ofrece proponerlo al equipo.

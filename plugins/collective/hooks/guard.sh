@@ -3,6 +3,7 @@
 # Reads the PreToolUse JSON on stdin. Exit 2 blocks the call; stderr is the reason Claude sees.
 # Mode "mcp": on claude.ai connectors (server claude_ai_* or a UUID, as the desktop app names them),
 #   allow only read verbs and slack_send_message_draft. Other MCP servers are left alone.
+# Browser and computer-use tools (claude-in-chrome, Claude_Browser, computer-use) are blocked under any prefix.
 # Mode "files": block Bash, Write and Edit that touch the Google Drive for desktop folder (it syncs to Drive).
 input=$(cat)
 say() { printf '%s\n' "collective (piloto): solo lectura y borradores. $1 Deja el borrador en la conversación (o como borrador de Slack) para que la persona lo envíe. No busques otra forma." >&2; exit 2; }
@@ -10,6 +11,10 @@ say() { printf '%s\n' "collective (piloto): solo lectura y borradores. $1 Deja e
 case "$1" in
 mcp)
   tool=$(printf '%s' "$input" | sed -n 's/.*"tool_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
+  case "$tool" in
+    *claude-in-chrome__*|*Claude_Browser__*|*computer-use__*|*remote-devices__computer_*)
+      say "El navegador y el control del equipo están bloqueados en el piloto." ;;
+  esac
   rest=${tool#mcp__}; server=${rest%%__*}; name=${tool##*__}
   is_connector=no
   case "$server" in claude_ai_*) is_connector=yes ;; esac

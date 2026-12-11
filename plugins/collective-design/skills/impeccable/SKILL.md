@@ -7,7 +7,7 @@ argument-hint: "[shape · audit|critique · animate|bolder|colorize|delight|layo
 license: Apache 2.0
 ---
 
-**Collective bundle.** This copy ships without `scripts/` (see `NOTICE.md`). The launcher and its binary are unavailable: skip every `scripts/impeccable` command (context, detectors, pin, live, generate), take the **Launcher unavailable** path below at once, and do the checks by reading the code against `reference/` and `reference/craft-floor.md`. Do not download the engine. Live mode needs a browser, which collective blocks: it is unavailable.
+**Collective bundle.** This copy ships without `scripts/` (see `NOTICE.md`). The launcher and its binary are unavailable: skip every `scripts/impeccable` command (context, detectors, pin, live, generate), take the **Launcher unavailable** path below at once, and do the checks by reading the code against `reference/` and `reference/craft-floor.md`. Do not download the engine, and do not print the "Context loading did not run" notice: this is expected, and the reply stays in the employee's language. Live mode needs a browser, which collective blocks: it is unavailable.
 
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
 

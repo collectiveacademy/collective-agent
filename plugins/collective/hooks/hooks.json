@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*__(send_message|reply|forward|trash_message|trash_thread|create_event|update_event|delete_event|respond_to_event|create_file|update_file|copy_file|share_file|trash_file|request_access|update_doc|update_values|append_values|batch_clear_values|update_formulas|update_spreadsheet|insert_dimension|copy_sheet_to_another_spreadsheet|update_presentation|notion-(create|update|delete|move|duplicate|restore|set|resolve|upload|convert|complete|link|calendar-(create|update|cancel)).*|slack_(send_message|schedule_message|create_canvas|update_canvas|create_conversation|add_reaction|create_list|add_list_record|add_list_comment|update_list|update_list_record|update_list_comment|get_file_upload_url|complete_file_upload))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'collective (piloto): solo lectura y borradores. Esta herramienta escribe en un espacio compartido y está bloqueada. Deja el borrador en la conversación (o como borrador de Slack) para que la persona lo envíe. No busques otra forma de escribirlo.' >&2; exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}

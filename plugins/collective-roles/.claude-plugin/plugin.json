@@ -1,0 +1,9 @@
+{
+  "name": "collective-roles",
+  "displayName": "Collective Roles",
+  "version": "0.1.0",
+  "description": "Role directors for collective: accounts (account history, proposal and renewal prep) and programs-mentors (session prep, briefs, post-session reports). Read and draft only.",
+  "author": { "name": "Collective Academy" },
+  "keywords": ["collectiveacademy", "account-management", "mentors"],
+  "dependencies": ["collective"]
+}

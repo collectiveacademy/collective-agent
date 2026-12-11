@@ -1,0 +1,17 @@
+{
+  "name": "collective-cos",
+  "description": "Collective Academy: collective, a chief of staff for every employee, over their own Google Drive, Notion and Slack.",
+  "owner": { "name": "Collective Academy" },
+  "plugins": [
+    {
+      "name": "collective",
+      "source": "./plugins/collective",
+      "description": "collective: chief of staff with find-and-answer, catch-up, drafting and librarian directors, plus Drive, Notion and Slack know-how. Read and draft only."
+    },
+    {
+      "name": "collective-roles",
+      "source": "./plugins/collective-roles",
+      "description": "Role directors for collective: accounts (account managers) and programs-mentors."
+    }
+  ]
+}

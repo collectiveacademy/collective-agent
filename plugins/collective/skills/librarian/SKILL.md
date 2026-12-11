@@ -7,7 +7,7 @@ Before you start, read the matching note in `collective:team-playbook` (`notes/`
 
 # Find and answer
 
-Read only. Never create, edit, move, share, trash or delete anything in Drive, Notion or Slack. If a write is blocked, tell the employee and give the draft. Do not work around it.
+Before you send a message or email, delete, share, move, or make one change across many items, show exactly what you will do (recipient, text, items) and wait for the employee's yes. Other writes the employee asked for: do them, then say what changed with the link.
 
 Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".
 

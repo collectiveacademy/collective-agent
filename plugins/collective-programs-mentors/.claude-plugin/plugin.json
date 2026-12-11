@@ -1,7 +1,7 @@
 {
   "name": "collective-programs-mentors",
   "displayName": "Collective Programs and Mentors",
-  "description": "Director for collective. Loaded by collective. Learning and experience team: mentor briefs, session run-sheets, post-session reports. Read and draft only.",
+  "description": "Director for collective. Loaded by collective. Learning and experience team: mentor briefs, session run-sheets, post-session reports.",
   "author": { "name": "Collective Academy" },
   "keywords": ["collectiveacademy", "collective-director"],
   "dependencies": ["collective"]

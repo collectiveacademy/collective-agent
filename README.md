@@ -2,20 +2,20 @@
 
 # Collective Agent
 
-A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion, Slack, Gmail and Calendar sign-ins, so it sees only what they can see. The person talks only to collective. collective finds and answers with sources, and hands jobs to directors (catch-up, drafting, accounts, programs and mentors), each a plugin the person turns on or off. It keeps one page of state per person ("Mi tablero") and gives a morning brief on request ("mi día"). In the pilot it reads and drafts only: the person sends.
+A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion, Slack, Gmail and Calendar sign-ins, so it sees only what they can see. The person talks only to collective. collective finds and answers with sources, and hands jobs to directors (catch-up, drafting, accounts, programs and mentors), each a plugin the person turns on or off. It keeps one page of state per person ("Mi tablero") and gives a morning brief on request ("mi día"). It has full use of the connectors it touches: Drive, Docs, Sheets, Slides, Notion, Slack, Gmail and Calendar, sending included. Before it sends, deletes, shares, moves or changes many items, it shows exactly what it will do and waits for the person's yes.
 
 ## Policy: one file
 
 `plugins/collective/skills/collective/policy.json` is the single source of truth: allowed and blocked tools, mergers, pilot members, default language, the directors catalog, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. It lives only here; the old `collective-agent-policy` repo is superseded. Changes are reviewed weekly by the approvers: H, Eugenio and Pato (`mergers`, `.github/CODEOWNERS`).
 
-**On personal Pro/Max plans this is policy, not enforcement.** Each person can turn the plugin or its hook off. What actually blocks writes is each person's own connector settings (every write tool set to Blocked), set in a watched setup: `docs/admin-setup.md`. A Team or Enterprise plan would let an Owner enforce it.
+**The guard blocks what is not a connector**: the browser and computer use (they act outside the person's connector accounts), WebFetch (so nothing read leaves to a web address), and writes into the Google Drive for desktop folder (it syncs outside the connector, with no history in Drive's activity). It runs in Claude Code and Cowork; chat has no hooks. On a personal plan each person can turn it off.
 
 ## What is in here
 
 | Path | What |
 |---|---|
 | `.claude-plugin/marketplace.json` | Marketplace `collective-agent` |
-| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, `gmail`, `calendar`, skills `start`, `mi-dia`, `tablero`, `new-director`, the write-guard and directors hooks, evals |
+| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, `gmail`, `calendar`, skills `start`, `mi-dia`, `tablero`, `new-director`, the guard (non-connector tools) and directors hooks, evals |
 | `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/` | One plugin per director, each optional. Each depends on `collective` only |
 | `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal. Five seed notes, draft for the Knowledge Manager's review |
 | `plugins/collective/skills/team-playbook/company.md` | Company facts from the public site, draft for the Knowledge Manager's review |
@@ -45,8 +45,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 ## Mi tablero and mi día
 
-- **Mi tablero**: one private Notion page per person: Debo, Me deben, Decisiones pendientes, Hecho. The person creates it from the template collective gives; collective reads it first and proposes each change; the person says yes.
-- **Who writes it.** Default, every surface: collective shows the edit, the person pastes it (`notion-update-page` stays Blocked in connector settings). Optional in Claude Code and Cowork: the person writes the page link to `~/.claude/collective/tablero` in their own terminal; the guard then allows `notion-update-page` for that page id only and blocks agent writes to that file. This needs `notion-update-page` unblocked at the connector, which chat would not guard: H decides before anyone turns it on.
+- **Mi tablero**: one private Notion page per person: Debo, Me deben, Decisiones pendientes, Hecho. collective creates it, reads it first and writes it directly: what the person asks at once, what it finds after one yes.
 - **Mi día**: on request ("mi día", "buenos días"): today's meetings with prep, what is owed, who owes, decisions, what is new in Gmail and Slack, and proposed tablero changes. No schedule.
 
 ## Slack

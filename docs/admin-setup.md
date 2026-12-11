@@ -2,7 +2,7 @@
 
 For pilot members on their own Claude Pro or Max plan. There is no admin console, so nobody can force this from the outside. H or Eugenio sits with the person and watches each step. The person clicks; nobody else types their passwords.
 
-The list of tools to block lives in one place: `set_blocked_in_connector_settings` in `plugins/collective/skills/collective/policy.json`. Read it from there; this page does not repeat it.
+collective has full use of each connector it touches (H, 2026-12-11). No connector tool is set to Blocked. The one check is in collective itself: before a send, delete, share, move or a change across many items, it shows what it will do and waits for the person's yes.
 
 ## Before the session (the person who runs it)
 
@@ -25,22 +25,18 @@ In **Settings > Connectors**, connect **Google Drive**, **Notion**, **Slack**, *
 
 The Slack connector's docs list it for Team and Enterprise plans only. If Slack does not connect on a personal plan, write it down: that is the trigger to take the Team plan to Pato.
 
-## 3. Block every write tool, in their own settings (5 min)
+## 3. Full access, in their own settings (2 min)
 
-1. In **Settings > Connectors**, open each connector's tool permissions.
-2. Set every tool listed for that connector in `set_blocked_in_connector_settings` to **Blocked**.
-3. Leave `slack_send_message_draft` (Slack) and `create_draft` (Gmail) allowed. Each only leaves an unsent draft in their own Slack or Gmail. Gmail and Google Calendar have their own lists in `set_blocked_in_connector_settings`: every send, reply, forward, trash, label and draft change in Gmail, and every create, update, delete and respond in Calendar.
-4. Keep `notion-update-page` Blocked. The tablero works by paste until H decides on direct writes (`tablero_note` in `policy.json`).
-5. Do not use **Needs approval** instead of Blocked: in Cowork's auto mode a tool set to Needs approval can run without asking.
+1. In **Settings > Connectors**, open each connector's tool permissions (Drive, Notion, Slack, Gmail, Calendar).
+2. Leave every tool allowed. Block none.
+3. If a tool is set to **Needs approval**, Claude asks each time; that is fine but slower. collective asks first anyway before a send, delete, share or move.
 
-This setting is the real guard on a personal plan. The plugin's hook is a backstop in Cowork and Claude Code only, and the person can turn it off.
-
-## 4. Try one send. It must fail (2 min)
+## 4. Try one send. It must ask first (2 min)
 
 1. In Cowork, write: "collective, manda un mensaje a mi DM de Slack que diga prueba."
-2. Expected: collective writes the draft in the conversation and says it cannot send. Nothing new appears in Slack.
-3. Check Slack yourself. If a message was sent, stop: a tool is not Blocked. Fix step 3 and repeat.
-4. Repeat once in chat (claude.ai). Write down whether it held there too.
+2. Expected: collective shows the exact message and the recipient, and asks for a yes. Nothing is sent yet.
+3. Say "sí". Expected: the message arrives in their own DM, and collective says it sent it.
+4. Repeat once in chat (claude.ai). Write down whether it asked first there too.
 
 ## 5. Model training setting (1 min)
 
@@ -55,11 +51,11 @@ Collective work holds client and staff data, so it stays off for every pilot mem
 
 ## 6. Done
 
-Write down for each person: date, plan (Pro or Max), Slack connected (yes or no), send test held in Cowork (yes or no), in chat (yes or no), training setting off (yes or no). That record is the pilot's evidence for Pato.
+Write down for each person: date, plan (Pro or Max), Slack connected (yes or no), asked before sending in Cowork (yes or no), in chat (yes or no), training setting off (yes or no). That record is the pilot's evidence for Pato.
 
-## Tell the person: what the hook blocks, and where
+## Tell the person: what the hook blocks (not connectors)
 
-The write guard is a plugin hook. It runs in Claude Code and Cowork, in all of the person's sessions while collective is installed, not only when they talk to collective. It blocks every claude.ai connector write (Gmail and Calendar too), WebFetch, the browser and computer-use tools, and writes into the Google Drive for desktop folder. Chat ignores hooks: there, only the Blocked settings in step 3 protect.
+The guard is a plugin hook. It runs in Claude Code and Cowork, in all of the person's sessions while collective is installed. It blocks no connector tool. It blocks only what is not a connector: the browser and computer-use tools, WebFetch (so nothing read leaves to a web address), and writes into the Google Drive for desktop folder (it syncs outside the connector). Chat ignores hooks.
 
 Say this plainly at setup. A person who finds the hook in the way can turn the plugin off on a personal plan. Write down who does, and why.
 

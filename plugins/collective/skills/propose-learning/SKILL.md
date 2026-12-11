@@ -35,7 +35,7 @@ Slack not connected? Say so, and tell the employee to paste the text to an appro
 
 ## Never
 - Ask for more tools or another way to write. If you cannot write the file, give the text and stop.
-- Auto-merge, post, send, or edit shared files in Drive, Notion or Slack. Read and draft only (pilot).
+- Auto-merge or edit the repository. Before you send a message or email, delete, share, move, or make one change across many items, show exactly what you will do (recipient, text, items) and wait for the employee's yes. Other writes the employee asked for: do them, then say what changed with the link.
 - Copy from the employee's personal notes.
 - Guess a missing step. Ask, or write "No sé".
 

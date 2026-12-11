@@ -1,7 +1,7 @@
 {
   "name": "collective",
   "displayName": "Collective",
-  "description": "collective, the chief of staff for every Collective Academy employee. Librarian finds and answers across your own Google Drive, Notion and Slack; catch-up, drafting, and a scribe that keeps your notes and shared learnings. Read and draft only: you send.",
+  "description": "collective, the chief of staff for every Collective Academy employee. Librarian finds and answers across your own Google Drive, Notion and Slack; catch-up, drafting, and a scribe that keeps your notes and shared learnings. Full use of your connectors; asks before it sends, deletes, shares or moves.",
   "author": { "name": "Collective Academy" },
   "keywords": ["collectiveacademy", "chief-of-staff", "google-drive", "notion", "slack", "spanish"]
 }

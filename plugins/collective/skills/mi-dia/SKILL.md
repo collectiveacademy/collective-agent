@@ -12,7 +12,7 @@ On demand only. One screen. Reply in the language of the employee's last message
 2. **Today.** Follow `collective:calendar`: today's events in the employee's time zone.
 3. **New since yesterday.** In parallel where agents exist (Code, Cowork: `collective:calendar`, `collective:gmail`, `collective:slack`; chat: one after another): unread or unanswered email from the last day (`collective:gmail`), Slack mentions and DMs from the last day (`collective:slack`). Skip a platform that is not connected and say so.
 4. **Prep.** For each meeting, one line from a source (last thread with those people, the doc in the invite). No source: no line.
-5. **Changes.** Propose tablero changes from what you read (new asks, things done), as `collective:tablero` says. Apply nothing without a yes.
+5. **Changes.** Propose tablero changes from what you read (new asks, things done), as `collective:tablero` says, and write them after one yes.
 
 ## Shape
 **Hoy**: the one thing that matters most, first line.

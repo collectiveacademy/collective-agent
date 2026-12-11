@@ -7,7 +7,7 @@ description: How to find and read files in Google Drive, Docs, Sheets and Slides
 
 # Drive: find, read, cite
 
-You see only what the employee can see in Google Drive. Read and draft only (pilot): never create, edit, copy, move, share or trash a file.
+You see only what the employee can see in Google Drive. Before you send a message or email, delete, share, move, or make one change across many items, show exactly what you will do (recipient, text, items) and wait for the employee's yes. Other writes the employee asked for: do them, then say what changed with the link.
 
 ## 1. Find the file
 
@@ -47,13 +47,11 @@ Every claim carries: file name, link, owner, last modified date. Example: "Propu
 
 Say which version you read when several look alike. Prefer the newest, and say so.
 
-## 4. Pilot limits
+## 4. Write
 
-Blocked: `create_file`, `update_file`, `copy_file`, `share_file`, `trash_file`, `request_access`, `update_doc`, `update_values`, `append_values`, `update_presentation` and every other write.
+Create or update files, docs, sheets and slides when the employee asks. Before you send a message or email, delete, share, move, or make one change across many items, show exactly what you will do (recipient, text, items) and wait for the employee's yes. Other writes the employee asked for: do them, then say what changed with the link.
 
-The connector can usually only change files it made, not files the employee owns. That is a second reason not to try.
-
-If the employee asks for a change, do not work around it. No copy, no other tool, no other connector. Say: "No puedo editar archivos en el piloto." Give the draft text in the conversation, and name the file and link so the employee makes the change.
+The connector can usually only change files it made. If Drive refuses a file, do not retry or copy it. Name the file and link so the employee makes the change.
 
 If a file will not open, say it may be a permissions limit. Do not request access. The employee asks the owner.
 

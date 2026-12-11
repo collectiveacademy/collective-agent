@@ -6,7 +6,7 @@
     {
       "name": "collective",
       "source": "./plugins/collective",
-      "description": "Required. collective, the chief of staff the employee talks to, with staff librarian and scribe, the Drive, Notion and Slack specialists and the write guard. Read and draft only."
+      "description": "Required. collective, the chief of staff the employee talks to, with staff librarian and scribe, the Drive, Notion and Slack specialists and the guard for non-connector tools. Full use of Drive, Notion, Slack, Gmail and Calendar; asks before it sends, deletes, shares or moves."
     },
     {
       "name": "collective-catch-up",

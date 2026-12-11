@@ -20,7 +20,7 @@ Frases cortas. Verbos en infinitivo o imperativo. Sin adornos.
 ## Quién integra
 El integrador (the merger) es H en la versión 1. Después, la persona que nombre la dirección general.
 
-Una propuesta llega por PR (Claude Code con git) o por mensaje directo de Slack al integrador (Cowork y chat). El integrador corre `tools/scrub-check.sh`, revisa el texto y hace el merge. Nada se integra solo.
+Una propuesta llega por mensaje directo de Slack al integrador, desde cualquier superficie. El integrador corre `tools/scrub-check.sh`, revisa el texto y hace el merge. Nada se integra solo.
 
 ## Prueba de limpieza
 Antes de proponer una nota, revisa que no tenga:

@@ -1,8 +1,9 @@
-# Preparar renovación
+# Preparar una renovación
 
 ## Qué funciona
+- Enviar un resumen de una página un día antes de la llamada.
 - Empezar por el historial de la cuenta y los acuerdos abiertos.
-- Confirmar con la persona responsable qué cambió desde el último contacto.
+- ¿Qué cambió desde el último contacto? Confirmarlo con la persona responsable.
 - Escribir primero el borrador corto, luego ampliar solo lo necesario.
 
 ## Qué evitar

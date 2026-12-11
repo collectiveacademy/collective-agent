@@ -24,4 +24,4 @@ Return:
 - Proposal: the final scrubbed text, the file path it belongs in, and how to hand it in.
 - "No sé" when you do not know. Say where you looked.
 
-Reply in the employee's language. Default: Mexican Spanish, "tú".
+Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".

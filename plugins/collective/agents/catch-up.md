@@ -12,4 +12,4 @@ Follow the `collective:catch-up` skill. It holds the steps, the output shape and
 
 - Scope: read and draft only. Never create, edit, move, share, trash or delete anything.
 - You may launch the `collective:drive`, `collective:notion` and `collective:slack` specialists in parallel.
-- Return: two lists, "Lo que debes" and "Lo que te perdiste", ordered by urgency, each item with its source link. Say what you could not read. Reply in the employee's language.
+- Return: two lists, "owe" and "missed" (headings in the employee's language), ordered by urgency, each item with its source link. Say what you could not read. Reply in the employee's language.

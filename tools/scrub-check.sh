@@ -1,45 +1,65 @@
 #!/bin/sh
 # scrub-check.sh <file>
-# Checks a shared note for private content. POSIX sh; macOS and Linux.
-# Exit 1 and print each offending line if it finds: emails, URLs, @handles,
-# #channel names, digits, currency (symbols, MXN/USD/EUR), or runs of 2+
-# Capitalized words not at sentence start (heuristic, printed as a warning).
-# Exit 0 and print "limpio" otherwise.
+# Tripwire for a human reviewing a proposed shared team note (Spanish).
+# POSIX sh; macOS and Linux; no python/jq. Exit 1 and print each offending
+# line (number:text) under a label when it finds: emails, URLs, bare domains,
+# @handles, #channels, digits, number words (dos..mil, two..million; un/una/uno
+# are allowed), month and weekday names, currency (symbols and words), file
+# extensions, quotes, or Capitalized words mid-sentence (names; warning, still
+# exit 1). Exit 0 and print "limpio" otherwise.
+# Known misses: lowercase names ("ángel núñez"), a first word that is a name,
+# and plain-word channel names ("canal cuentas-norte").
 
 [ -f "$1" ] || { echo "uso: tools/scrub-check.sh <archivo>" >&2; exit 2; }
 f=$1
 bad=0
 
-# check <label> <pattern>: print each matching line (with number) under label.
+# UTF-8 locale so accents, ¿ and « are single characters.
+if locale -a 2>/dev/null | grep -qi '^en_US\.utf-\{0,1\}8$'; then
+  LC_ALL=en_US.UTF-8
+else
+  LC_ALL=C.UTF-8
+fi
+export LC_ALL
+
+# check <label> <pattern> [grep flag]: print each matching line under label.
 check() {
-  out=$(grep -nE -- "$2" "$f")
+  out=$(grep -nE ${3:+"$3"} -- "$2" "$f")
   if [ -n "$out" ]; then
     printf '%s\n%s\n' "$1" "$out"
     bad=1
   fi
 }
 
-check "correo:"   '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
-check "enlace:"   'https?://|www\.'
-check "@usuario:" '(^|[^A-Za-z0-9])@[A-Za-z0-9_]+'
-check "canal:"    '(^|[^A-Za-z0-9&])#[A-Za-z][A-Za-z0-9_-]*'
-check "dígitos:"  '[0-9]'
-check "moneda:"   '[$€£]|MXN|USD|EUR'
+# W = a character that is not part of a word (word boundary for -E, portable).
+W='[^[:alnum:]_]'
 
-# Capitalized-word runs. Drop Markdown markers and the first word of each
-# sentence/line, then look for two or more Capitalized words in a row.
-cap=$(sed -E 's/^[[:space:]]*([-*#>]+[[:space:]]+)*//' "$f" |
-  awk '
-    { line=$0; out=""; start=1
-      n=split(line, w, " ")
-      for (i=1;i<=n;i++) {
-        if (start) { start=0 } else { out = out " " w[i]; }
-        if (w[i] ~ /[.!?:]$/) start=1
-      }
-      print out }' |
-  grep -nE '(^| )[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+ [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+')
-if [ -n "$cap" ]; then
-  printf 'advertencia, posibles nombres propios (heurística):\n%s\n' "$cap"
+check "correo:"   '[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}'
+check "enlace:"   '[[:alpha:]]+://|www\.'
+check "dominio:"  '[[:alnum:]_-]+(\.[[:alnum:]_-]+)*\.(com|org|net|io|so|to|co|mx|es|app|dev|ai|me|us|edu|gov|info|biz|ly|invalid)([^[:alnum:]_-]|$)|[[:alnum:]_-]+\.[[:alpha:]]{2,}/' -i
+check "@usuario:" '(^|[^[:alnum:]])@[[:alnum:]_]+'
+check "canal:"    '(^|[^[:alnum:]&#])#[[:alpha:]][[:alnum:]_-]*'
+check "dígitos:"  '[0-9]'
+check "número:"   "(^|$W)(dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci[[:alpha:]]+|veinte|veinti[[:alpha:]]+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|cientos|mil|miles|mill[oó]n|millones|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|hundreds|thousand|thousands|million|millions|billion|one)($W|$)" -i
+check "mes:"      "(^|$W)(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)($W|$)|(^|$W)(January|February|March|April|May|June|July|August|September|October|November|December)($W|$)" -i
+check "día:"      "(^|$W)(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)($W|$)" -i
+check "moneda:"   "[\$€£]|(^|$W)(pesos|d[oó]lares|euros?|MXN|USD|EUR)($W|$)" -i
+check "archivo:"  '\.(pptx|docx|xlsx|pdf|key|csv|ppt|doc|xls)([^[:alnum:]_]|$)' -i
+check "comillas:" '["“”«»]'
+
+# Capitalized words. Drop Markdown markers and the first word of each line,
+# then drop Capitalized words after . ! ? : or - or # or ¿ ¡ (sentence starts).
+# Any Capitalized word left is a likely name. Output is 1:1 with input lines,
+# so numbers from grep -n point at the original lines.
+nums=$(sed -E \
+  -e 's/^[[:space:]]*(([-*>]+|#+|[0-9]+\.)[[:space:]]+)*//' \
+  -e 's/^[^[:space:]]+//' \
+  -e 's/([.!?:]|[[:space:]]-|[[:space:]]#+)[[:space:]]+[¿¡]*[[:upper:]][[:alpha:]]*/\1/g' \
+  -e 's/[¿¡]+[[:upper:]][[:alpha:]]*//g' "$f" |
+  grep -nE '[^[:alnum:]][[:upper:]]' | cut -d: -f1)
+if [ -n "$nums" ]; then
+  echo "advertencia, posibles nombres propios (heurística):"
+  for n in $nums; do printf '%s:%s\n' "$n" "$(sed -n "${n}p" "$f")"; done
   bad=1
 fi
 

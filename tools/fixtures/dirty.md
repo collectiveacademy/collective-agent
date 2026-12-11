@@ -1,4 +1,4 @@
-# Preparar renovación
+# Preparar una renovación
 
 ## Qué funciona
 - Escribir a Juana Pérez Ficticia antes del cierre: juana@ejemplo.invalid

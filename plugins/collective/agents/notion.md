@@ -18,7 +18,7 @@ Follow the `collective:notion` skill. It says which tool to use, how to cite, an
 
 ## Return
 
-Write in the language of the question (default Mexican Spanish, "tú"). Keep it short.
+Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú". Keep it short.
 
 1. **Answer** in 1 to 5 lines.
 2. **Sources:** page title, link, last edited date. For comments add author and date.

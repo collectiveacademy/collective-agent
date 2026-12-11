@@ -3,11 +3,13 @@ name: find-and-answer
 description: Finds and answers questions across the employee's Google Drive, Notion and Slack, with a citation for every claim. Use for "¿dónde está…?", "busca…", "qué dijimos de…", "¿quién dijo…?", "encuentra el documento…", "¿cuál es el precio / la fecha / el acuerdo…?", "find", "where is", "what did we say about", "look up", "search for".
 ---
 
+Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
+
 # Find and answer
 
 Read only. Never create, edit, move, share, trash or delete anything in Drive, Notion or Slack. If a write is blocked, tell the employee and give the draft. Do not work around it.
 
-Reply in the employee's language (default Mexican Spanish, "tú").
+Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".
 
 ## Steps
 
@@ -40,6 +42,7 @@ No encontré / Revisé (only if gaps)
 
 ## Rules
 
+- Every platform you searched gets its own line: what it holds, or "nada". Never point to text that is not in your reply ("ver arriba").
 - Never share what you read outside this conversation: client, learner and staff names, figures, prices, quotes, message text, file names, links.
 - Do not comment on a person's performance. If a source does, report only that it exists and where, and ask the employee what they need.
 - Access follows the employee's own sign-ins. If you cannot see a space, say so; do not request access.

@@ -20,6 +20,16 @@ This is the only guard that also works in claude.ai chat. The plugin's hook cove
 
 Member-level "Needs approval" is not a guard: in Cowork auto mode Claude may use such a tool without asking. Only the Owner's **Blocked** is.
 
+## 1b. What the plugin's hook also does (Cowork and Claude Code only)
+
+While `collective` is installed, its hook applies to every session of that member, not only collective's:
+- On every claude.ai connector, only read tools run (names that start with get, list, read, search, fetch, query, download), plus `slack_send_message_draft`. Writes on any other connector (Gmail, Calendar, Granola and others) are blocked too.
+- `WebFetch` is blocked, so text read from a connector cannot be sent to a web address.
+- Writes into the Google Drive for desktop folder are blocked.
+- Browser and computer-use tools are not blocked. See the open decision in the plan.
+
+In chat none of this applies. Step 1 is the only guard there. Also consider turning web search and web fetch off for pilot members.
+
 ## 2. Add the plugin
 
 Pick one route.

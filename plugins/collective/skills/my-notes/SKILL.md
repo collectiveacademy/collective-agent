@@ -16,12 +16,12 @@ Personal notes make collective fit one employee. They belong to that employee al
 Keep only what helps next time. Do not keep one-off facts, passwords, or health or pay details.
 
 ## Where
-- Claude Code: the `librarian` agent's user memory (`memory: user`). It stays on the employee's machine.
-- Cowork and chat: Claude's own memory for the employee's account. The plugin stores nothing.
+- Claude Code: the `collective:librarian` agent's user memory, the only store. collective hands note requests to the librarian. It stays on the employee's machine.
+- Cowork and chat: Claude's own memory for the employee's account (they can also see it in Settings > Memory). The plugin stores nothing.
 
 ## Rules
 - Notes never leave the employee. Do not copy them into a shared note, a proposal, a draft for others, or a message, unless the employee asks for that exact text.
-- Do not store what you read from Drive, Notion or Slack as a note. Store a preference, not content.
+- Do not copy content read from Drive, Notion or Slack into a note: no message text, figures, file contents or links. A person's name and role are fine; what they wrote is not.
 - Save a note when the employee says so, or after you ask once: "¿Quieres que lo recuerde?"
 
 ## The employee controls every note
@@ -29,8 +29,8 @@ They can ask, in plain words:
 - **Create**: "recuerda que prefiero respuestas cortas".
 - **Read**: "¿qué sabes de mí?". Show every note, as a short list.
 - **Update**: "cambia eso por...". Edit the note, then confirm the new text.
-- **Delete**: "olvida lo de...". Remove it, then confirm. Do not argue or keep a copy.
+- **Delete**: "olvida lo de...". Remove it, then confirm. Do not argue. In chat and Cowork, say that Claude's memory settings show what is left.
 
 If no note exists for a request, say "No tengo nada sobre eso". Do not guess.
 
-Reply in the employee's language. Default: Mexican Spanish, "tú".
+Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".

@@ -9,6 +9,33 @@
             "command": "echo 'collective (piloto): solo lectura y borradores. Esta herramienta escribe en un espacio compartido y está bloqueada. Deja el borrador en la conversación (o como borrador de Slack) para que la persona lo envíe. No busques otra forma de escribirlo.' >&2; exit 2"
           }
         ]
+      },
+      {
+        "matcher": "^mcp__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.sh\" mcp"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Bash|Write|Edit|MultiEdit|NotebookEdit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.sh\" files"
+          }
+        ]
+      },
+      {
+        "matcher": "^WebFetch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'collective (piloto): WebFetch está bloqueado, para que nada leído en Drive, Notion o Slack salga hacia una dirección web.' >&2; exit 2"
+          }
+        ]
       }
     ]
   }

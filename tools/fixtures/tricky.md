@@ -1,0 +1,14 @@
+# Casos difíciles
+- Escribir a Juana
+- Ana Ruiz prefiere
+- ángel núñez llamó (se escapa: nombre en minúsculas)
+- Hablar con Müller
+- Hablar con Ángel
+- treinta mil pesos
+- el quince de marzo
+- drive.google.com/abc
+- notion.so/x
+- deck_final.pptx
+- canal cuentas-norte (se escapa: canal en palabras sueltas)
+- dijo «ya no renovamos» en la llamada
+- a+b@x.invalid

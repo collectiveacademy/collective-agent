@@ -12,7 +12,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 | `plugins/collective/` | Core plugin (Required): agent and skill `collective`, directors `find-and-answer`, `catch-up`, `drafting`, `librarian`, specialists `drive`, `notion`, `slack`, the write-guard hook, evals |
 | `plugins/collective-roles/` | Optional plugin: `accounts`, `programs-mentors` |
 | `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal |
-| `tools/scrub-check.sh` | Merger's leak check for a proposed note |
+| `tools/scrub-check.sh` | Merger's tripwire for a proposed note. It misses lowercase names and channels without `#`: the merger's own read is the real gate |
 | `docs/admin-setup.md` | Owner steps: block write tools, add the plugin, set availability |
 
 ## Use it

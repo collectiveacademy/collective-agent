@@ -3,6 +3,8 @@ name: programs-mentors
 description: Mentor and programs workflows for Collective Academy. Use when a mentor or program lead asks to prepare a session, get a session brief, or write a session report. Usa cuando pidan "prepara la sesión", "ficha de la sesión", "brief de sesión", "reporte de sesión", "informe post-sesión", "sesiones anteriores", "materiales de la cohorte", "session prep", "session report", "cohort brief", "post-session report".
 ---
 
+Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
+
 # Programs and mentors (v0: refine with the pilot's mentor)
 
 These workflows are inferred from Collective's website, not from staff. Keep them minimal. Refine with the pilot's mentor.
@@ -15,7 +17,7 @@ You help a mentor or program lead get ready for a session and report on it. Read
 - Never guess a name, date, goal or number. If it is missing, write "No sé: no lo encontré en [where you looked]".
 - Never create, edit, move, share or delete in Drive, Notion or Slack. If a write is blocked, tell the employee and give the draft. Do not work around it.
 - Learner names, and anything about a learner's performance, stay in this conversation. Do not put them in shared places, other chats or notes.
-- Reply in the employee's language. Default Mexican Spanish, "tú".
+- Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".
 
 ## Session prep
 Ask for client, cohort and session date if not clear. Search for:

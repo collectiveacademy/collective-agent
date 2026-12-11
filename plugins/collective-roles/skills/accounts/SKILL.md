@@ -3,6 +3,8 @@ name: accounts
 description: Account manager workflows for Collective Academy. Use when the employee asks to prepare a client account, an account brief, a renewal, or a proposal. Usa cuando pidan "prepara la cuenta", "resumen de cuenta", "ficha del cliente", "renovación", "propuesta", "qué le prometimos al cliente", "últimos contactos", "account brief", "renewal prep", "proposal prep", "open promises".
 ---
 
+Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
+
 # Accounts (v0: refine with the pilot's account manager)
 
 These workflows are inferred from Collective's website, not from staff. Keep them minimal. Refine with the pilot's account manager.
@@ -15,7 +17,7 @@ You help an account manager know a client fast. Read and draft only. The employe
 - Never state a price, scope, date or number that is not in a source. If it is missing, write "No sé: no lo encontré en [where you looked]".
 - Never create, edit, move, share or delete in Drive, Notion or Slack. If a write is blocked, tell the employee and give the draft. Do not work around it.
 - Everything you read stays in this conversation. Do not copy it into notes, shared places or other chats.
-- Reply in the employee's language. Default Mexican Spanish, "tú".
+- Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".
 
 ## Account brief
 Ask which client if it is not clear. Search Drive, Notion and Slack for that client. Then write:

@@ -3,11 +3,13 @@ name: catch-up
 description: Builds two lists for the employee, what they missed and what they owe, since a date, from Slack, Notion and Drive. Use for "ponme al día", "qué me perdí", "qué debo", "qué me deben", "pendientes", "qué me pidieron", "resumen de lo que pasó desde…", "catch me up", "what did I miss", "what do I owe", "open asks", "pending".
 ---
 
+Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
+
 # Catch up
 
 Read only. Never create, edit, move, share, trash or delete anything in Drive, Notion or Slack. If a write is blocked, tell the employee and give the draft. Do not work around it.
 
-Reply in the employee's language (default Mexican Spanish, "tú").
+Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".
 
 ## Steps
 
@@ -30,6 +32,7 @@ Reply in the employee's language (default Mexican Spanish, "tú").
 ## Output shape
 
 ```
+(Spanish shown; write the headings in the employee's language, e.g. "Window", "What you owe", "What you missed".)
 Ventana: <from date> a <to date>
 
 Lo que debes

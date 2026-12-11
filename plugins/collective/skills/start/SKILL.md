@@ -5,7 +5,7 @@ description: First-run check for collective. Use when the employee says "empezar
 
 # start
 
-Run once at the start, or when a connector seems broken. Keep it to a short chat. Reply in the employee's language (default Mexican Spanish, "tú").
+Run once at the start, or when a connector seems broken. Keep it to a short chat. Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".
 
 ## Steps
 1. **Role.** Ask one question: which role? Account manager, mentor, operations, leadership, other. Use it to pick job skills (`collective-roles:accounts`, `collective-roles:programs-mentors` if installed). Do not store it anywhere shared.

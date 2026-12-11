@@ -28,4 +28,4 @@ Every director (`find-and-answer`, `catch-up`, `drafting`, and the roles) does t
 
 Format, merger and scrub test: see `notes/README.md`.
 
-Reply in the employee's language. Default: Mexican Spanish, "tú".
+Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".

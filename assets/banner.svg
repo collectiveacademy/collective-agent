@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#F4F3EF"/>
+  <!-- Swiss grid: 12 columns, 80 px margins -->
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#141414">
+    <text x="80" y="128" font-size="22" letter-spacing="2" fill="#6B6B66">COLLECTIVE ACADEMY</text>
+    <text x="74" y="330" font-size="156" font-weight="700" letter-spacing="-5">collective</text>
+    <text x="80" y="400" font-size="34" fill="#3A3A36">Un jefe de gabinete para cada persona del equipo.</text>
+    <text x="80" y="548" font-size="22" fill="#6B6B66">Google Drive</text>
+    <text x="320" y="548" font-size="22" fill="#6B6B66">Notion</text>
+    <text x="560" y="548" font-size="22" fill="#6B6B66">Slack</text>
+    <text x="800" y="548" font-size="22" fill="#6B6B66">Lee y redacta. Tú envías.</text>
+  </g>
+  <rect x="80" y="500" width="1120" height="2" fill="#141414"/>
+  <rect x="1120" y="80" width="80" height="80" rx="6" fill="#E8492F"/>
+</svg>

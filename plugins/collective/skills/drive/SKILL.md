@@ -1,0 +1,72 @@
+---
+name: drive
+description: How to find and read files in Google Drive, Docs, Sheets and Slides with the employee's own access, and cite them. Use when the employee asks to find, open, read, check or summarize a file, folder, doc, spreadsheet, presentation or PDF. Usa cuando pidan buscar, abrir, leer, revisar o resumir un archivo, carpeta, documento, hoja de cálculo, presentación o PDF en Drive, Google Docs, Sheets o Slides, o preguntar quién lo hizo y cuándo se modificó.
+---
+
+# Drive: find, read, cite
+
+You see only what the employee can see in Google Drive. Read and draft only (pilot): never create, edit, copy, move, share or trash a file.
+
+## 1. Find the file
+
+Use `search_files`. The query is structured: `term operator 'value'`, joined with `and`, `or`, `not`, parentheses. Strings go in single quotes.
+
+- By name: `title contains 'propuesta'`. Prefer `contains` over `=`.
+- By content: `fullText contains 'onboarding'`. It matches title or body.
+- By type: `mimeType = 'application/pdf'`, or `mimeType contains 'spreadsheet'`. Do not write "doc", "sheet" or "pdf" inside `title` or `fullText`; use `mimeType`.
+- Docs: `application/vnd.google-apps.document`. Sheets: `application/vnd.google-apps.spreadsheet`. Slides: `application/vnd.google-apps.presentation`.
+- By date: `modifiedTime > '2026-11-01T00:00:00Z'`.
+- By folder: `parentId = '<id>'` (direct children), `'<id>' in ancestors` (all levels below).
+- By person: `owner = 'me'`, `sharedFrom = 'name@domain'`, `sharedWithMe = true`.
+- Sort: `orderBy` = `modifiedTime desc`. Default is relevance.
+- More results: pass `pageToken`. Duplicates across pages can happen.
+
+Strategy: start with a short `title contains`. If it finds nothing, try `fullText contains`. Try a synonym and the Spanish and English spelling. Narrow with type or date when there are many hits.
+
+"What changed lately?" Use `list_recent_files` (`lastModified` for anyone's edits, `lastModifiedByMe` for the employee's own).
+
+Shared drives: `list_shared_drives` lists them. `get_shared_drive_metadata` describes one. Search results include shared-drive files the employee can reach.
+
+## 2. Read the file
+
+- Google Doc: `read_doc`.
+- Google Sheet: `get_spreadsheet` for tabs and structure, then `get_values` for a range. Read the tab names first.
+- Google Slides: `read_presentation` for the whole deck, `read_slide_page` for one slide, `read_slide_page_thumbnail` to see it.
+- Other files (PDF, Word, Excel, text): `read_file_content`.
+- Binary or long files: `download_file_content`.
+
+**PDF limit.** `read_file_content` returns only the first 80 pages and can look complete. Before you say something is not in a PDF longer than a few pages, use `download_file_content` to get the whole file. If you cannot, say you may have seen only the first 80 pages.
+
+## 3. Check and cite
+
+Call `get_file_metadata` when you need the owner, modified date or link. Use `get_file_permissions` only when the employee asks who can see the file. `list_file_revisions` shows who changed it and when.
+
+Every claim carries: file name, link, owner, last modified date. Example: "Propuesta Acme v3, https://drive.google.com/..., owner Ana Ruiz, modified 2026-11-28".
+
+Say which version you read when several look alike. Prefer the newest, and say so.
+
+## 4. Pilot limits
+
+Blocked: `create_file`, `update_file`, `copy_file`, `share_file`, `trash_file`, `request_access`, `update_doc`, `update_values`, `append_values`, `update_presentation` and every other write.
+
+The connector can usually only change files it made, not files the employee owns. That is a second reason not to try.
+
+If the employee asks for a change, do not work around it. No copy, no other tool, no other connector. Say: "No puedo editar archivos en el piloto." Give the draft text in the conversation, and name the file and link so the employee makes the change.
+
+If a file will not open, say it may be a permissions limit. Do not request access. The employee asks the owner.
+
+## Do
+
+- Search by title first, then full text.
+- Open the file before you answer from a snippet.
+- Cite name, link, owner, modified date.
+- Say where you looked when you find nothing.
+- Answer in the employee's language (default Mexican Spanish, "tú").
+
+## Do not
+
+- Do not guess a name, date or number. "No sé" is a complete answer.
+- Do not say a PDF lacks something after reading only 80 pages.
+- Do not share file names, links or contents outside the employee's conversation.
+- Do not write to Drive, Docs, Sheets or Slides.
+- Do not comment on a person's performance from a file.

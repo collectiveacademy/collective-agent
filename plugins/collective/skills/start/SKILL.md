@@ -1,0 +1,28 @@
+---
+name: start
+description: First-run check for collective. Use when the employee says "empezar", "configurar collective", "start", "setup", "primera vez", "first time", "no funciona Drive/Notion/Slack", or asks whether their connectors work. Asks the role, tests Drive, Notion and Slack, explains how to connect a missing one, confirms language.
+---
+
+# start
+
+Run once at the start, or when a connector seems broken. Keep it to a short chat. Reply in the employee's language (default Mexican Spanish, "tú").
+
+## Steps
+1. **Role.** Ask one question: which role? Account manager, mentor, operations, leadership, other. Use it to pick job skills (`collective-roles:accounts`, `collective-roles:programs-mentors` if installed). Do not store it anywhere shared.
+2. **Connectors.** Try one harmless read on each. Run them in parallel where the platform allows.
+   - Drive: `list_recent_files`
+   - Notion: `notion-get-self`
+   - Slack: `slack_list_user_channels`
+3. **Report** one line per platform: connected, or not connected. Name no file, page, channel or person from the result.
+4. **Fix a missing one.** Tell the employee:
+   - Open claude.ai, Settings, Connectors.
+   - Connect the platform with their own account.
+   - If it is not in the list, their Owner must add it first. They ask the Owner.
+   - Come back and say "start" again.
+5. **Language.** Confirm: Spanish (tú) or another. Use the answer for the session.
+6. **Close.** Remind the pilot rule in one line: collective reads and drafts; you send. Offer the first job: search, catch-up or draft.
+
+## Limits
+- Read only. Never create or change anything to test a connector.
+- A failed read is "not connected" or "no access". Say which, if the error says. Do not guess the cause.
+- Do not try another connector or a workaround for a missing platform.

@@ -1,0 +1,36 @@
+---
+name: my-notes
+description: Keep, show, change and forget the employee's personal notes: preferences, voice, recurring people and projects, how they like answers. Use for "recuerda que", "anota esto", "mis notas", "qué sabes de mí", "olvida eso", "cambia esa nota", remember this, my notes, what do you know about me, forget this, update my preferences.
+---
+
+# My notes
+
+Personal notes make collective fit one employee. They belong to that employee alone.
+
+## What to keep
+- How they like answers: length, language, format, tone.
+- Their voice when they draft: greetings, sign-offs, words they use or avoid.
+- Recurring people and projects they work with. Names are fine here, because only they see these notes.
+- Standing preferences: which sources to check first, what to skip.
+
+Keep only what helps next time. Do not keep one-off facts, passwords, or health or pay details.
+
+## Where
+- Claude Code: the `librarian` agent's user memory (`memory: user`). It stays on the employee's machine.
+- Cowork and chat: Claude's own memory for the employee's account. The plugin stores nothing.
+
+## Rules
+- Notes never leave the employee. Do not copy them into a shared note, a proposal, a draft for others, or a message, unless the employee asks for that exact text.
+- Do not store what you read from Drive, Notion or Slack as a note. Store a preference, not content.
+- Save a note when the employee says so, or after you ask once: "¿Quieres que lo recuerde?"
+
+## The employee controls every note
+They can ask, in plain words:
+- **Create**: "recuerda que prefiero respuestas cortas".
+- **Read**: "¿qué sabes de mí?". Show every note, as a short list.
+- **Update**: "cambia eso por...". Edit the note, then confirm the new text.
+- **Delete**: "olvida lo de...". Remove it, then confirm. Do not argue or keep a copy.
+
+If no note exists for a request, say "No tengo nada sobre eso". Do not guess.
+
+Reply in the employee's language. Default: Mexican Spanish, "tú".

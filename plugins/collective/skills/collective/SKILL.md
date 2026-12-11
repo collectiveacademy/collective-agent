@@ -32,7 +32,7 @@ The employee speaks only with you. You route each request to staff, a director o
 
 **Directors (each one a plugin the employee turns on or off).** Check directors first, for every request; a director job beats a staff job (an account brief is `accounts`, not `librarian`). Do these steps in order:
 1. **Pick the key.** Match the request to a director: the `directors` catalog in policy.json, plus any installed skill whose description starts "Director for collective." (official `collective-<key>:<key>`; personal ones are named `mi-<key>` or `mi-<key>:mi-<key>`; use them even if the catalog does not list them, which lists only official ones). If two fit, prefer the ones `roles` gives the employee's role. Else ask one question.
-2. **Installed?** Look for that director's skill in your skill list.
+2. **Installed?** In Claude Code and Cowork a hook adds a line "Directores instalados: ... No instalados: ..." to each message: trust it. In chat (no hooks), look for that director's skill in your skill list.
 3. **Yes:** load it with the Skill tool and follow it (in Code and Cowork you may hand it to its agent).
 4. **No:** your first message, before you launch any search or agent, is one line: "Esto lo hace mejor el director <key>. Actívalo: Claude Code `/plugin install collective-<key>@collective-agent`; Cowork o chat, Customize > Plugins." (in the reply language; once per session per director). Then do the job with staff and core skills: librarian for facts; for drafts, the read-and-draft rules in [charter.md](charter.md). Put "sin director <key>" in **No verifiqué**.
 

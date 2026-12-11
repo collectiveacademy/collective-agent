@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empezar con collective</title>
+<meta name="description" content="Manual del piloto de collective, el Chief of Staff de Collective Academy: qué necesitas, cinco pasos para instalarlo y cómo usarlo cada día.">
+<meta name="claude:search" content="collective manual piloto instalar Chief of Staff Collective Academy plugin directores Cowork Claude Code">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens. One accent, ink on paper. Light and dark from the system or from data-theme. */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#fbfbfa,#0c0c0d);
+  --raise:light-dark(#ffffff,#161618);
+  --sunk:light-dark(#f1f1ef,#1c1c1f);
+  --ink:light-dark(#111113,#f2f2f0);
+  --mut:light-dark(#5c5c63,#a2a2a9);
+  --line:light-dark(#e3e3df,#2a2a2e);
+  --accent:light-dark(#2f4bd8,#8ea2ff);
+  --accent-soft:light-dark(#eceffd,#1b2147);
+  --ok:light-dark(#1d7a4a,#6fd39c);
+  --r:6px;
+  --col:38rem;            /* text column: 66 characters of body at 19px */
+  --wide:72rem;
+  --f-body:clamp(17px,1.15vw + 12px,19px);
+  --f-h3:clamp(22px,1.4vw + 16px,28px);
+  --f-h2:clamp(36px,4.4vw + 16px,64px);
+  --f-h1:clamp(48px,7vw + 18px,96px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--f-body)/1.55 var(--sans);
+  font-kerning:normal;font-feature-settings:"kern","liga";text-rendering:optimizeLegibility;overflow-x:clip}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:var(--accent);text-underline-offset:.2em}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:var(--f-h1);font-weight:700}
+h2{font-size:var(--f-h2)}
+h3{font-size:var(--f-h3);letter-spacing:-.02em;line-height:1.15}
+p{margin:0;text-wrap:pretty}
+.lede{font-size:var(--f-h3);line-height:1.35;color:var(--mut);letter-spacing:-.01em;max-width:30ch}
+.mut{color:var(--mut)}
+code,kbd,.mono{font-family:var(--mono);font-size:.84em;letter-spacing:0}
+code{background:var(--sunk);border-radius:4px;padding:.1em .35em;overflow-wrap:anywhere}
+b,strong{font-weight:600}
+.path{font-weight:600;white-space:nowrap}
+
+/* Layout */
+.wrap{width:min(100% - 40px,var(--wide));margin-inline:auto}
+.col{max-width:var(--col)}
+section{padding:144px 0}
+@media(max-width:720px){section{padding:88px 0}}
+section + section{border-top:1px solid var(--line)}
+.head{display:grid;gap:24px;margin-bottom:clamp(48px,7vh,80px)}
+.center{text-align:center;justify-items:center}
+.center .lede{max-width:34ch}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 86%,transparent);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:16px}
+.brand{font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.bar nav{display:flex;gap:24px;font-size:15px}
+.bar nav a{color:var(--mut);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+.icon-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.icon-btn:hover{background:var(--sunk)}
+@media(max-width:720px){.bar nav{display:none}}
+
+/* Hero */
+.hero{padding:112px 0 144px;border:0}
+@media(max-width:720px){.hero{padding:64px 0 88px}}
+.hero .head{gap:28px}
+.mention{color:var(--accent)}
+
+/* Setup prompt: the hero action */
+.setup{display:grid;justify-items:center;gap:20px;text-align:center;margin:0 auto;max-width:46rem}
+.setup-h{font-size:var(--f-h3);letter-spacing:-.02em;line-height:1.25}
+.go{display:inline-flex;align-items:center;gap:12px;font:600 clamp(17px,1vw + 12px,20px)/1 var(--sans);letter-spacing:-.01em;
+  background:var(--accent);color:#fff;border:0;border-radius:999px;padding:20px 32px;cursor:pointer;
+  box-shadow:0 10px 30px -12px color-mix(in srgb,var(--accent) 70%,transparent);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+:root[data-theme=dark] .go{color:#0c0c0d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#0c0c0d}}
+.go:hover{transform:translateY(-1px);box-shadow:0 16px 36px -14px color-mix(in srgb,var(--accent) 80%,transparent)}
+.go:active{transform:translateY(1px)}
+.go[data-done]{background:var(--ok)}
+.small{font-size:15px}
+.prompt-box{width:100%;text-align:left}
+.prompt-box summary{cursor:pointer;color:var(--mut);font-size:15px;text-align:center;list-style:none}
+.prompt-box summary::-webkit-details-marker{display:none}
+.prompt-box summary::after{content:" ↓"}
+.prompt-box[open] summary::after{content:" ↑"}
+.prompt-box summary:hover{color:var(--ink)}
+.prompt-box pre{margin:16px 0 0;background:var(--sunk);border-radius:var(--r);padding:20px;font:400 13.5px/1.65 var(--mono);white-space:pre-wrap;max-height:26rem;overflow:auto;color:var(--ink)}
+
+/* Product frame: an illustrative conversation */
+.frame{background:var(--raise);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 18px 36px -20px rgb(0 0 0 / .22);overflow:hidden;text-align:left}
+.frame-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.tag{font-size:12px;font-weight:500;letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut)}
+.convo{padding:clamp(20px,3vw,36px);display:grid;gap:22px;font-size:16px;line-height:1.5}
+.you{justify-self:end;background:var(--sunk);border-radius:18px;padding:10px 16px;max-width:85%}
+.you .mention{font-weight:600}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.15em;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.reply{display:grid;gap:14px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.dot{width:22px;height:22px;border-radius:999px;background:var(--ink);display:grid;place-items:center}
+.dot::after{content:"";width:8px;height:8px;border-radius:999px;background:var(--paper)}
+.brief{display:grid;gap:12px}
+.brief dl{margin:0;display:grid;grid-template-columns:7.5rem 1fr;gap:6px 16px}
+.brief dt{font-weight:600}
+.brief dd{margin:0;color:var(--mut)}
+.brief dd span{display:block}
+.src{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap}
+.q{font-weight:600}
+@media(max-width:560px){.brief dl{grid-template-columns:1fr;gap:2px}.brief dt{margin-top:8px}}
+.reveal.arm .reply > *{opacity:0;transform:translateY(8px);filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.reveal.arm .reply > *{transition-delay:calc(var(--i,0) * 180ms)}
+.reveal.arm.play .reply > *{opacity:1;transform:none;filter:none}
+
+/* Accounts strip */
+.accounts{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,56px);font-size:var(--f-h3);font-weight:600;letter-spacing:-.02em}
+.accounts span{color:var(--ink)}
+
+/* Asks before */
+.verbs{display:flex;flex-wrap:wrap;gap:.1em .4em;font-size:var(--f-h2);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.verbs span:nth-child(even){color:var(--mut)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.confirm .convo{gap:16px}
+.mail{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;font-size:15px}
+.mail .k{color:var(--mut);font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:600 15px/1 var(--sans);border-radius:999px;padding:11px 18px;border:1px solid var(--line);background:none;color:var(--ink)}
+.pill.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Before you start */
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,64px);border-top:1px solid var(--ink);padding-top:28px}
+.needs div{display:grid;gap:10px;align-content:start}
+.needs p{color:var(--mut)}
+@media(max-width:820px){.needs{grid-template-columns:1fr}}
+
+/* Steps */
+.switch{justify-self:start;display:inline-flex;padding:4px;border-radius:999px;background:var(--sunk);gap:4px}
+.switch button{font:600 15px/1 var(--sans);border:0;border-radius:999px;padding:10px 18px;background:none;color:var(--mut);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.switch button[aria-pressed=true]{background:var(--raise);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+[data-platform=code] .cowork,[data-platform=cowork] .code{display:none}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps > li{counter-increment:s;display:grid;grid-template-columns:minmax(0,5rem) minmax(0,1fr);gap:clamp(16px,4vw,48px);padding:44px 0;border-top:1px solid var(--line)}
+.steps > li::before{content:counter(s);font-size:var(--f-h2);font-weight:600;letter-spacing:-.04em;line-height:.9;color:var(--mut);font-variant-numeric:tabular-nums}
+.steps .body{display:grid;gap:14px;max-width:var(--col)}
+.steps .body p{color:var(--mut)}
+.steps .body p strong,.steps .body p .path{color:var(--ink)}
+@media(max-width:560px){.steps > li{grid-template-columns:1fr;gap:8px}}
+.cmd{position:relative;background:var(--sunk);border-radius:var(--r);padding:14px 56px 14px 16px;font:400 14px/1.7 var(--mono);overflow-x:auto;white-space:pre;color:var(--ink)}
+.copy{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.copy:hover{border-color:var(--mut)}
+.copy[data-done]{color:var(--ok)}
+.say{font-size:var(--f-h3);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+
+/* Asks */
+.asks{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,80px)}
+.asks div{display:grid;gap:6px;padding:22px 0;border-top:1px solid var(--line)}
+.asks b{font-size:var(--f-h3);letter-spacing:-.02em;line-height:1.2}
+.asks p{color:var(--mut)}
+@media(max-width:720px){.asks{grid-template-columns:1fr}}
+
+/* Tablero */
+.page{padding:clamp(24px,4vw,48px);display:grid;gap:22px;font-size:15px}
+.page h3{margin:0;font-size:28px;letter-spacing:-.02em;font-weight:700}
+.page h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.page ul{margin:0;padding-left:18px;color:var(--mut)}
+.page li{margin:3px 0}
+.page .done{text-decoration:line-through}
+
+/* Directors */
+.dirs{display:grid}
+.dirs div:last-child{border-bottom:1px solid var(--line)}
+.dirs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.dirs b{font-size:var(--f-h3);letter-spacing:-.02em}
+.dirs p{color:var(--mut)}
+.dirs code{background:none;padding:0;color:var(--mut)}
+@media(max-width:720px){.dirs div{grid-template-columns:1fr}}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:56px}
+.how > div{display:grid;gap:12px;align-content:start}
+.how p{color:var(--mut)}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+
+/* Close */
+.close{text-align:center}
+.close .head{margin-bottom:0}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body data-platform="cowork">
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">collective</a>
+    <nav aria-label="Secciones">
+      <a href="#antes">Antes</a>
+      <a href="#pasos">Pasos</a>
+      <a href="#pedir">Qué pedirle</a>
+      <a href="#directores">Directores</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. The promise, shown -->
+<section class="hero">
+  <div class="wrap">
+    <div class="head center">
+      <h1>Tu Chief of Staff.<br>Se llama <span class="mention">@collective</span>.</h1>
+      <p class="lede">Escribe lo que necesitas. Busca, redacta, envía y organiza en tus cuentas. Ve solo lo que tú ves.</p>
+    </div>
+
+    <div class="setup">
+      <h2 class="setup-h">Copia esto. Pégalo en Claude.<br><span class="mut">Claude hace casi toda la instalación contigo.</span></h2>
+      <button class="go" id="copyPrompt" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+        <span id="copyLabel">Copiar el prompt de instalación</span>
+      </button>
+      <p class="mut small" id="copyHelp" aria-live="polite">Funciona en Claude Code, Cowork y chat. Nunca te pide contraseñas.</p>
+      <details class="prompt-box">
+        <summary>Ver el prompt completo</summary>
+        <pre id="prompt" tabindex="0">Ayúdame a instalar collective, el Chief of Staff de Collective Academy. Háblame en español, de tú. Haz un paso a la vez y confirma cada uno antes de seguir.
+
+Reglas para ti:
+- Nunca me pidas contraseñas, tokens ni códigos. Si algo los pide, dime dónde escribirlos yo.
+- Si falla el acceso a GitHub o al repositorio, detente y dime: "pídele a H o a Eugenio acceso o el zip".
+- No cambies nada fuera de estos pasos.
+
+Paso 0. Averigua dónde estamos: Claude Code (puedes correr comandos en mi terminal) o Cowork / chat (no puedes instalar plugins). Dímelo en una línea.
+
+Paso 1. Instalar.
+- Claude Code: corre estos dos comandos, uno por uno, y muéstrame la salida de cada uno:
+  claude plugin marketplace add collectiveacademy/collective-agent
+  claude plugin install collective@collective-agent
+- Cowork o chat: guíame clic por clic y espera a que te diga "listo" después de cada uno:
+  1. Customize &gt; Plugins &gt; Add.
+  2. Agrega el marketplace desde GitHub, repositorio collectiveacademy/collective-agent. Acepta conectar GitHub solo para ese repositorio.
+  3. Instala collective.
+
+Paso 2. Actualización automática, para recibir la entrega de cada semana.
+- Claude Code: pídeme que escriba /plugin, entre a Marketplaces &gt; collective-agent y active la actualización automática. Espera mi "listo".
+- Cowork o chat: guíame a activar Sync automatically en ese marketplace. Espera mi "listo".
+
+Paso 3. Revisa mis cinco conectores: Google Drive, Notion, Slack, Gmail y Google Calendar. Prueba cada uno con una lectura que no cambie nada. Dame una línea por conector: conectado o no conectado. Para cada uno que falte, dime: Settings &gt; Connectors, conéctalo con tu propia cuenta y deja todas las herramientas permitidas (acceso completo). Si no aparece en la lista, la persona dueña de la cuenta de la empresa debe agregarlo primero.
+
+Paso 4. Pregúntame mi rol y dime qué directores prender:
+- Cuentas B2B: collective-accounts, collective-catch-up, collective-drafting.
+- Experiencia y aprendizaje: collective-programs-mentors, collective-catch-up, collective-drafting.
+- B2C, liderazgo o cualquier otro rol: collective-catch-up, collective-drafting.
+Luego:
+- Claude Code: muéstrame el comando, con un claude plugin install &lt;director&gt;@collective-agent por director, y córrelo solo si te digo que sí.
+- Cowork o chat: guíame a Customize &gt; Plugins &gt; collective-agent e Install en cada director. Espera mi "listo" después de cada uno.
+
+Paso 5. Para cerrar, dime que abra una conversación nueva y escriba: @collective empezar</pre>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 1b. A day, shown -->
+<section>
+  <div class="wrap">
+    <div class="head center">
+      <h2>Cada mañana, tu día en una pantalla.</h2>
+      <p class="lede">Juntas, lo que debes, lo que te deben y lo que espera tu decisión. Con la fuente de cada línea.</p>
+    </div>
+    <figure class="frame reveal" id="demo" style="max-width:46rem;margin:0 auto" aria-label="Ejemplo de conversación con collective">
+      <div class="frame-top"><span>Claude · collective</span><span class="tag">Ejemplo</span></div>
+      <div class="convo">
+        <p class="you"><span class="mention">@collective</span> <span id="typed">mi día</span></p>
+        <div class="reply">
+          <div class="who"><span class="dot" aria-hidden="true"></span>collective</div>
+          <p><b>Hoy:</b> cierra la propuesta de renovación antes de la llamada de las 12:30.</p>
+          <div class="brief">
+            <dl>
+              <dt>Juntas</dt>
+              <dd><span>10:00 · Revisión semanal. Relee los acuerdos de la última <i class="src">Notion</i></span><span>12:30 · Llamada de renovación. Último hilo con ellos <i class="src">Gmail</i></span></dd>
+              <dt>Debo</dt>
+              <dd>Temario revisado · para el equipo de programas · viernes <i class="src">Slack</i></dd>
+              <dt>Me deben</dt>
+              <dd>Lista de mentores confirmados · experiencia <i class="src">Tablero</i></dd>
+              <dt>Decisiones</dt>
+              <dd>Fecha del siguiente cohorte · decides tú <i class="src">Tablero</i></dd>
+            </dl>
+          </div>
+          <p>Propongo agregar a tu tablero: «Responder a la propuesta» en Debo <i class="src">Gmail</i></p>
+          <p class="q">¿Lo agrego?</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. What it sees -->
+<section>
+  <div class="wrap">
+    <div class="head center">
+      <h2>Trabaja donde ya trabajas.</h2>
+      <p class="lede">Con tu propia cuenta, en cada una. Responde con la fuente de cada dato.</p>
+    </div>
+    <p class="accounts" aria-label="Cuentas que conecta"><span>Drive</span><span>Notion</span><span>Slack</span><span>Gmail</span><span>Calendar</span></p>
+  </div>
+</section>
+
+<!-- 3. Trust -->
+<section>
+  <div class="wrap split">
+    <div class="head" style="margin:0">
+      <h2>Siempre te pregunta antes.</h2>
+      <p class="verbs" aria-label="Antes de enviar, borrar, compartir o mover"><span>Enviar.</span><span>Borrar.</span><span>Compartir.</span><span>Mover.</span></p>
+      <p class="col mut">Antes de cualquiera de estas, o de cambiar muchas cosas a la vez, collective te muestra exactamente qué va a hacer y espera tu «sí». Lo demás que le pidas lo hace, y te dice qué cambió.</p>
+    </div>
+    <figure class="frame confirm" aria-label="Ejemplo de confirmación antes de enviar">
+      <div class="frame-top"><span>Claude · collective</span><span class="tag">Ejemplo</span></div>
+      <div class="convo">
+        <div class="who"><span class="dot" aria-hidden="true"></span>collective</div>
+        <p>Voy a enviar este correo:</p>
+        <div class="mail">
+          <span class="k">Para</span><span>Equipo de programas</span>
+          <span class="k">Asunto</span><span>Temario revisado</span>
+          <span class="k">Texto</span><span>Hola, va el temario con los cambios de ayer. Si algo no cuadra, me dicen hoy.</span>
+        </div>
+        <p class="q">¿Lo envío?</p>
+        <div class="actions" aria-hidden="true"><span class="pill solid">Sí, envíalo</span><span class="pill">Cámbialo</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. Before you start -->
+<section id="antes">
+  <div class="wrap">
+    <div class="head">
+      <h2>Antes de empezar.</h2>
+      <p class="lede">Tres cosas. Ten las tres a la mano.</p>
+    </div>
+    <div class="needs">
+      <div><h3>Claude Pro o Max</h3><p>Con la app de escritorio (Cowork) o Claude Code.</p></div>
+      <div><h3>Acceso en GitHub</h3><p>Lectura a <code>collectiveacademy/collective-agent</code>. ¿No lo tienes? Pídele a H o a Eugenio el acceso o el zip. El zip no se actualiza solo.</p></div>
+      <div><h3>15 minutos con Eugenio</h3><p>Para configurarlo juntos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Five steps -->
+<section id="pasos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cinco pasos.</h2>
+      <p class="lede">Los mismos que hace el prompt de arriba, por si prefieres hacerlos a mano.</p>
+      <div class="switch" role="group" aria-label="Dónde usas Claude">
+        <button type="button" data-p="cowork" aria-pressed="true">Cowork o chat</button>
+        <button type="button" data-p="code" aria-pressed="false">Claude Code</button>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><div class="body">
+        <h3>Instala.</h3>
+        <p class="cowork">En <span class="path">Customize › Plugins › Add</span>, agrega el marketplace desde GitHub: repositorio <code>collectiveacademy/collective-agent</code>. Acepta conectar GitHub solo para ese repositorio. Luego instala <strong>collective</strong>.</p>
+        <div class="code cmd">claude plugin marketplace add collectiveacademy/collective-agent
+claude plugin install collective@collective-agent</div>
+      </div></li>
+      <li><div class="body">
+        <h3>Deja que se actualice solo.</h3>
+        <p class="cowork">Activa <strong>Sync automatically</strong>. Así recibes la entrega de cada semana.</p>
+        <p class="code"><code>/plugin</code> › <span class="path">Marketplaces › collective-agent</span> › activa la actualización automática. Así recibes la entrega de cada semana.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>Conecta tus cinco cuentas.</h3>
+        <p>En <span class="path">Settings › Connectors</span>, conecta Google Drive, Notion, Slack, Gmail y Google Calendar, cada uno con tu propia cuenta. En los permisos de cada conector, deja todas las herramientas permitidas. <strong>Acceso completo.</strong></p>
+      </div></li>
+      <li><div class="body">
+        <h3>Arranca.</h3>
+        <p class="say"><span class="mention">@collective</span> empezar</p>
+        <p>Revisa cada conector, te pregunta tu rol y te dice qué directores prender.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>Úsalo cada día.</h3>
+        <p class="say"><span class="mention">@collective</span> mi día</p>
+        <p>Cada mañana, o con un «buenos días». Durante el día, pídele lo que necesites.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. What to ask -->
+<section id="pedir">
+  <div class="wrap">
+    <div class="head">
+      <h2>Pídelo como se lo pedirías a una persona.</h2>
+    </div>
+    <div class="asks">
+      <div><b><span class="mention">@collective</span> mi día</b><p>Tus juntas de hoy, lo que debes y tu tablero.</p></div>
+      <div><b><span class="mention">@collective</span> ¿qué hay sobre…?</b><p>Busca en Drive, Notion, Slack y Gmail, con la fuente de cada dato.</p></div>
+      <div><b><span class="mention">@collective</span> ponme al día</b><p>Lo que te perdiste y lo que debes desde una fecha.</p></div>
+      <div><b><span class="mention">@collective</span> redacta…</b><p>Un correo, mensaje o documento. Lo envía solo con tu sí.</p></div>
+      <div><b><span class="mention">@collective</span> anota…</b><p>Actualiza tu tablero en Notion: lo que debes, lo que te deben, decisiones.</p></div>
+      <div><b><span class="mention">@collective</span> recuerda…</b><p>Guarda una preferencia tuya para la próxima vez.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. The board -->
+<section>
+  <div class="wrap split">
+    <div class="head" style="margin:0">
+      <h2>Tu tablero vive en tu Notion.</h2>
+      <p class="col mut">Una página privada: lo que debes, lo que te deben y las decisiones que esperan. Lo que le pides lo anota al momento. Lo que encuentra en tu correo o en Slack te lo propone, y lo escribe con un sí.</p>
+    </div>
+    <figure class="frame" aria-label="Ejemplo de tablero en Notion">
+      <div class="frame-top"><span>Notion · privada</span><span class="tag">Ejemplo</span></div>
+      <div class="page">
+        <h3>Mi tablero</h3>
+        <div><h4>Debo</h4><ul><li>Temario revisado · para programas · viernes</li><li>Responder a la propuesta · Gmail</li></ul></div>
+        <div><h4>Me deben</h4><ul><li>Lista de mentores confirmados · experiencia</li></ul></div>
+        <div><h4>Decisiones pendientes</h4><ul><li>Fecha del siguiente cohorte · decides tú</li></ul></div>
+        <div><h4>Hecho (últimos 14 días)</h4><ul><li class="done">Agenda de la revisión semanal</li></ul></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 8. Directors -->
+<section id="directores">
+  <div class="wrap">
+    <div class="head">
+      <h2>Directores. Prende solo los que te sirven.</h2>
+      <p class="lede">Cada director hace un trabajo. Tú sigues hablando solo con collective; él los coordina.</p>
+    </div>
+    <div class="dirs">
+      <div><b>Ponerte al día</b><p>Lo que te perdiste y lo que debes. <code>collective-catch-up</code></p></div>
+      <div><b>Redactar</b><p>Correos, mensajes y documentos. <code>collective-drafting</code></p></div>
+      <div><b>Cuentas B2B</b><p>Briefs, propuestas y renovaciones. <code>collective-accounts</code></p></div>
+      <div><b>Programas y mentores</b><p>Equipo de experiencia: preparar mentores y sesiones. <code>collective-programs-mentors</code></p></div>
+    </div>
+    <div class="how">
+      <div>
+        <h3>Prender</h3>
+        <p class="cowork"><span class="path">Customize › Plugins › collective-agent</span> › instala <code>collective-&lt;director&gt;</code>.</p>
+        <div class="code cmd">claude plugin install collective-&lt;director&gt;@collective-agent</div>
+      </div>
+      <div>
+        <h3>Apagar</h3>
+        <p class="cowork">El mismo lugar: apágalo.</p>
+        <div class="code cmd">claude plugin disable collective-&lt;director&gt;@collective-agent</div>
+      </div>
+    </div>
+    <p class="col mut" style="margin-top:40px">¿Pides algo de un director apagado? collective te dice cuál prender y hace el trabajo como pueda. Estás viendo los pasos para <b class="cowork">Cowork o chat</b><b class="code">Claude Code</b>; cámbialo arriba, en «Cinco pasos».</p>
+  </div>
+</section>
+
+<!-- 9. Your own director -->
+<section>
+  <div class="wrap split">
+    <div class="head" style="margin:0">
+      <h2>O crea el tuyo.</h2>
+      <p class="say"><span class="mention">@collective</span> crea un director</p>
+      <p class="col mut">Te hace unas preguntas: qué trabajo, cuándo, qué lee, qué entrega. Lo guarda solo para ti, con un nombre <code>mi-&lt;algo&gt;</code>. <span class="code">En Claude Code queda en tu carpeta.</span><span class="cowork">En Cowork o chat te da un zip para subir en <span class="path">Customize › Plugins › Add › Upload plugin</span>.</span> Si te funciona, te ofrece proponerlo al equipo.</p>
+    </div>
+    <figure class="frame" aria-label="Ejemplo de entrevista para crear un director">
+      <div class="frame-top"><span>Claude · collective</span><span class="tag">Ejemplo</span></div>
+      <div class="convo">
+        <p class="you"><span class="mention">@collective</span> crea un director</p>
+        <div class="reply">
+          <div class="who"><span class="dot" aria-hidden="true"></span>collective</div>
+          <p>Va. Primera pregunta: ¿qué produce, en una frase?</p>
+        </div>
+        <p class="you">Un resumen de lo que avanzó mi equipo en la semana.</p>
+        <div class="reply">
+          <div class="who"><span class="dot" aria-hidden="true"></span>collective</div>
+          <p>Lo llamo <code>mi-reporte-semanal</code>. ¿Cuándo me lo pedirías?</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 10. Feedback -->
+<section class="close">
+  <div class="wrap">
+    <div class="head center">
+      <h2>Cuéntanos qué pasó.</h2>
+      <p class="lede">Escríbele a H o a Eugenio: qué pediste, qué hizo y qué esperabas.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>collective · Collective Academy</span><span>Piloto: H, Pato, Eugenio y Alex.</span></div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement, body = document.body;
+  // Storage can be blocked (private mode, file previews); the page still works without it.
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+  // Theme: follows the system until the person picks one.
+  const saved = store.get('theme');
+  if (saved) root.dataset.theme = saved;
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    store.set('theme', root.dataset.theme);
+  });
+
+  // Platform switch: shows Cowork or Claude Code steps everywhere on the page.
+  const btns = document.querySelectorAll('.switch button');
+  const setP = p => { body.dataset.platform = p; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); store.set('platform', p); };
+  btns.forEach(b => b.addEventListener('click', () => setP(b.dataset.p)));
+  setP(store.get('platform') || 'cowork');
+
+  // Copy buttons on every command block.
+  const icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+  const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  document.querySelectorAll('.cmd').forEach(el => {
+    const text = el.textContent.trim();
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'copy'; b.innerHTML = icon; b.setAttribute('aria-label', 'Copiar comando');
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); b.innerHTML = check; b.dataset.done = ''; b.setAttribute('aria-label', 'Copiado');
+        setTimeout(() => { b.innerHTML = icon; delete b.dataset.done; b.setAttribute('aria-label', 'Copiar comando'); }, 1600);
+      } catch { b.setAttribute('aria-label', 'No se pudo copiar; selecciona el texto'); }
+    });
+    el.appendChild(b);
+  });
+
+  // Hero: copy the setup prompt. Falls back to selecting the text.
+  const cp = document.getElementById('copyPrompt'), pre = document.getElementById('prompt');
+  const lab = document.getElementById('copyLabel'), help = document.getElementById('copyHelp');
+  cp.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      cp.dataset.done = ''; lab.textContent = 'Copiado. Ahora pégalo en Claude.';
+      setTimeout(() => { delete cp.dataset.done; lab.textContent = 'Copiar el prompt de instalación'; }, 3000);
+    } catch {
+      pre.closest('details').open = true;
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      help.textContent = 'No se pudo copiar solo. El texto ya está seleccionado: cópialo con ⌘C o Ctrl+C.';
+    }
+  });
+
+  // The one moment: the prompt types, then the reply settles in line by line.
+  const demo = document.getElementById('demo');
+  const lines = [...demo.querySelectorAll('.reply > *')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  lines.forEach((l, n) => l.style.setProperty('--i', n)); demo.classList.add('arm');
+  const typed = document.getElementById('typed'), word = typed.textContent;
+  typed.textContent = ''; const caret = document.createElement('span'); caret.className = 'caret'; typed.after(caret);
+  let i = 0;
+  const type = () => {
+    if (i < word.length) { typed.textContent += word[i++]; setTimeout(type, 90); return; }
+    setTimeout(() => { caret.remove(); demo.classList.add('play'); }, 450);
+  };
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(type, 300); } }, {threshold: .4});
+  io.observe(demo);
+})();
+</script>
+</body>
+</html>

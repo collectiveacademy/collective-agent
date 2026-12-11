@@ -1,5 +1,5 @@
 {
-  "name": "collective-cos",
+  "name": "collective-agent",
   "description": "Collective Academy: collective, a chief of staff for every employee, over their own Google Drive, Notion and Slack.",
   "owner": { "name": "Collective Academy" },
   "plugins": [

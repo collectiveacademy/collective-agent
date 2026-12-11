@@ -17,7 +17,7 @@ The list of tools to block lives in one place: `set_blocked_in_connector_setting
 3. Turn on automatic updates for the marketplace, so every change to `policy.json` reaches them.
 4. Never install from a zip for the pilot: a zip never updates.
 
-Claude Code only (if they use it): `claude plugin marketplace add <owner>/<repo>`, then `claude plugin install collective@collective-cos`.
+Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective@collective-agent`.
 
 ## 2. Connect their own accounts (3 min)
 

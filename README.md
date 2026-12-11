@@ -1,6 +1,6 @@
-![collective](assets/banner.png)
+![Collective Agent](assets/banner.png)
 
-# collective
+# Collective Agent
 
 A chief of staff for every Collective Academy employee. Each person runs it on their own Claude account, with their own Google Drive, Notion and Slack sign-ins, so it sees only what they can see. It finds and answers with sources, catches them up, and drafts. In the pilot it reads and drafts only: the person sends.
 
@@ -14,7 +14,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 | Path | What |
 |---|---|
-| `.claude-plugin/marketplace.json` | Marketplace `collective-cos` |
+| `.claude-plugin/marketplace.json` | Marketplace `collective-agent` |
 | `plugins/collective/` | Core plugin (Required): agent and skill `collective`, directors `find-and-answer`, `catch-up`, `drafting`, `librarian`, specialists `drive`, `notion`, `slack`, the write-guard hook, evals |
 | `plugins/collective-roles/` | Optional plugin: `accounts`, `programs-mentors` |
 | `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal |

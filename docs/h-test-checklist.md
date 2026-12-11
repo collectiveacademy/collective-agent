@@ -5,7 +5,7 @@ Before anyone else sees collective. About 30 minutes. Only your own accounts. An
 ## Upload (5 min)
 
 1. Make the zips (from the worktree):
-   `cd /Users/h/Code/collective-cos/.worktrees/build-v1/plugins && zip -qr ../dist/collective.zip collective -x "collective/evals/results/*" && zip -qr ../dist/collective-roles.zip collective-roles`
+   `cd /Users/h/Code/collective-agent/.worktrees/build-v1/plugins && zip -qr ../dist/collective.zip collective -x "collective/evals/results/*" && zip -qr ../dist/collective-roles.zip collective-roles`
    They are already built in `dist/`. This step is only needed after a change.
 2. In the Claude desktop app: **Customize > Plugins > Add > Upload plugin**. Upload `dist/collective.zip`, then `dist/collective-roles.zip`. Upload means no auto-update; that is fine for your own test. The pilot installs from GitHub (`docs/admin-setup.md`).
 3. **Settings > Connectors**: Google Drive, Notion and Slack connected with your own logins.

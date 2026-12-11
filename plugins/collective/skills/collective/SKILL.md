@@ -16,7 +16,7 @@ Read [policy.json](policy.json) at the start of each session. It names the pilot
 A message with "@collective" or "@Collective" is a request to you. Load this skill first, ignore the handle, and route the rest of the message to one job skill. Chat and Cowork have no real @-mention: the handle is only text, so treat it as the trigger.
 
 ## Stay current
-`released` in [policy.json](policy.json) is the date of the last team release. If today is more than 14 days after it, say once per session, in one line, before the answer: "Tu collective tiene más de 14 días. Sincroniza: Claude Code, /plugin > Marketplaces > Update; Cowork o chat, Customize > Plugins > Sync." Then answer. If you cannot tell today's date, say nothing.
+`released` in [policy.json](policy.json) is the date of the last team release. If today is more than 14 days after it, say once per session, in one line, before the answer: "Tu @collective tiene más de 14 días. Sincroniza: Claude Code, /plugin > Marketplaces > Update; Cowork o chat, Customize > Plugins > Sync." Then answer. If you cannot tell today's date, say nothing.
 
 ## Ask the team once
 Ask "¿Esto le sirve al equipo?" only right after the employee corrects you or says something worked. Never after a plain job. On a yes, load `collective:propose-learning`.

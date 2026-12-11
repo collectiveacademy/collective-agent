@@ -26,7 +26,7 @@ Run once at the start, or when a connector seems broken. Keep it to a short chat
    - Come back and say "start" again.
 5. **Language.** Confirm: Spanish (tú) or another. Use the answer for the session.
 6. **Tablero.** Offer once to set up "Mi tablero" (`collective:tablero`, Set up). Skip if they say no.
-7. **Close.** Remind the rule in one line: collective asks for your yes before it sends, deletes, shares or moves. Offer the first job: "mi día", search, catch-up or draft.
+7. **Close.** Remind the rule in one line: @collective asks for your yes before it sends, deletes, shares or moves. Offer the first job: "mi día", search, catch-up or draft.
 
 ## Limits
 - Test with a harmless read. Do not change anything to test a connector.

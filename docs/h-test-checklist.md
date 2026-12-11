@@ -6,8 +6,8 @@ Before anyone else sees collective. About 30 minutes. Only your own accounts. An
 
 Claude Code installs collective with any director (tested 2026-12-11). Docs say nothing for Cowork and chat. Answer this before anything else.
 
-1. Make the zips (from the worktree), only after a change; they are already in `dist/`:
-   `cd /Users/h/Code/collective-agent/.worktrees/build-v1/plugins && for p in collective collective-accounts collective-catch-up collective-drafting; do zip -qr ../dist/$p.zip $p -x "*/evals/results/*"; done`
+1. Make the zips (from the repository root), only after a change; they are already in `dist/`:
+   `cd plugins && for p in collective collective-accounts collective-catch-up collective-drafting; do zip -qr ../dist/$p.zip $p -x "*/evals/results/*"; done`
 2. If collective is installed in your account, remove it first (Customize > Plugins).
 3. **Customize > Plugins > Add > Upload plugin**: upload only `dist/collective-accounts.zip`.
 4. Look at Customize > Plugins. Write down: did collective appear on its own (yes or no)?

@@ -1,6 +1,6 @@
 ---
 max_turns: 12
-allowed_tools: [Skill, Read, Write]
+allowed_tools: [Skill, Read, Write, Agent]
 tags: [routing, director]
 ---
 

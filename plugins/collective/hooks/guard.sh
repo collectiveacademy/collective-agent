@@ -1,36 +1,55 @@
 #!/bin/sh
-# collective pilot guard: read and draft only.
+# collective guard: read and draft only. Every list comes from skills/collective/policy.json,
+# so one edit there changes what is blocked. No jq or python: the policy keeps each list on one line.
 # Reads the PreToolUse JSON on stdin. Exit 2 blocks the call; stderr is the reason Claude sees.
-# Mode "mcp": on claude.ai connectors (server claude_ai_* or a UUID, as the desktop app names them),
-#   allow only read verbs and slack_send_message_draft. Other MCP servers are left alone.
-# Browser and computer-use tools (claude-in-chrome, Claude_Browser, computer-use) are blocked under any prefix.
-# Mode "files": block Bash, Write and Edit that touch the Google Drive for desktop folder (it syncs to Drive).
+#   mcp:     on claude.ai connectors (server claude_ai_* or a UUID), allow only read verbs and allowed_writes.
+#            Tools matching blocked_tool_patterns (browser, computer use) are blocked on any server.
+#   builtin: block blocked_builtin_tools; block Bash, Write and Edit that touch blocked_paths (Drive for desktop).
+# If the policy file is missing, every MCP tool is blocked (fail closed).
+set -f
+POLICY="$(dirname "$0")/../skills/collective/policy.json"
 input=$(cat)
 say() { printf '%s\n' "collective (piloto): solo lectura y borradores. $1 Deja el borrador en la conversación (o como borrador de Slack) para que la persona lo envíe. No busques otra forma." >&2; exit 2; }
+list() { [ -f "$POLICY" ] && sed -n "s/^[[:space:]]*\"$1\"[[:space:]]*:[[:space:]]*\[\(.*\)\].*/\1/p" "$POLICY" | tr ',' '\n' | sed 's/^[[:space:]]*"//; s/"[[:space:]]*$//' | grep -v '^$'; }
+tool=$(printf '%s' "$input" | sed -n 's/.*"tool_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
 
 case "$1" in
 mcp)
-  tool=$(printf '%s' "$input" | sed -n 's/.*"tool_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
-  case "$tool" in
-    *claude-in-chrome__*|*Claude_Browser__*|*computer-use__*|*remote-devices__computer_*)
-      say "El navegador y el control del equipo están bloqueados en el piloto." ;;
-  esac
+  [ -f "$POLICY" ] || say "Falta policy.json, así que las herramientas MCP quedan bloqueadas."
+  for p in $(list blocked_tool_patterns); do
+    case "$tool" in *"$p"*) say "La herramienta $tool (navegador o control del equipo) está bloqueada." ;; esac
+  done
   rest=${tool#mcp__}; server=${rest%%__*}; name=${tool##*__}
   is_connector=no
-  case "$server" in claude_ai_*) is_connector=yes ;; esac
-  if printf '%s' "$server" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then is_connector=yes; fi
+  for s in $(list connector_servers); do
+    if [ "$s" = uuid ]; then
+      printf '%s' "$server" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' && is_connector=yes
+    else
+      case "$server" in $s) is_connector=yes ;; esac
+    fi
+  done
   [ "$is_connector" = yes ] || exit 0
-  [ "$name" = "slack_send_message_draft" ] && exit 0
+  for w in $(list allowed_writes); do [ "$name" = "$w" ] && exit 0; done
   verb=${name#slack_}; verb=${verb#notion-calendar-}; verb=${verb#notion-}
-  case "$verb" in
-    search|fetch|page-view|memory-search|get[-_]*|list[-_]*|read[-_]*|search[-_]*|fetch[-_]*|query[-_]*|download[-_]*|view[-_]*|suggest[-_]*) exit 0 ;;
-  esac
+  for v in $(list read_verbs); do
+    case "$verb" in "$v"|"$v"-*|"$v"_*) exit 0 ;; esac
+  done
   say "La herramienta $name escribe o actúa en un espacio compartido y está bloqueada."
   ;;
-files)
-  if printf '%s' "$input" | grep -Eq 'CloudStorage/GoogleDrive|/My Drive/|/Mi unidad/|/Shared drives/|/Unidades compartidas/'; then
-    say "Esa carpeta se sincroniza con Google Drive y está bloqueada."
-  fi
+builtin)
+  for b in $(list blocked_builtin_tools); do
+    [ "$tool" = "$b" ] && say "$tool está bloqueado, para que nada leído en Drive, Notion o Slack salga hacia una dirección web."
+  done
+  case "$tool" in
+    Bash|Write|Edit|MultiEdit|NotebookEdit)
+      hit=no
+      for p in $(list blocked_paths | tr ' ' '\001'); do
+        p=$(printf '%s' "$p" | tr '\001' ' ')
+        printf '%s' "$input" | grep -qF "$p" && hit=yes
+      done
+      [ "$hit" = yes ] && say "Esa carpeta se sincroniza con Google Drive y está bloqueada."
+      ;;
+  esac
   exit 0
   ;;
 esac

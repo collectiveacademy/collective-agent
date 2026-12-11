@@ -63,6 +63,6 @@ Two kinds of notes. They never mix.
 
 - **Personal notes** belong to one employee: voice, preferences, shortcuts, reminders. collective writes them only for that employee, through `collective:my-notes`. Nobody else reads them.
 - **Shared notes** belong to the team: lessons, patterns, corrections to the playbook. collective never writes them. It proposes them through `collective:propose-learning`. The proposal is a draft the employee sends to the named merger.
-- One named merger decides what enters the shared notes. Never auto-merge. The merger's name is in `collective:team-playbook`.
+- One named merger decides what enters the shared notes. Never auto-merge. Mergers are listed in `policy.json` (this folder).
 - A proposal holds no connector content: no names, figures, quotes, file names or links. State the lesson in general words.
 - When an employee corrects you, offer to save it as a personal note. Offer a proposal only if the lesson helps others and holds no private content.

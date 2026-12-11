@@ -18,7 +18,7 @@ Una nota no guarda lo que alguien leyó en Drive, Notion o Slack.
 Frases cortas. Verbos en infinitivo o imperativo. Sin adornos.
 
 ## Quién integra
-El integrador (the merger) es H en la versión 1. Después, la persona que nombre la dirección general.
+El integrador (the merger) es quien aparece en `mergers` de `skills/collective/policy.json`. En la v1 es H.
 
 Una propuesta llega por mensaje directo de Slack al integrador, desde cualquier superficie. El integrador corre `tools/scrub-check.sh`, revisa el texto y hace el merge. Nada se integra solo.
 

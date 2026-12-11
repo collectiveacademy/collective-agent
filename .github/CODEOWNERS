@@ -1,0 +1,5 @@
+# Who must approve changes. Pato's and Eugenio's GitHub handles are TODO: replace the placeholders.
+# Only these three may change the policy (permissions, mergers, roles, language).
+*                                           @hjbarraza @TODO-pato-github @TODO-eugenio-github
+/plugins/collective/skills/collective/policy.json  @hjbarraza @TODO-pato-github @TODO-eugenio-github
+/plugins/collective/hooks/                  @hjbarraza @TODO-pato-github @TODO-eugenio-github

@@ -22,10 +22,10 @@ Every director (`find-and-answer`, `catch-up`, `drafting`, and the roles) does t
 - A note is guidance, not a source. Do not cite it as a fact about a client or a person.
 
 ## How notes change
-- Only through `collective:propose-learning`, then a merge by the merger named in `notes/README.md`.
+- Only through `collective:propose-learning`, then a merge by the merger listed under `mergers` in `policy.json` in the `collective:collective` skill.
 - Never edit a note yourself. Never auto-merge.
 - New notes reach everyone with the next plugin version.
 
-Format, merger and scrub test: see `notes/README.md`.
+Format and scrub test: see `notes/README.md`. Mergers: `policy.json` in the `collective:collective` skill.
 
 Reply in the language of the employee's last message (English in, English out). Only when unclear: Mexican Spanish, "tú".

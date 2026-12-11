@@ -1,0 +1,36 @@
+{
+  "about": "Single source of truth for collective. The guard hook and every skill read this file. One list per line: the guard reads it with sed. Only the people in editors may change it (see CODEOWNERS). On personal Pro/Max plans this is policy, not enforcement: each person's own connector settings are the real block.",
+  "version": "1",
+  "editors": ["H (hjbarraza)", "Pato Bichara (CEO)", "Eugenio Elizondo (head of tech)"],
+  "mergers": ["H (hjbarraza)"],
+  "pilot_members": ["H (hjbarraza)"],
+  "default_language": "es-MX",
+  "language_rule": "Reply in the language of the employee's last message. Only when unclear: Mexican Spanish, tu.",
+  "mode": "read-and-draft",
+
+  "connector_servers": ["claude_ai_*", "uuid"],
+  "read_verbs": ["get", "list", "read", "search", "fetch", "query", "download", "view", "suggest", "page-view", "memory-search"],
+  "allowed_writes": ["slack_send_message_draft"],
+  "blocked_tool_patterns": ["claude-in-chrome__", "Claude_Browser__", "computer-use__", "remote-devices__computer_"],
+  "blocked_builtin_tools": ["WebFetch"],
+  "blocked_paths": ["CloudStorage/GoogleDrive", "/My Drive/", "/Mi unidad/", "/Shared drives/", "/Unidades compartidas/"],
+
+  "set_blocked_in_connector_settings": {
+    "Google Drive": ["create_file", "update_file", "copy_file", "share_file", "trash_file", "request_access"],
+    "Google Docs": ["update_doc"],
+    "Google Sheets": ["update_values", "append_values", "batch_clear_values", "update_formulas", "update_spreadsheet", "insert_dimension", "copy_sheet_to_another_spreadsheet"],
+    "Google Slides": ["update_presentation"],
+    "Notion": ["every notion-create-*, notion-update-*, notion-delete-*, notion-restore-*, notion-set-* tool", "notion-move-pages", "notion-duplicate-page", "notion-resolve-suggested-edit", "notion-upload-skill", "notion-convert-page-to-skill", "notion-convert-to-meetings-database", "notion-link-meeting-note-to-calendar-event", "notion-complete-mcp-setup", "Notion Calendar create, update and cancel"],
+    "Slack": ["slack_send_message", "slack_schedule_message", "slack_create_canvas", "slack_update_canvas", "slack_create_conversation", "slack_add_reaction", "slack_create_list", "slack_add_list_record", "slack_add_list_comment", "slack_update_list", "slack_update_list_record", "slack_update_list_comment", "slack_get_file_upload_url", "slack_complete_file_upload"],
+    "Leave allowed": ["slack_send_message_draft"]
+  },
+
+  "roles": {
+    "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["collective-roles:accounts", "collective:find-and-answer", "collective:catch-up", "collective:drafting"],
+    "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["collective-roles:programs-mentors", "collective:find-and-answer", "collective:catch-up", "collective:drafting"],
+    "Leadership": ["collective:find-and-answer", "collective:catch-up", "collective:drafting"],
+    "Knowledge Manager": ["collective:find-and-answer", "collective:catch-up", "collective:drafting", "collective:propose-learning"],
+    "Everyone else": ["collective:find-and-answer", "collective:catch-up", "collective:drafting"],
+    "B2C": ["none in v1"]
+  }
+}

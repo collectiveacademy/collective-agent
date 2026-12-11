@@ -5,7 +5,7 @@
   "released_note": "Date of the last weekly team release (YYYY-MM-DD). The merger sets it on every merge. The collective skill asks the employee to sync when it is more than 14 days old.",
   "mergers": ["H (hjbarraza)", "Eugenio Elizondo (head of tech)", "Pato Bichara (CEO)"],
   "mergers_note": "The approvers. Any one of them runs tend and merges the weekly release; all three review changes to this file and the hooks.",
-  "pilot_members": ["H (hjbarraza)"],
+  "pilot_members": ["H (hjbarraza)", "Pato Bichara (CEO)", "Eugenio Elizondo (head of tech)", "Alex Villalobos (Revenue Director)"],
   "default_language": "es-MX",
   "language_rule": "Reply in the language of the employee's last message. Only when unclear: Mexican Spanish, tu.",
   "mode": "full",

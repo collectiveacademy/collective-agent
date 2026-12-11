@@ -3,6 +3,11 @@
 ## Qué hace
 collective es tu jefe de gabinete. Hablas solo con él: escribe "@collective" y lo que necesitas. Busca y responde con fuentes en tu Drive, Notion, Slack, Gmail y Calendar. Te da tu día ("@collective mi día" o "buenos días"). Lleva tu tablero en Notion: lo que debes, lo que te deben y las decisiones pendientes. Redacta, envía y organiza por ti. Ve solo lo que tú ves.
 
+## Antes de empezar
+- Un plan de Claude Pro o Max, con la app de escritorio (Cowork) o Claude Code.
+- Una cuenta de GitHub con acceso de lectura al repositorio `collectiveacademy/collective-agent`. Si no lo tienes, pídele a H o a Eugenio el acceso o el archivo zip (el zip no se actualiza solo).
+- 15 minutos con Eugenio para la configuración.
+
 ## Instalar
 **Cowork o chat (app de Claude):**
 1. **Customize > Plugins > Add**: agrega el marketplace desde GitHub, repositorio `collectiveacademy/collective-agent`. Acepta conectar GitHub solo para ese repositorio.

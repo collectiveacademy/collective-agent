@@ -30,7 +30,7 @@ Luego `/plugin` > **Marketplaces** > `collective-agent` > activa la actualizaci�
 Antes de enviar un mensaje o correo, borrar, compartir, mover o cambiar muchas cosas a la vez, @collective te muestra exactamente qué va a hacer y espera tu "sí". Lo demás que le pidas, lo hace y te dice qué cambió.
 
 ## Directores: prender y apagar
-Cada director hace un trabajo: ponerte al día, redactar, cuentas B2B, programas y mentores, diseño (diagramas y pantallas). Cada uno es un plugin.
+Cada director hace un trabajo: ponerte al día, redactar, cuentas B2B, programas y mentores, diseño (diagramas, pantallas, diapositivas y documentos con diseño). Cada uno es un plugin. Todo lo que vas a mirar (diapositiva, documento, one-pager, PDF) se diseña con la skill Impeccable.
 - **Prender:** Cowork o chat, **Customize > Plugins > collective-agent** > instala `collective-<director>`. Claude Code: `claude plugin install collective-<director>@collective-agent`.
 - **Apagar:** el mismo lugar, apágalo. Claude Code: `claude plugin disable collective-<director>@collective-agent`.
 - Si pides algo de un director apagado, @collective te dice cuál prender y hace el trabajo como pueda.

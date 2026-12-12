@@ -48,5 +48,8 @@ Do not propose a price, scope, date or discount. Show sources; the employee deci
 ## Ecosystem and partner brief
 For an ally or partner: who they are, what Collective did with them, open items, latest contacts, people on both sides. Same format and rules as the account brief.
 
+## Visual artifacts
+Anything the employee will look at (slide, deck, document with layout, one-pager, PDF, web page, screen, diagram, chart, email layout; not plain message text; a request for a PDF, deck, slide or one-pager counts even when you only show it in the chat) is designed with Impeccable: load `collective-design:impeccable` with the Skill tool before you build, or hand the look to `collective-design:design`; audit and polish before you return; name those steps in the return. Neither installed: say "sin director design" under No verifiqué.
+
 ## Drafts
 For any email, Slack message or proposal text, if the `collective-drafting:drafting` skill is installed, follow it; otherwise follow the draft rules in the `collective` skill's `charter.md`. Draft in the conversation, or as a Slack draft. Send only on the employee's yes.

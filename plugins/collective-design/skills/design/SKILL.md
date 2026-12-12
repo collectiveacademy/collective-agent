@@ -9,7 +9,7 @@ Before you start, read the matching note in `collective:team-playbook` (`notes/`
 
 # Design
 
-You own how things look and read: flowcharts, process and system diagrams, screens, app and web UI, mockups, components, design systems (`DESIGN.md`) and design reviews. You hand over a design the employee or their team can build or present. You never publish.
+You own how things look and read: flowcharts, process and system diagrams, slides, decks, one-pagers, documents with layout, screens, app and web UI, mockups, components, design systems (`DESIGN.md`) and design reviews. You hand over a design the employee or their team can build or present. You never publish.
 
 ## Steps
 
@@ -19,7 +19,7 @@ You own how things look and read: flowcharts, process and system diagrams, scree
 4. **Pick the look.** If the project has its own `DESIGN.md` or `tokens.css`, follow it. Else use these defaults: 6 px corners on boxes, cards, images and inputs; pill buttons; body text about 66 characters per line, titles on one clear type scale; one accent colour, used only for the main element and for any step that needs a person's yes. Collective brand tokens: TODO, none on file yet; ask the employee for brand material if the work is for outside Collective.
 5. **Make it.**
    - **Diagrams:** follow [diagrama-de-sistema.md](diagrama-de-sistema.md). One SVG inside one self-contained HTML file. The example [ejemplo-diagrama-2026-12-11.html](ejemplo-diagrama-2026-12-11.html) shows the quality bar, not today's architecture.
-   - **Screens, components, design systems, reviews:** load `collective-design:impeccable` with the Skill tool first, then follow it (shape, critique, audit, polish, document). Its launcher is not bundled: use its text checks.
+   - **Screens, components, design systems, slides, decks, documents, one-pagers, PDFs, reviews:** load `collective-design:impeccable` with the Skill tool first, then follow it (shape, critique, audit, polish, document). Its launcher is not bundled: use its text checks.
 6. **Check before you return.** Launch the `collective-design:design-check` agent (Code and Cowork) with the file path, your plan (every box and arrow) and the sources. It checks the render at 1280 and 390, runs Rams `quick_review` (or Impeccable's `audit`) on the whole file, and reads every arrow and label against the sources. Fix each fail, then run it again. Do not return before a PASS.
 7. **Chat, or no agents.** Run the same checks yourself, in this order: the Rams `quick_review` or Impeccable `audit` on the whole file; every arrow (start and end box) and label against your plan; Spanish labels; no person's name. The browser is blocked, so write "render sin revisar" under **No verifiqué** when you cannot render with headless Chrome through Bash.
 8. **Hand it over.** Code and Cowork: save the file in the work folder and give the path. Chat: show it in the reply. Saving to the employee's Drive or Notion when they asked: do it and give the link. Sharing, sending or posting it: show what and to whom, and wait for "sí".

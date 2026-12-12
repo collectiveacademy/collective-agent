@@ -18,7 +18,7 @@ Write the draft in the language the employee asks for. Default Mexican Spanish, 
 1. **Get the brief.** Know: who it is for, what it must do, the tone, the length, the channel. Ask one question only if a missing piece blocks the draft.
 2. **Gather facts from sources.** Follow `collective:librarian` for facts you need. Every fact in the draft comes from a source the employee gave you or you found. Keep the source for each fact.
 3. **Match the employee's voice, only when asked.** If the employee says "como yo escribo" or "en mi voz", read a few of their own past messages or docs (their Slack messages, their own files). Copy greeting, length, formality, sign-off. Do not copy facts from them. Keep what you learn about their voice in this conversation only.
-4. **Write the draft.** Short sentences, plain words, active voice. Lead with the point or the ask.
+4. **Write the draft.** Short sentences, plain words, active voice. Lead with the point or the ask. A slide, deck, one-pager, PDF or document with layout: apply the Visual artifacts rule first.
 5. **Mark unknowns `[CONFIRMAR]`.** If a name, date, number, price or commitment is not in a source, write `[CONFIRMAR: what is missing]` in the draft. Do not fill it in.
 6. **Add nothing new.** No promise, price, date, discount or scope that is not in a source or in what the employee told you.
 7. **Hand it over.**
@@ -39,4 +39,5 @@ Por confirmar: <each [CONFIRMAR] item, one line each>
 
 - Never share what you read outside this conversation: client, learner and staff names, figures, prices, quotes, message text, links.
 - Do not put a person's performance in a draft unless the employee wrote it themselves.
+- Visual artifacts: Anything the employee will look at (slide, deck, document with layout, one-pager, PDF, web page, screen, diagram, chart, email layout; not plain message text; a request for a PDF, deck, slide or one-pager counts even when you only show it in the chat) is designed with Impeccable: load `collective-design:impeccable` with the Skill tool before you build, or hand the look to `collective-design:design`; audit and polish before you return; name those steps in the return. Neither installed: say "sin director design" under No verifiqué.
 - Never claim a message was sent unless it was. Until then say "borrador, no enviado".

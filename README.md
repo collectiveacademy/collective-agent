@@ -58,7 +58,7 @@ Without Slack, a proposed note travels as pasted text: the employee pastes it to
 ## Updates and memory
 
 - **Weekly release.** The merger runs `tend` once a week and merges one diff. Merging sets `released` in `policy.json`. Plugin manifests carry no `version`, so every commit is a new version for Claude. Tested locally on 2026-12-11: with `version` pinned, an update kept the old files; without it, the update brought the new commit.
-- **Auto-update** is off by default for private marketplaces. Each person turns it on once (`docs/admin-setup.md`). If their copy is more than 14 days older than `released`, @collective asks them to sync.
+- **Auto-update** may be off by default. Each person turns it on once (`docs/admin-setup.md`). If their copy is more than 14 days older than `released`, @collective asks them to sync.
 - **Memory.** Personal notes live in the scribe's memory in Claude Code, and in Claude's own memory in Cowork and chat. They do not sync between surfaces. Shared notes live in `team-playbook/notes/`, each at most 15 lines, with a date and a confirmation count; unconfirmed for 90 days, a note is proposed for retirement.
 
 ## Cost on a $20 plan

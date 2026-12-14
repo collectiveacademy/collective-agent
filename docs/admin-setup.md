@@ -6,7 +6,6 @@ For pilot members on their own Claude Pro or Max plan. There is no admin console
 
 ## Before the session (the person who runs it)
 
-- The person has a GitHub account with read access to the collective repository (private).
 - They have the Claude desktop app installed and signed in to their own account.
 - They are in `pilot_members` in `policy.json`. If not, stop: add them first (H, Pato or Eugenio).
 
@@ -17,7 +16,7 @@ For pilot members on their own Claude Pro or Max plan. There is no admin console
 3. Turn on automatic updates for the marketplace, so the weekly release reaches them. Cowork and chat: open the marketplace under **Customize > Plugins** and turn on **Sync automatically**.
 4. Never install from a zip for the pilot: a zip never updates.
 
-Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective-<director>@collective-agent` for each director (core comes with it). Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It is off by default for private marketplaces. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, @collective asks them to sync when their copy is more than 14 days older than `released`.
+Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective-<director>@collective-agent` for each director (core comes with it). Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It may be off by default. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, @collective asks them to sync when their copy is more than 14 days older than `released`.
 
 ## 2. Connect their own accounts (3 min)
 

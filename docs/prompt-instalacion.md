@@ -7,7 +7,7 @@ Ayúdame a instalar collective, el Chief of Staff de Collective Academy. Háblam
 
 Reglas para ti:
 - Nunca me pidas contraseñas, tokens ni códigos. Si algo los pide, dime dónde escribirlos yo.
-- Si falla el acceso a GitHub o al repositorio, detente y dime: "pídele a H o a Eugenio acceso o el zip".
+- Si falla el acceso al repositorio, detente y dime qué error viste.
 - No cambies nada fuera de estos pasos.
 
 Paso 0. Averigua dónde estamos: Claude Code (puedes correr comandos en mi terminal) o Cowork / chat (no puedes instalar plugins). Dímelo en una línea.

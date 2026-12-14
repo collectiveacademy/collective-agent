@@ -5,7 +5,6 @@
 
 ## Antes de empezar
 - Un plan de Claude Pro o Max, con la app de escritorio (Cowork) o Claude Code.
-- Una cuenta de GitHub con acceso de lectura al repositorio `collectiveacademy/collective-agent`. Si no lo tienes, pídele a H o a Eugenio el acceso o el archivo zip (el zip no se actualiza solo).
 - 15 minutos con Eugenio para la configuración.
 
 ## Instalar

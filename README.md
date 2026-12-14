@@ -58,6 +58,7 @@ Without Slack, a proposed note travels as pasted text: the employee pastes it to
 ## Updates and memory
 
 - **Weekly merge.** An approver runs `tend` once a week and merges one diff. Plugin manifests carry no `version`, so every commit is a new version for Claude. Tested locally on 2026-12-11: with `version` pinned, an update kept the old files; without it, the update brought the new commit.
+- **Release tag.** Every plugin and marketplace description ends with the same `(vYYYY.MM.DD[.n])`; bump it on each release so a member can see in the app which version runs. `tools/check-marketplace.sh` fails if the tags differ.
 - **Auto-update** ships new versions. It may be off by default: each person turns it on once (`docs/admin-setup.md`).
 - **Memory.** Personal notes live in Claude's own memory: in Claude Code, scoped to the folder you work in; in Cowork and chat, the account memory. They do not sync between surfaces, so the tablero's config block, not memory, is the source for role, time zone and language. Shared notes live in `team-playbook/notes/`, each at most 15 lines, with a date and a confirmation count; unconfirmed for 90 days, a note is proposed for retirement.
 

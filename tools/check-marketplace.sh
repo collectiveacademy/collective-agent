@@ -81,6 +81,13 @@ tool = re.compile(r"`((?:mcp__[\w-]+|notion-[a-z][a-z-]*|slack_[a-z][a-z_]*))`")
 for path in glob.glob("plugins/*/skills/*/SKILL.md") + glob.glob("plugins/*/agents/*.md"):
     for n in sorted(set(tool.findall(open(path).read()))):
         if n not in known: bad.append(f"tool name not in tools/known-tools.txt: {n} in {path}")
+# Release tag: every plugin.json and marketplace entry description ends with the same "(vYYYY.MM.DD[.n])".
+ver = re.compile(r"\((v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?)\)$")
+tags = {n: (ver.search(e["description"]) or [None, None])[1] for n, e in entries.items()}
+for f in folders:
+    d = json.load(open(f"plugins/{f}/.claude-plugin/plugin.json")).get("description", "")
+    tags[f"{f}/plugin.json"] = (ver.search(d) or [None, None])[1]
+if None in tags.values() or len(set(tags.values())) != 1: bad.append(f"release tags differ or missing: {tags}")
 for b in bad: print(b)
 print("ok" if not bad else f"{len(bad)} problem(s)")
 sys.exit(1 if bad else 0)

@@ -1,8 +1,16 @@
 {
   "name": "collective-catch-up",
   "displayName": "Collective Catch-up",
-  "description": "Director for collective. Loaded by collective. Builds what the employee missed and what they owe, from their own Slack, Notion and Drive.",
-  "author": { "name": "Collective Academy" },
-  "keywords": ["collectiveacademy", "collective-director"],
-  "dependencies": ["collective"]
+  "description": "Director for collective. Loaded by collective. Builds what the employee missed and what they owe, from their own Slack, Notion and Drive. (v2026.12.14)",
+  "author": {
+    "name": "hjbarraza",
+    "email": "h@yuno.to"
+  },
+  "keywords": [
+    "collectiveacademy",
+    "collective-director"
+  ],
+  "dependencies": [
+    "collective"
+  ]
 }

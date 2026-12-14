@@ -1,8 +1,16 @@
 {
   "name": "collective-drafting",
   "displayName": "Collective Drafting",
-  "description": "Director for collective. Loaded by collective. Drafts emails, Slack messages and documents for the employee to send.",
-  "author": { "name": "Collective Academy" },
-  "keywords": ["collectiveacademy", "collective-director"],
-  "dependencies": ["collective"]
+  "description": "Director for collective. Loaded by collective. Drafts emails, Slack messages and documents for the employee to send. (v2026.12.14)",
+  "author": {
+    "name": "hjbarraza",
+    "email": "h@yuno.to"
+  },
+  "keywords": [
+    "collectiveacademy",
+    "collective-director"
+  ],
+  "dependencies": [
+    "collective"
+  ]
 }

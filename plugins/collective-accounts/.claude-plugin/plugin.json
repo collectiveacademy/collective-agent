@@ -1,8 +1,16 @@
 {
   "name": "collective-accounts",
   "displayName": "Collective Accounts",
-  "description": "Director for collective. Loaded by collective. B2B accounts: account history, proposal and renewal prep, partner briefs.",
-  "author": { "name": "Collective Academy" },
-  "keywords": ["collectiveacademy", "collective-director"],
-  "dependencies": ["collective"]
+  "description": "Director for collective. Loaded by collective. B2B accounts: account history, proposal and renewal prep, partner briefs. (v2026.12.14)",
+  "author": {
+    "name": "hjbarraza",
+    "email": "h@yuno.to"
+  },
+  "keywords": [
+    "collectiveacademy",
+    "collective-director"
+  ],
+  "dependencies": [
+    "collective"
+  ]
 }

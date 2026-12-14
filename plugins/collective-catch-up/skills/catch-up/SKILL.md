@@ -17,7 +17,7 @@ Reply in the language of the employee's last message (English in, English out). 
 
 1. **Fix the window.** Use the date the employee gave. If none, use the last working day (Monday: use Friday). If the window is unclear ("desde que volví"), ask once, with one question.
 2. **Find who the employee is.** Use the signed-in identity on each platform (`slack_read_user_profile`, `notion-get-self`, Drive account). Do not guess.
-3. **Collect.** Follow `collective:slack`, `collective:notion` and `collective:drive`. In Claude Code or Cowork, you may launch the three specialists in parallel. In chat, run them yourself.
+3. **Collect.** Follow `collective:slack`, `collective:notion` and `collective:drive`. Call the connector tools yourself, in parallel where the platform allows.
    - **Slack:** mentions of the employee, threads they are in, DMs, channels they follow with new activity.
    - **Notion:** items assigned to them, pages edited where they are mentioned, comments (`notion-get-comments`).
    - **Drive:** files shared with them, files they own or edit that changed recently, comments on those files.

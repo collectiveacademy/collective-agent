@@ -24,7 +24,7 @@ Staff (`librarian`) and every director do this first.
 ## How notes change
 - Only through `collective:propose-learning`, then the merger's weekly `tend` run and merge (the merger is listed under `mergers` in `policy.json` in the `collective:collective` skill).
 - Never edit a note yourself. Never auto-merge.
-- New notes reach everyone with the weekly release (`released` in `policy.json`) once their marketplace syncs.
+- New notes reach everyone with the weekly release, once their marketplace syncs.
 - A note with an `actualizado` date more than 90 days old is stale: use it with care and say so.
 
 Format and scrub test: see `notes/README.md`. Mergers: `policy.json` in the `collective:collective` skill.

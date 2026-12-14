@@ -1,8 +1,6 @@
 {
   "about": "Single source of truth for collective. The guard hook and every skill read this file. One list per line: the guard reads it with sed. Every change is reviewed weekly by the approvers (mergers; see CODEOWNERS). This repo is the only copy: the old collective-agent-policy repo is superseded. On personal plans each person can turn the hook off.",
   "version": "1",
-  "released": "2026-12-11",
-  "released_note": "Date of the last weekly team release (YYYY-MM-DD). The merger sets it on every merge. The collective skill asks the employee to sync when it is more than 14 days old.",
   "mergers": ["H (hjbarraza)", "Eugenio Elizondo (head of tech)", "Pato Bichara (CEO)"],
   "mergers_note": "The approvers. Any one of them runs tend and merges the weekly release; all three review changes to this file and the hooks.",
   "pilot_members": ["H (hjbarraza)", "Pato Bichara (CEO)", "Eugenio Elizondo (head of tech)", "Alex Villalobos (Revenue Director)"],

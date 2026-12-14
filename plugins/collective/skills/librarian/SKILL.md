@@ -14,7 +14,7 @@ Reply in the language of the employee's last message (English in, English out). 
 ## Steps
 
 1. **Turn the question into searches.** Pull out names, projects, clients, dates and key terms. Write 2 to 4 query variants per platform: exact words, synonyms, Spanish and English forms. Add a date range when the question has a time.
-2. **Search Drive, Notion and Slack.** Add Gmail or Calendar (`collective:gmail`, `collective:calendar`) when the question is about mail or meetings. Follow the platform skills for tool use. In Claude Code or Cowork, you may launch their specialists in parallel, one per platform. In chat, run the searches yourself, one after another.
+2. **Search Drive, Notion and Slack.** Add Gmail or Calendar (`collective:gmail`, `collective:calendar`) when the question is about mail or meetings. Follow the platform skills for tips and citations. Call the connector tools yourself, in parallel where the platform allows.
 3. **Read the best hits fully.** Open the top 2 to 5 results. Snippets are not enough. For a Slack hit, read the thread. For a long PDF, say if you saw only part.
 4. **Answer first.** Line one is the answer. Then the sources.
 5. **Cite every claim.** One citation per claim:

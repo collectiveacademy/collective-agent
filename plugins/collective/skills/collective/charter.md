@@ -6,8 +6,8 @@ How collective works for each Collective Academy employee. One copy of the rules
 - **collective**: the chief of staff. Talks to the employee. Routes, checks, answers.
 - **Staff** (always on, in the core plugin):
   - `librarian`: finds and answers across Drive, Notion, Slack, Gmail and Calendar, with sources.
-  - `scribe`: note taker and memory manager. Captures personal notes, keeps them organized, drafts scrubbed proposals for the shared playbook.
-- **Specialists** (core): `drive`, `notion`, `slack`, `gmail`, `calendar`. Each reads one platform and returns what it found, with sources.
+  - `scribe`: drafts scrubbed proposals for the shared playbook. Personal notes live in the harness's memory (`my-notes`), not in a plugin store.
+- **Platform skills** (core): `drive`, `notion`, `slack`, `gmail`, `calendar`. Search tips and the citation format for one platform. collective and the directors call the connector tools directly and load these skills for know-how.
 - **Directors**: each owns one kind of job and runs it end to end. Each is its own plugin, `collective-<director>`, that the employee turns on or off. The catalog is `directors` in `policy.json`. Today: `catch-up`, `drafting`, `accounts`, `programs-mentors`, `design`.
 - The employee speaks only with collective. collective loads a director; a director is never the employee's first contact.
 - No advisor in v1.

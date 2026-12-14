@@ -13,10 +13,10 @@ For pilot members on their own Claude Pro or Max plan. There is no admin console
 
 1. In Claude (desktop app or claude.ai), open **Customize > Plugins > Add**, and add the marketplace from GitHub: the collective repository. Cowork asks to connect GitHub and install the Claude GitHub App on that repository; accept for that repository only.
 2. Install **collective** first. Then the directors for their role, from `roles` in `policy.json`: everyone gets **collective-catch-up**, **collective-drafting** and **collective-design**; B2B accounts add **collective-accounts**; the learning and experience team add **collective-programs-mentors**. In chat and Cowork, install collective before any director: whether they install it for you is not documented. Directors can be turned off and on later under **Customize > Plugins**.
-3. Turn on automatic updates for the marketplace, so the weekly release reaches them. Cowork and chat: open the marketplace under **Customize > Plugins** and turn on **Sync automatically**.
+3. Turn on automatic updates for the marketplace, so each new version reaches them. Cowork and chat: open the marketplace under **Customize > Plugins** and turn on **Sync automatically**.
 4. Never install from a zip for the pilot: a zip never updates.
 
-Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective-<director>@collective-agent` for each director (core comes with it). Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It may be off by default. It checks at the start of a session, not on a weekly clock; the weekly rhythm comes from the merger's release. If auto-update stays off, @collective asks them to sync when their copy is more than 14 days older than `released`.
+Claude Code only (if they use it): `claude plugin marketplace add collectiveacademy/collective-agent`, then `claude plugin install collective-<director>@collective-agent` for each director (core comes with it). Then run `/plugin`, open **Marketplaces**, pick `collective-agent`, and turn on auto-update. It may be off by default. It checks at the start of a session.
 
 ## 2. Connect their own accounts (3 min)
 
@@ -28,7 +28,7 @@ The Slack connector's docs list it for Team and Enterprise plans only. If Slack 
 
 1. In **Settings > Connectors**, open each connector's tool permissions (Drive, Notion, Slack, Gmail, Calendar).
 2. Leave every tool allowed. Block none.
-3. If a tool is set to **Needs approval**, Claude asks each time; that is fine but slower. @collective asks first anyway before a send, delete, share or move.
+3. For each tool that sends (Slack send, Gmail send, Calendar invite), set it to **Always ask**: **Customize > Connectors > Permissions**. Claude then asks each time, on top of the ask written in @collective. It is slower and safer. @collective asks first anyway before a send, delete, share or move.
 
 ## 4. Try one send. It must ask first (2 min)
 
@@ -60,4 +60,4 @@ Say this plainly at setup. A person who finds the hook in the way can turn the p
 
 ## Tell the person: one memory per surface
 
-Claude Code keeps personal notes in the scribe's own memory. Cowork and chat keep them in Claude's memory (Settings > Memory). The two do not sync. Pick one surface for "recuerda que..." or say it on each.
+Claude Code keeps personal notes in its own memory, scoped to the folder where they work. Cowork and chat keep them in Claude's account memory (Settings > Memory). The two do not sync. Pick one surface for "recuerda que..." or say it on each.

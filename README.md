@@ -15,7 +15,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 | Path | What |
 |---|---|
 | `.claude-plugin/marketplace.json` | Marketplace `collective-agent` |
-| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (note taker and memory manager), specialists `drive`, `notion`, `slack`, `gmail`, `calendar`, skills `start`, `mi-dia`, `tablero`, `new-director`, the guard (non-connector tools) and directors hooks, evals |
+| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (drafts team proposals), skills `setup`, `mi-dia`, `tablero`, `new-director`, the guard (non-connector tools) and directors hooks, evals |
 | `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/`, `collective-design/` | One plugin per director, each optional. Each depends on `collective` only. Every visual artifact (slide, document, one-pager, page, screen) is designed with Impeccable: `collective-design` makes it, or another director loads `collective-design:impeccable` first. `collective-design` bundles Impeccable 4.8.2 (Apache 2.0), text only, no scripts or binary; see its `NOTICE.md` |
 | `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal. Five seed notes, draft for the Knowledge Manager's review |
 | `plugins/collective/skills/team-playbook/company.md` | Company facts from the public site, draft for the Knowledge Manager's review |
@@ -31,12 +31,12 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 - **Claude Code**: `claude --agent collective`, or `@agent-collective:collective` in a session.
 - **Cowork and chat**: write "@collective ..." (or "@Collective", or "@collective, ..."). There is no real @-mention of a plugin in Claude: the handle is plain text, and the `collective` skill is written to fire on it. Or run `/collective:collective`. Chat loads skills only; @collective follows them itself.
-- First run: `/collective:start` checks the five connectors and names the directors for the person's role.
+- First run: write "empezar" (or run `/collective:setup`). It is an interview of about ten minutes: it checks the five connectors, asks six questions, saves notes in Claude's own memory, proves itself with one draft (nothing is sent), and names the directors for the person's role.
 
 ## Directors: one plugin each
 
 - The person talks only to @collective. Directors have no trigger words of their own; @collective loads them. A director's skill first loads @collective, so even a request without the word "@collective" runs in @collective's voice.
-- @collective finds directors at run time: any installed `collective-<key>` plugin whose description starts "Director for collective." The `directors` catalog in `policy.json` lists the known ones; it feeds the "Actívalo" line and `start`.
+- @collective finds directors at run time: any installed `collective-<key>` plugin whose description starts "Director for collective." The `directors` catalog in `policy.json` lists the known ones; it feeds the "Actívalo" line and `setup`.
 - A director that is off: @collective says once how to turn it on (the "Actívalo" line), then does the job with staff and core skills. In Claude Code and Cowork a core hook (`hooks/directors.sh`, on each prompt) tells @collective which catalog directors are on, from `enabledPlugins` in the settings files; it prints nothing on any error. Tested in Code: 11 of 15 runs gave the line (prompt rules alone: 0 of 4). It prints nothing unless a settings file names collective@collective-agent. Chat has no hooks: there only the skill rule applies, untested. Cowork's settings location is not documented; there the hook may stay silent.
 - Each director depends on `collective` only. Claude Code installs core with any director and refuses to disable core while a director is on. Turning drafting off with accounts on is allowed: accounts then drafts under the charter's rules. Chat and Cowork dependency handling is not documented; H's checklist tests it first.
 
@@ -57,13 +57,13 @@ Without Slack, a proposed note travels as pasted text: the employee pastes it to
 
 ## Updates and memory
 
-- **Weekly release.** The merger runs `tend` once a week and merges one diff. Merging sets `released` in `policy.json`. Plugin manifests carry no `version`, so every commit is a new version for Claude. Tested locally on 2026-12-11: with `version` pinned, an update kept the old files; without it, the update brought the new commit.
-- **Auto-update** may be off by default. Each person turns it on once (`docs/admin-setup.md`). If their copy is more than 14 days older than `released`, @collective asks them to sync.
-- **Memory.** Personal notes live in the scribe's memory in Claude Code, and in Claude's own memory in Cowork and chat. They do not sync between surfaces. Shared notes live in `team-playbook/notes/`, each at most 15 lines, with a date and a confirmation count; unconfirmed for 90 days, a note is proposed for retirement.
+- **Weekly merge.** The merger runs `tend` once a week and merges one diff. Plugin manifests carry no `version`, so every commit is a new version for Claude. Tested locally on 2026-12-11: with `version` pinned, an update kept the old files; without it, the update brought the new commit.
+- **Auto-update** ships new versions. It may be off by default: each person turns it on once (`docs/admin-setup.md`).
+- **Memory.** Personal notes live in Claude's own memory: in Claude Code, scoped to the folder you work in; in Cowork and chat, the account memory. They do not sync between surfaces. Shared notes live in `team-playbook/notes/`, each at most 15 lines, with a date and a confirmation count; unconfirmed for 90 days, a note is proposed for retirement.
 
 ## Cost on a $20 plan
 
-Director agents, staff agents and the five specialists each run as a separate Claude session when @collective hands off work, so one question can use several times the usage of a plain answer. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
+Director agents and staff agents each run as a separate Claude session when @collective hands off work, so one question can use several times the usage of a plain answer. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
 
 ## Develop
 

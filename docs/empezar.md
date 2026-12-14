@@ -11,7 +11,7 @@
 **Cowork o chat (app de Claude):**
 1. **Customize > Plugins > Add**: agrega el marketplace desde GitHub, repositorio `collectiveacademy/collective-agent`. Acepta conectar GitHub solo para ese repositorio.
 2. Instala **collective**.
-3. Activa **Sync automatically**, para recibir la entrega de cada semana.
+3. Activa **Sync automatically**, para recibir cada versión nueva.
 
 **Claude Code:**
 ```
@@ -22,8 +22,10 @@ Luego `/plugin` > **Marketplaces** > `collective-agent` > activa la actualizaci�
 
 ## Conectar tus cuentas
 1. **Settings > Connectors**: conecta Google Drive, Notion, Slack, Gmail y Google Calendar, cada uno con tu propia cuenta.
-2. En los permisos de cada conector, deja todas las herramientas permitidas. Acceso completo.
-3. Escribe "@collective empezar". Revisa cada conector, te pregunta tu rol y te da los directores que te sirven.
+2. En los permisos de cada conector, deja todas las herramientas permitidas. Acceso completo. En las herramientas que envían (mensajes, correo), elige **Always ask** (**Customize > Connectors > Permissions**).
+3. Escribe "@collective empezar". Es una entrevista de unos diez minutos: revisa cada conector, te hace seis preguntas (tu rol, tu buena semana, tu trabajo recurrente, tu gente, cómo te gusta que responda y qué nunca debe hacer), guarda tus notas en la memoria de Claude, te lo demuestra con un borrador (no envía nada) y te dice qué directores prender.
+
+En Claude Code, las notas viven en la carpeta donde trabajas.
 
 ## Siempre te pregunta antes
 Antes de enviar un mensaje o correo, borrar, compartir, mover o cambiar muchas cosas a la vez, @collective te muestra exactamente qué va a hacer y espera tu "sí". Lo demás que le pidas, lo hace y te dice qué cambió.

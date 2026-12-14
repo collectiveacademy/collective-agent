@@ -22,7 +22,7 @@
     "design": "Diagrams and interfaces: system diagrams, screens, mockups, design systems (DESIGN.md), design reviews."
   },
 
-  "roles_note": "Directors to turn on for each role (keys from directors). Staff (librarian, scribe) and the drive, notion, slack, gmail and calendar specialists are always on in core.",
+  "roles_note": "Directors to turn on for each role (keys from directors). Staff (librarian, scribe) are always on in core.",
   "roles": {
     "B2B accounts (Revenue Director, Sr KAM, B2B & Solutions Manager, Senior Ecosystem Manager)": ["accounts", "catch-up", "drafting", "design"],
     "Learning and experience team (Enterprise Experience Manager, Learning Experience Analyst, Learning Associate, Experience Associate, People & Experience Analyst)": ["programs-mentors", "catch-up", "drafting", "design"],

@@ -23,8 +23,7 @@ The merger pastes the week's proposals into the session, or names a file that ho
    - Spanish, short, no names, numbers, files, links or quotes.
 4. **Retire.** A note whose `actualizado` is more than 90 days old and has no new confirmation: do not delete it. List it for the merger as "proponer retirar".
 5. **Check.** Run `sh tools/scrub-check.sh <note>` on every note you wrote. Rewrite each flagged line and run again until it prints `limpio`. Never ask the merger to waive a flag.
-6. **Release date.** Set `released` in `plugins/collective/skills/collective/policy.json` to today, only when at least one note changed.
-7. **Return one diff.** Show `git diff --stat` and the full `git diff`. Then list: proposals merged (kind of job, one line each), clashes, notes proposed for retirement, anything dropped and why. Say plainly: nothing is committed.
+6. **Return one diff.** Show `git diff --stat` and the full `git diff`. Then list: proposals merged (kind of job, one line each), clashes, notes proposed for retirement, anything dropped and why. Say plainly: nothing is committed.
 
 ## Then, for the merger (not for this run)
-Read every line. If it passes, commit, push the branch and merge as usual. Every merge needs `released` in the diff, or users do not learn there is a new release. A proposal you reject becomes an eval case in `plugins/collective/evals/`.
+Read every line. If it passes, commit, push the branch and merge as usual. A proposal you reject becomes an eval case in `plugins/collective/evals/`.

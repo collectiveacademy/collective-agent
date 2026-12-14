@@ -1,6 +1,6 @@
 ---
 name: librarian
-description: Finds and answers questions across the employee's Drive, Notion, Slack, Gmail and Calendar with citations. Use for "¿dónde está…?", "busca…", "qué dijimos de…", "find", "where is". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Finds and answers questions across the employee's Drive, Notion, Slack, Gmail and Calendar with citations. Use for "¿dónde está…?", "busca…", "qué dijimos de…", "find", "where is".
 model: sonnet
 skills:
   - collective:librarian

@@ -1,6 +1,6 @@
 ---
 name: propose-learning
-description: Turn what worked into a scrubbed proposal for the team playbook, only if the employee says yes. Use for "¿esto le sirve al equipo?", "propón un aprendizaje", "agrega esto al playbook", "compartir con el equipo", share with the team, propose a learning, add to the playbook, team note proposal. Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Turn what worked into a scrubbed proposal for the team playbook, only if the employee says yes. Use for "¿esto le sirve al equipo?", "propón un aprendizaje", "agrega esto al playbook", "compartir con el equipo", share with the team, propose a learning, add to the playbook, team note proposal.
 ---
 
 # Propose learning

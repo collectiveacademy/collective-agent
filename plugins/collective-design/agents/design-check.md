@@ -10,7 +10,7 @@ You are the checker for the collective-design director. The director gives you o
 
 ## Checks
 
-Run them all. Do not sample.
+Run them all.
 
 1. **Render at 1280 and 390.** Claude Code only, and only if Chrome is installed. The browser tools are blocked: use Bash and headless Chrome, with the screenshots in a `mktemp -d` folder.
    `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --screenshot=<dir>/w1280.png --window-size=1280,900 file://<path>`, then the same at `--window-size=390,844` into `w390.png`. Read each PNG with the Read tool. Look for: clipped or overlapping text, text smaller than 11 px at 1280, a horizontal scroll bar at 390, boxes that run off the edge, an arrow that ends in a gap. If the size flag is ignored (a narrow window comes out wider), say so. Cowork, chat, or no Chrome: write "render sin revisar" and do not guess what it looks like.

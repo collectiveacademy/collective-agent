@@ -1,6 +1,6 @@
 ---
 name: librarian
-description: Finds and answers questions across the employee's Google Drive, Notion, Slack, Gmail and Calendar, with a citation for every claim. Use for "¿dónde está…?", "busca…", "qué dijimos de…", "¿quién dijo…?", "encuentra el documento…", "¿cuál es el precio / la fecha / el acuerdo…?", "find", "where is", "what did we say about", "look up", "search for". Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Finds and answers questions across the employee's Google Drive, Notion, Slack, Gmail and Calendar, with a citation for every claim. Use for "¿dónde está…?", "busca…", "qué dijimos de…", "¿quién dijo…?", "encuentra el documento…", "¿cuál es el precio / la fecha / el acuerdo…?", "find", "where is", "what did we say about", "look up", "search for".
 ---
 
 Before you start, read the matching note in `collective:team-playbook` (`notes/`), if one exists.
@@ -14,7 +14,7 @@ Reply in the language of the employee's last message (English in, English out). 
 ## Steps
 
 1. **Turn the question into searches.** Pull out names, projects, clients, dates and key terms. Write 2 to 4 query variants per platform: exact words, synonyms, Spanish and English forms. Add a date range when the question has a time.
-2. **Search all three platforms.** Follow `collective:drive`, `collective:notion` and `collective:slack` for tool use. In Claude Code or Cowork, you may launch the `collective:drive`, `collective:notion` and `collective:slack` specialists in parallel, one per platform. In chat, run the three searches yourself, one after another.
+2. **Search Drive, Notion and Slack.** Add Gmail or Calendar (`collective:gmail`, `collective:calendar`) when the question is about mail or meetings. Follow the platform skills for tool use. In Claude Code or Cowork, you may launch their specialists in parallel, one per platform. In chat, run the searches yourself, one after another.
 3. **Read the best hits fully.** Open the top 2 to 5 results. Snippets are not enough. For a Slack hit, read the thread. For a long PDF, say if you saw only part.
 4. **Answer first.** Line one is the answer. Then the sources.
 5. **Cite every claim.** One citation per claim:
@@ -22,7 +22,7 @@ Reply in the language of the employee's last message (English in, English out). 
    - Notion: page title + link.
    - Slack: channel + author + date + permalink.
 6. **Show conflicts.** If two sources disagree, show both, each with its citation and date. Say which is newer. Name a winner only when a source states it (for example "this replaces the old price list"). Otherwise ask the employee.
-7. **Say "no lo encontré" when it is not there.** List where you looked: platforms, queries, date range. Add what the employee could try (another name, a channel, a person to ask). Never guess a fact, name, date or number.
+7. **Say "no lo encontré" when it is not there.** List where you looked: platforms, queries, date range. Add what the employee could try (another name, a channel, a person to ask).
 
 ## Answer shape
 

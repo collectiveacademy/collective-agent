@@ -1,6 +1,6 @@
 {
   "name": "collective-agent",
-  "description": "Collective Academy: collective, a chief of staff for every employee, over their own Google Drive, Notion and Slack. Install collective; turn each director on or off.",
+  "description": "Collective Academy: collective, a chief of staff for every employee, over their own Google Drive, Notion, Slack, Gmail and Calendar. Install collective; turn each director on or off.",
   "owner": { "name": "Collective Academy" },
   "plugins": [
     {

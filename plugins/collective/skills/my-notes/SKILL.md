@@ -1,6 +1,6 @@
 ---
 name: my-notes
-description: Keep, show, change, organize and forget the employee's personal notes: preferences, voice, recurring people and projects, how they like answers. Use for "recuerda que", "anota esto", "mis notas", "qué sabes de mí", "olvida eso", "cambia esa nota", remember this, my notes, what do you know about me, forget this, update my preferences, organize my notes. Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Keep, show, change, organize and forget the employee's personal notes: preferences, voice, recurring people and projects, how they like answers. Use for "recuerda que", "anota esto", "mis notas", "qué sabes de mí", "olvida eso", "cambia esa nota", remember this, my notes, what do you know about me, forget this, update my preferences, organize my notes.
 ---
 
 # My notes

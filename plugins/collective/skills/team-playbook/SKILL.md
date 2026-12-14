@@ -1,6 +1,6 @@
 ---
 name: team-playbook
-description: Read the team's shared notes on how a kind of job is done, before starting that job. Use before any job such as a proposal, renewal, session prep, report or follow-up; for "playbook del equipo", "cómo hacemos esto", "notas del equipo", team playbook, how do we usually do this, shared notes. Also when a message begins "@collective" or "@Collective" and asks for this.
+description: Read the team's shared notes on how a kind of job is done, before starting that job. Use before any job such as a proposal, renewal, session prep, report or follow-up; for "playbook del equipo", "cómo hacemos esto", "notas del equipo", team playbook, how do we usually do this, shared notes.
 ---
 
 # Team playbook

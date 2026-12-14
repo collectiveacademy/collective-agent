@@ -31,7 +31,7 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 - **Claude Code**: `claude --agent collective`, or `@agent-collective:collective` in a session.
 - **Cowork and chat**: write "@collective ..." (or "@Collective", or "@collective, ..."). There is no real @-mention of a plugin in Claude: the handle is plain text, and the `collective` skill is written to fire on it. Or run `/collective:collective`. Chat loads skills only; @collective follows them itself.
-- First run: `/collective:start` checks the three connectors and names the directors for the person's role.
+- First run: `/collective:start` checks the five connectors and names the directors for the person's role.
 
 ## Directors: one plugin each
 

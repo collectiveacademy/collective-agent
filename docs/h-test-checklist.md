@@ -28,7 +28,7 @@ Upload is not the marketplace path. The pilot installs from GitHub, which needs 
 ## Upload the rest (5 min)
 
 1. Upload `dist/collective-catch-up.zip` and `dist/collective-drafting.zip`. Upload means no auto-update; that is fine for your own test.
-2. **Settings > Connectors**: Google Drive, Notion and Slack connected with your own logins.
+2. **Settings > Connectors**: Google Drive, Notion, Slack, Gmail and Calendar connected with your own logins.
 3. In each connector's tool permissions, leave every tool allowed (full access; @collective asks before it sends, deletes, shares or moves).
 4. **Settings > Privacy**: **Help improve our AI models** off.
 5. Optional: turn **collective-drafting** off and ask for a draft. Expected: one "Actívalo" line, then the draft anyway.

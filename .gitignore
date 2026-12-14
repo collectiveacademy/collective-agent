@@ -2,3 +2,4 @@
 .worktrees/
 *.zip
 plugins/collective/evals/results/
+trash/

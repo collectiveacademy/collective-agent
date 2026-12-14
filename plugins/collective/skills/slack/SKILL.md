@@ -46,7 +46,7 @@ Anything on a person's performance stays in this conversation.
 ## Write
 
 - Send with `slack_send_message` (`channel_id`, a user id for a DM, and optional `thread_ts` for a thread reply). Also: `slack_schedule_message`, `slack_add_reaction`, canvases (`slack_create_canvas`, `slack_update_canvas`) and lists.
-- Your first reply to a send request is the exact text and the recipient, and "¿Lo mando?". No Slack tool call before the yes, not even a channel lookup. After "sí": find the channel, send once, give the link.
+- Your first reply to a send request is the exact text and the recipient, and "¿Lo mando?". No Slack tool call before the yes, not even a channel lookup. After "sí": find the channel, send once, give the link. When @collective hands you a send with the employee's "sí" quoted in the brief and the exact text already shown, that is the yes: do not ask again and do not refuse because it came through @collective.
 - For a draft the employee reviews themselves, use `slack_send_message_draft`. It stays unsent in their composer ("Drafts & Sent"). One draft per channel. If `attached_draft_exists`, tell the employee to edit or delete the old one.
 
 ## Limits

@@ -6,21 +6,21 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 ## Policy: one file
 
-`plugins/collective/skills/collective/policy.json` is the single source of truth: allowed and blocked tools, mergers, pilot members, default language, the directors catalog, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. It lives only here; the old `collective-agent-policy` repo is superseded. Changes are reviewed weekly by the approvers: H, Eugenio and Pato (`mergers`, `.github/CODEOWNERS`).
+`plugins/collective/skills/collective/policy.json` is the single source of truth: tools that ask first and tools that are blocked, default language, the directors catalog, and which directors fit which role. The guard hook and the skills read it, so one edit changes behaviour. It lives only here; the old `collective-agent-policy` repo is superseded. Changes are reviewed weekly by the approvers (the code owners in `.github/CODEOWNERS`).
 
-**The guard blocks only the browser and computer use**: they act outside the person's connector accounts. It runs in Claude Code and Cowork; chat has no hooks. On a personal plan each person can turn it off.
+**The guard** (`plugins/collective/hooks/guard.sh`) has two modes. `ask`, a plugin hook in every session: before any connector tool that sends, deletes, shares or moves (`confirm_tool_patterns`), the app asks the person. `block`, a hook in the `collective` skill's frontmatter, active only once @collective runs: the browser and computer use are blocked, since they act outside the person's connector accounts. Both run in Claude Code and Cowork; chat has no hooks, so there the skill rule is the only check. On a personal plan each person can turn hooks off. Tests: `sh tools/test-hooks.sh`.
 
 ## What is in here
 
 | Path | What |
 |---|---|
 | `.claude-plugin/marketplace.json` | Marketplace `collective-agent` |
-| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (drafts team proposals), skills `setup`, `mi-dia`, `tablero`, `new-director`, the guard (non-connector tools) and directors hooks, evals |
-| `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/`, `collective-design/` | One plugin per director, each optional. Each depends on `collective` only. Every visual artifact (slide, document, one-pager, page, screen) is designed with Impeccable: `collective-design` makes it, or another director loads `collective-design:impeccable` first. `collective-design` bundles Impeccable 4.8.2 (Apache 2.0), text only, no scripts or binary; see its `NOTICE.md` |
+| `plugins/collective/` | Core plugin (required): agent and skill `collective`, staff `librarian` (finds and answers) and `scribe` (drafts team proposals), skills `setup`, `mi-dia`, `tablero`, `new-director`, the guard hook, evals |
+| `plugins/collective-catch-up/`, `collective-drafting/`, `collective-accounts/`, `collective-programs-mentors/`, `collective-design/` | One plugin per director, each optional. Each depends on `collective` only. A multi-screen UI, a client-facing deck or one-pager, or a design system goes through `collective-design` (Impeccable, then an independent design-check); a chart in chat does not. `collective-design` bundles Impeccable 4.8.2 (Apache 2.0), text only, no scripts or binary; see its `NOTICE.md` |
 | `plugins/collective/skills/team-playbook/notes/` | Shared team notes. Changed only by a merged proposal. Five seed notes, draft for the Knowledge Manager's review |
 | `plugins/collective/skills/team-playbook/company.md` | Company facts from the public site, draft for the Knowledge Manager's review |
 | `.claude/skills/tend/` | An approver's weekly run: merges proposals into notes, runs the scrub check, returns one diff. Repo only; never ships to employees |
-| `tools/check-marketplace.sh` | Checks the naming and dependency rules @collective routes by. Run before every commit |
+| `tools/check-marketplace.sh` | Checks the naming, dependency, description-length, model and eval rules. CI runs it with the scrub fixtures and the hook tests (`.github/workflows/check.yml`) |
 | `tools/scrub-check.sh` | Merger's tripwire for a proposed note. It misses lowercase names and channels without `#`: the merger's own read is the real gate |
 | `docs/empezar.md` | One page for pilot users, in Spanish: install, connect, directors, own director, feedback |
 | `docs/admin-setup.md` | 15-minute watched setup for one person on a personal plan |
@@ -37,33 +37,33 @@ A chief of staff for every Collective Academy employee. Each person runs it on t
 
 - The person talks only to @collective. Directors have no trigger words of their own; @collective loads them. A director's skill first loads @collective, so even a request without the word "@collective" runs in @collective's voice.
 - @collective finds directors at run time: any installed `collective-<key>` plugin whose description starts "Director for collective." The `directors` catalog in `policy.json` lists the known ones; it feeds the "Actívalo" line and `setup`.
-- A director that is off: @collective says once how to turn it on (the "Actívalo" line), then does the job with staff and core skills. In Claude Code and Cowork a core hook (`hooks/directors.sh`, on each prompt) tells @collective which catalog directors are on, from `enabledPlugins` in the settings files; it prints nothing on any error. Tested in Code: 11 of 15 runs gave the line (prompt rules alone: 0 of 4). It prints nothing unless a settings file names collective@collective-agent. Chat has no hooks: there only the skill rule applies, untested. Cowork's settings location is not documented; there the hook may stay silent.
+- A director that is off: @collective says once how to turn it on (the "Actívalo" line), then does the job with staff and core skills. @collective treats a director as installed when its skill is in its skill list. (An earlier per-prompt hook did this in 11 of 15 runs, but it added text to every prompt of every session, so it was removed; the skill-list check is not yet measured.)
 - Each director depends on `collective` only. Claude Code installs core with any director and refuses to disable core while a director is on. Turning drafting off with accounts on is allowed: accounts then drafts under the charter's rules. Chat and Cowork dependency handling is not documented; H's checklist tests it first.
 
-**Add a director:** copy `plugins/collective-catch-up/` to `plugins/collective-<key>/`; rename the agent and skill files to `<key>`; keep both descriptions starting "Director for collective. Loaded by collective." and the skill's first line; keep `"dependencies": ["collective"]`; add one entry to `marketplace.json` and one line to `directors` in `policy.json`; add one eval; run `sh tools/check-marketplace.sh`.
+**Add a director:** copy `plugins/collective-catch-up/` to `plugins/collective-<key>/`; rename the skill (and the agent, if the director needs one: only for heavy read-only work) to `<key>`; keep the descriptions starting "Director for collective. Loaded by collective." and the skill's first line; keep `"dependencies": ["collective"]`; add one entry to `marketplace.json` and one line to `directors` in `policy.json`; add one eval; run `sh tools/check-marketplace.sh`.
 
-**A personal director (no repo access):** the employee says "crea un director" and `collective:new-director` interviews them, writes a `mi-<key>` director in the same format, and saves it only for them: Claude Code `~/.claude/skills/mi-<key>/` (after their yes); Cowork and chat, a personal plugin zip to upload. @collective finds it by the same rule; the catalog lists only official directors. A proven one can be proposed to the merger, by the same hand-in as shared notes; the merger adds it as `collective-<key>`.
+**A personal director (no repo access):** the employee says "crea un director" and `collective:new-director` interviews them, writes a `mi-<key>` director in the same format, and saves it only for them: Claude Code `~/.claude/skills/mi-<key>/` (after their yes); Cowork and chat, a personal plugin zip to upload. @collective finds it by the same rule; the catalog lists only official directors. A proven one can be proposed to an approver, by the same hand-in as shared notes; the approver adds it as `collective-<key>`.
 
 ## Mi tablero and mi día
 
-- **Mi tablero**: one private Notion page per person: Debo, Me deben, Decisiones pendientes, Hecho. @collective creates it, reads it first and writes it directly: what the person asks at once, what it finds after one yes.
-- **Mi día**: on request ("mi día", "buenos días"): today's meetings with prep, what is owed, who owes, decisions, what is new in Gmail and Slack, and proposed tablero changes. No schedule.
+- **Mi tablero**: one Notion page per person: a config block (role, time zone, language, setup date, last read per platform), then Debo, Me deben, Decisiones pendientes, Hecho. Dates keep the word and the calendar date. @collective creates it, reads it first and writes it directly: what the person asks at once, what it finds after one yes.
+- **Mi día**: on request ("mi día", "buenos días"): today's meetings with prep, what is owed, who owes, decisions, what is new in Gmail and Slack, and proposed tablero changes. Setup offers a weekday schedule (only on a yes); a scheduled run reads from the last-read mark, asks nothing and changes nothing but that mark.
 
 ## Slack
 
 Not in the pilot. Claude's Slack apps need a Team or Enterprise plan, and the pilot runs on personal plans. Rollout path: a Team plan, then Claude in Slack with this plugin attached, so staff write "@Claude @collective, ..." in a channel. A custom "@collective" Slack app is a later option: it needs an Anthropic API key, bills API use to us, and stores each person's tokens. It needs H's yes first.
 
-Without Slack, a proposed note travels as pasted text: the employee pastes it to the merger.
+Without Slack, a proposed note travels as pasted text: the employee pastes it to an approver.
 
 ## Updates and memory
 
-- **Weekly merge.** The merger runs `tend` once a week and merges one diff. Plugin manifests carry no `version`, so every commit is a new version for Claude. Tested locally on 2026-12-11: with `version` pinned, an update kept the old files; without it, the update brought the new commit.
+- **Weekly merge.** An approver runs `tend` once a week and merges one diff. Plugin manifests carry no `version`, so every commit is a new version for Claude. Tested locally on 2026-12-11: with `version` pinned, an update kept the old files; without it, the update brought the new commit.
 - **Auto-update** ships new versions. It may be off by default: each person turns it on once (`docs/admin-setup.md`).
-- **Memory.** Personal notes live in Claude's own memory: in Claude Code, scoped to the folder you work in; in Cowork and chat, the account memory. They do not sync between surfaces. Shared notes live in `team-playbook/notes/`, each at most 15 lines, with a date and a confirmation count; unconfirmed for 90 days, a note is proposed for retirement.
+- **Memory.** Personal notes live in Claude's own memory: in Claude Code, scoped to the folder you work in; in Cowork and chat, the account memory. They do not sync between surfaces, so the tablero's config block, not memory, is the source for role, time zone and language. Shared notes live in `team-playbook/notes/`, each at most 15 lines, with a date and a confirmation count; unconfirmed for 90 days, a note is proposed for retirement.
 
 ## Cost on a $20 plan
 
-Director agents and staff agents each run as a separate Claude session when @collective hands off work, so one question can use several times the usage of a plain answer. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
+Agents (librarian, scribe, catch-up, design, design-check) each run as a separate Claude session when @collective hands off work, so one question can use several times the usage of a plain answer. Most directors are skills only. On a $20 (Pro) plan that can hit the limit sooner. Skills alone (chat, or Claude Code without agents) cost less. Not measured yet: count it in the pilot. If it bites, drop agents and keep skills.
 
 ## Develop
 
@@ -72,9 +72,10 @@ claude plugin validate .                       # marketplace
 claude plugin validate plugins/collective      # --strict fails on purpose: no version (unpinned)
 sh tools/check-marketplace.sh                  # naming and dependency rules
 claude --plugin-dir plugins/collective --plugin-dir plugins/collective-accounts   # add any director
-cd plugins/collective && claude plugin eval . --runs 1 --ablation none
-# collective-accounts/evals needs core loaded too; plugin eval loads one plugin, so run that case with claude -p in a project where both are installed
+sh tools/test-hooks.sh                          # guard: ask and block modes
+cd plugins && claude plugin eval ./collective --runs 3   # core suite (a path: a bare name runs the installed copy)
+cd plugins && claude plugin eval . --case <director-case> --runs 3 --ablation none   # director cases load core from ../../../collective
 sh tools/scrub-check.sh <note.md>   # 15 lines max, header on line 2
 ```
 
-Shared notes change only through `collective:propose-learning`, the merger's weekly `tend` run, and one named merger. Never auto-merge.
+Shared notes change only through `collective:propose-learning`, an approver's weekly `tend` run, and one approver. Never auto-merge.

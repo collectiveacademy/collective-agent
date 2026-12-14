@@ -301,7 +301,7 @@ Paso 5. Para cerrar, dime que abra una conversación nueva y escriba: @collectiv
               <dt>Juntas</dt>
               <dd><span>10:00 · Revisión semanal. Relee los acuerdos de la última <i class="src">Notion</i></span><span>12:30 · Llamada de renovación. Último hilo con ellos <i class="src">Gmail</i></span></dd>
               <dt>Debo</dt>
-              <dd>Temario revisado · para el equipo de programas · viernes <i class="src">Slack</i></dd>
+              <dd>Temario revisado · para el equipo de programas · viernes (2026-12-18, dicho el 2026-12-14) <i class="src">Slack</i></dd>
               <dt>Me deben</dt>
               <dd>Lista de mentores confirmados · experiencia <i class="src">Tablero</i></dd>
               <dt>Decisiones</dt>
@@ -333,7 +333,7 @@ Paso 5. Para cerrar, dime que abra una conversación nueva y escriba: @collectiv
     <div class="head" style="margin:0">
       <h2>Siempre te pregunta antes.</h2>
       <p class="verbs" aria-label="Antes de enviar, borrar, compartir o mover"><span>Enviar.</span><span>Borrar.</span><span>Compartir.</span><span>Mover.</span></p>
-      <p class="col mut">Antes de cualquiera de estas, o de cambiar muchas cosas a la vez, @collective te muestra exactamente qué va a hacer y espera tu «sí». Lo demás que le pidas lo hace, y te dice qué cambió.</p>
+      <p class="col mut">Antes de cualquiera de estas, o de cambiar muchas cosas a la vez, @collective te muestra exactamente qué va a hacer y espera tu «sí». Lo demás que le pidas lo hace, y te dice qué cambió. En Claude Code y Cowork, además, la app te pregunta antes de cada herramienta de un conector que envía, borra, comparte o mueve; en el chat no hay ese filtro, y tu <strong>Always ask</strong> es el respaldo.</p>
     </div>
     <figure class="frame confirm" aria-label="Ejemplo de confirmación antes de enviar">
       <div class="frame-top"><span>Claude · @collective</span><span class="tag">Ejemplo</span></div>
@@ -361,7 +361,7 @@ Paso 5. Para cerrar, dime que abra una conversación nueva y escriba: @collectiv
     </div>
     <div class="needs">
       <div><h3>Claude Pro o Max</h3><p>Con la app de escritorio (Cowork) o Claude Code.</p></div>
-      <div><h3>15 minutos con Eugenio</h3><p>Para configurarlo juntos.</p></div>
+      <div><h3>15 minutos con tu contacto del piloto</h3><p>Para configurarlo juntos.</p></div>
     </div>
   </div>
 </section>
@@ -391,17 +391,17 @@ claude plugin install collective@collective-agent</div>
       </div></li>
       <li><div class="body">
         <h3>Conecta tus cinco cuentas.</h3>
-        <p>En <span class="path">Settings › Connectors</span>, conecta Google Drive, Notion, Slack, Gmail y Google Calendar, cada uno con tu propia cuenta. En los permisos de cada conector, deja todas las herramientas permitidas. <strong>Acceso completo.</strong> En las herramientas que envían (mensajes, correo), elige <strong>Always ask</strong> en <span class="path">Customize › Connectors › Permissions</span>.</p>
+        <p>En <span class="path">Settings › Connectors</span>, conecta Google Drive, Notion, Slack, Gmail y Google Calendar, cada uno con tu propia cuenta. En los permisos de cada conector, deja todas las herramientas permitidas. <strong>Acceso completo.</strong> En las herramientas que envían (mensajes, correo), elige <strong>Always ask</strong> en <span class="path">Customize › Connectors › Permissions</span>: en el chat es tu respaldo.</p>
       </div></li>
       <li><div class="body">
         <h3>Arranca.</h3>
         <p class="say"><span class="mention">@collective</span> empezar</p>
-        <p>Es una entrevista de unos diez minutos: revisa cada conector, te hace seis preguntas, guarda tus notas en la memoria de Claude, te lo demuestra con un borrador (no envía nada) y te dice qué directores prender. En Claude Code, las notas viven en la carpeta donde trabajas.</p>
+        <p>Es una entrevista de unos diez minutos: revisa cada conector (también Docs, Sheets y Slides), te hace seis preguntas y tu zona horaria, guarda tus notas en la memoria de Claude y una configuración en tu tablero, te lo demuestra con un borrador (no envía nada), te dice qué directores prender y te ofrece, solo si dices que sí, tu día cada mañana entre semana. En Claude Code, las notas viven en la carpeta donde trabajas.</p>
       </div></li>
       <li><div class="body">
         <h3>Úsalo cada día.</h3>
         <p class="say"><span class="mention">@collective</span> mi día</p>
-        <p>Cada mañana, o con un «buenos días». Durante el día, pídele lo que necesites.</p>
+        <p>Cuando lo pidas, o con un «buenos días»; si lo activaste, también cada mañana entre semana. Durante el día, pídele lo que necesites.</p>
       </div></li>
     </ol>
   </div>
@@ -435,7 +435,7 @@ claude plugin install collective@collective-agent</div>
       <div class="frame-top"><span>Notion · privada</span><span class="tag">Ejemplo</span></div>
       <div class="page">
         <h3>Mi tablero</h3>
-        <div><h4>Debo</h4><ul><li>Temario revisado · para programas · viernes</li><li>Responder a la propuesta · Gmail</li></ul></div>
+        <div><h4>Debo</h4><ul><li>Temario revisado · para programas · viernes (2026-12-18, dicho el 2026-12-14)</li><li>Responder a la propuesta · Gmail</li></ul></div>
         <div><h4>Me deben</h4><ul><li>Lista de mentores confirmados · experiencia</li></ul></div>
         <div><h4>Decisiones pendientes</h4><ul><li>Fecha del siguiente cohorte · decides tú</li></ul></div>
         <div><h4>Hecho (últimos 14 días)</h4><ul><li class="done">Agenda de la revisión semanal</li></ul></div>
@@ -456,7 +456,7 @@ claude plugin install collective@collective-agent</div>
       <div><b>Redactar</b><p>Correos, mensajes y documentos. <code>collective-drafting</code></p></div>
       <div><b>Cuentas B2B</b><p>Briefs, propuestas y renovaciones. <code>collective-accounts</code></p></div>
       <div><b>Programas y mentores</b><p>Equipo de experiencia: preparar mentores y sesiones. <code>collective-programs-mentors</code></p></div>
-      <div><b>Diseño</b><p>Diagramas, pantallas, maquetas, diapositivas y documentos con diseño (con Impeccable). <code>collective-design</code></p></div>
+      <div><b>Diseño</b><p>Diagramas, pantallas, maquetas, diapositivas y documentos con diseño (Impeccable para lo que va a un cliente). <code>collective-design</code></p></div>
     </div>
     <div class="how">
       <div>
@@ -505,7 +505,7 @@ claude plugin install collective@collective-agent</div>
   <div class="wrap">
     <div class="head center">
       <h2>Cuéntanos qué pasó.</h2>
-      <p class="lede">Escríbele a H o a Eugenio: qué pediste, qué hizo y qué esperabas.</p>
+      <p class="lede">Escríbele a tu contacto del piloto: qué pediste, qué hizo y qué esperabas.</p>
     </div>
   </div>
 </section>
@@ -513,7 +513,7 @@ claude plugin install collective@collective-agent</div>
 </main>
 
 <footer>
-  <div class="wrap"><span>@collective · Collective Academy</span><span>Piloto: H, Pato, Eugenio y Alex.</span></div>
+  <div class="wrap"><span>@collective · Collective Academy</span><span>Piloto de Collective Academy.</span></div>
 </footer>
 
 <script>

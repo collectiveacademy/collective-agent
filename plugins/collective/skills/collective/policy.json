@@ -1,21 +1,20 @@
 {
-  "about": "Single source of truth for collective. The guard hook and every skill read this file. One list per line: the guard reads it with sed. Every change is reviewed weekly by the approvers (mergers; see CODEOWNERS). This repo is the only copy: the old collective-agent-policy repo is superseded. On personal plans each person can turn the hook off.",
+  "about": "Single source of truth for collective. The guard hook and every skill read this file. One list per line: the guard reads it with sed. Every change is reviewed weekly by the approvers (the code owners in CODEOWNERS). This repo is the only copy: the old collective-agent-policy repo is superseded. On personal plans each person can turn hooks off.",
   "version": "1",
-  "mergers": ["H (hjbarraza)", "Eugenio Elizondo (head of tech)", "Pato Bichara (CEO)"],
-  "mergers_note": "The approvers. Any one of them runs tend and merges the weekly release; all three review changes to this file and the hooks.",
-  "pilot_members": ["H (hjbarraza)", "Pato Bichara (CEO)", "Eugenio Elizondo (head of tech)", "Alex Villalobos (Revenue Director)"],
+  "mergers_note": "The approvers are the code owners in .github/CODEOWNERS. Any one of them runs tend and merges the weekly release; all of them review changes to this file and the hooks.",
   "default_language": "es-MX",
   "language_rule": "Reply in the language of the employee's last message. Only when unclear: Mexican Spanish, tu.",
   "mode": "full",
-  "mode_note": "H, 2026-12-11: \"@collective uses full connectors for all it touches. Drive. Slack. Notion. Etc\". Every connector tool is open: Drive, Docs, Sheets, Slides, Notion, Slack (send too), Gmail (send too), Calendar, and Rams (design review) where the employee has connected it on their own account. The one check lives in the skills and charter, not the guard: before a send, delete, share, move or a change across many items, collective shows exactly what it will do and waits for the employee's yes.",
+  "mode_note": "H, 2026-12-11: \"@collective uses full connectors for all it touches. Drive. Slack. Notion. Etc\". Every connector tool is open: Drive, Docs, Sheets, Slides, Notion, Slack (send too), Gmail (send too), Calendar, and Rams (design review) where the employee has connected it on their own account. Before a send, delete, share, move or a change across many items, collective shows exactly what it will do and waits for the employee's yes. In Claude Code and Cowork the guard hook (ask mode) also makes the app ask before every tool whose name ends with one of confirm_tool_patterns (the connectors' send, delete, share and move tools), in every session. Chat has no hooks: there the skill rule is the only check.",
+  "confirm_tool_patterns": ["__send_message", "__slack_send_message", "__slack_schedule_message", "__reply", "__forward", "__share_file", "__trash_file", "__trash_message", "__trash_thread", "__create_event", "__update_event", "__delete_event", "__respond_to_event", "__notion-delete-pages", "__notion-delete-databases", "__notion-delete-comment", "__notion-move-pages"],
 
-  "blocked_note": "Still blocked, in Code and Cowork: the browser and computer use. They act outside the connector accounts. WebFetch and the synced Drive folder are open (H, 2026-12-11).",
+  "blocked_note": "Blocked while collective runs (hook in the collective skill), in Code and Cowork: the browser and computer use. They act outside the connector accounts. WebFetch and the synced Drive folder are open (H, 2026-12-11). Headless Chrome via Bash is allowed only to render a local file (file://) for a screenshot, never a web address.",
   "blocked_tool_patterns": ["claude-in-chrome__", "Claude_Browser__", "computer-use__", "remote-devices__computer_"],
 
 
-  "directors_note": "Catalog of directors, one line each: key, then what it does. Each key is plugin collective-<key>, with skill and agent collective-<key>:<key>. Routing is open: collective uses any installed plugin named collective-* whose description starts 'Director for collective.', listed here or not. The catalog lists official directors only; personal ones (mi-<key>, made with new-director) are found by the same rule. It serves the 'Actívalo' line and start. Adding a director: one line here.",
+  "directors_note": "Catalog of directors, one line each: key, then what it does. Each key is plugin collective-<key>, with skill collective-<key>:<key> (and an agent of the same name only for heavy read-only work). Routing is open: collective uses any installed plugin named collective-* whose description starts 'Director for collective.', listed here or not. The catalog lists official directors only; personal ones (mi-<key>, made with new-director) are found by the same rule. It serves the 'Actívalo' line and setup. Adding a director: one line here.",
   "directors": {
-    "catch-up": "What the employee missed and what they owe since a date, from Slack, Notion and Drive.",
+    "catch-up": "What the employee missed and what they owe since a date, from Drive, Notion, Slack, Gmail and Calendar.",
     "drafting": "Emails, Slack messages, proposals and documents for the employee to send.",
     "accounts": "B2B accounts: account brief, proposal and renewal prep, partner brief.",
     "programs-mentors": "Mentor briefing pack, session run-sheet, post-session report, mentor feedback.",

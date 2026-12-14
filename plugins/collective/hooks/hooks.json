@@ -6,17 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.sh\" mcp"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/directors.sh\""
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.sh\" ask"
           }
         ]
       }

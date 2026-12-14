@@ -1,5 +1,5 @@
 .DS_Store
 .worktrees/
 *.zip
-plugins/collective/evals/results/
+**/evals/results/
 trash/

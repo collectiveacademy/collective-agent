@@ -8,6 +8,8 @@ This folder is Impeccable 4.8.2 by Paul Bakaus, from https://github.com/pbakaus/
 2. `SKILL.md` frontmatter `description` changed so the skill loads only through the `collective-design` director, not on its own.
 3. `SKILL.md`: one paragraph added after the frontmatter saying the launcher is not bundled and every step that needs it takes the "Launcher unavailable" path.
 
+4. Unused references removed (native iOS/Android, live and generate, hooks, doctor, routing, craft alias, manual-edit-applier) and the links to them in the remaining files.
+
 Nothing else is changed.
 
 ## Upstream notices (copied from upstream NOTICE.md)

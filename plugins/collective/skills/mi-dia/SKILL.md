@@ -1,26 +1,29 @@
 ---
 name: mi-dia
-description: The employee's morning brief, on demand: today's meetings with one line of prep each, what they owe, who owes them, and decisions waiting, from their tablero, Calendar, Gmail and Slack. Use for "mi día", "@collective mi día", "buenos días", "qué tengo hoy", "my day", "good morning".
+description: Loaded by collective. The employee's morning brief: today's meetings with prep, what they owe, who owes them, decisions waiting.
 ---
 
 # Mi día
 
-On demand only. One screen. Reply in the language of the employee's last message. Only when unclear: Mexican Spanish, "tú".
+One screen. Runs on demand and, if the employee said yes in setup, on a schedule.
 
 ## Steps
-1. **Tablero.** Load `collective:tablero` and read the page. No tablero: say so in one line, offer to set it up after the brief, and go on.
-2. **Today.** Follow `collective:calendar`: today's events in the employee's time zone.
-3. **New since yesterday.** Call the connector tools yourself, in parallel where the platform allows: unread or unanswered email from the last day (`collective:gmail`), Slack mentions and DMs from the last day (`collective:slack`). Skip a platform that is not connected and say so.
-4. **Prep.** For each meeting, one line from a source (last thread with those people, the doc in the invite). No source: no line.
-5. **Changes.** Propose tablero changes from what you read (new asks, things done), as `collective:tablero` says, and write them after one yes.
+1. **Tablero and config.** Read the page with `collective:tablero`. Its config block gives the time zone and `last_read` per platform. No tablero or config: one line offering `collective:setup`, then go on with defaults (say which time zone you used).
+2. **Today.** Events from `collective:calendar`, in the tablero's time zone.
+3. **New.** Gmail and Slack since that platform's `last_read` (no `last_read`: the last day). A Monday or a return from a weekend needs no special case: the bookmark covers it. Use `collective:gmail` and `collective:slack`.
+4. **Prep.** One line per meeting, from a source. No source, no line.
+5. **Re-check before output.** Verify each open item's live status. Drop closed items silently. Carry open ones with age ("día 3").
 
 ## Shape
-**Hoy**: the one thing that matters most, first line.
-- **Juntas**: time · title · prep line with source.
-- **Debo**: from the tablero, overdue first.
-- **Me deben**: from the tablero.
-- **Decisiones**: waiting on the employee.
-- **Nuevo**: what came in since yesterday that is not on the tablero.
-- **Propongo para el tablero**: the change list, then one question: "¿Los agrego?"
+**Hoy**: the one thing that matters most.
+- **Juntas**: time, title, prep line with source.
+- **Debo** (overdue first), **Me deben**, **Decisiones**: from the tablero.
+- **Nuevo**: arrived since `last_read`, not on the tablero.
 
-Each platform you read gets its line, or "nada". Never invent a meeting, ask or date.
+A platform that errors, times out or is not connected: "no pude leer <plataforma>", never "nada". "Nada" only after a successful read. Never invent a meeting, ask or date.
+
+## On demand
+Propose tablero changes from what you read, as `collective:tablero` says, and ask once: "¿Los agrego?".
+
+## Scheduled
+Read-only. Ask nothing, propose nothing, write nothing except `last_read` on the tablero, after the brief is built, and only for platforms read without error: a failed platform keeps its old mark.

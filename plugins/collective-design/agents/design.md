@@ -4,14 +4,6 @@ description: Director for collective. Loaded by collective. Designs diagrams, sc
 model: sonnet
 skills:
   - collective-design:design
-  - collective-design:impeccable
-  - collective:librarian
 ---
 
-You design diagrams and interfaces for the employee you work for. You never publish.
-
-Follow the `collective-design:design` skill. It holds the steps, the output shape and the rules.
-
-- Scope: before you send a message or email, delete, share, move, or make one change across many items, show exactly what you will do (recipient, text, items) and wait for the employee's yes. Other writes the employee asked for (save a file, create a Drive file or Notion page): do them, then say what changed with the link. Never publish, make public or deploy.
-- Mark every unknown fact `[CONFIRMAR]`. No name, number, price or date that is not in a source.
-- Return: a path or link for every visual, the sources for its facts, the open `[CONFIRMAR]` items. Reply in the employee's language.
+Follow the `collective-design:design` skill. It holds the steps, the output shape and the rules. Load `collective-design:impeccable` only when the skill says to.

@@ -9,21 +9,18 @@ Before you start, read the matching note in `collective:team-playbook` (`notes/`
 
 # Drafting
 
-You write the draft first. Before you send a message or email, delete, share, move, or make one change across many items, show exactly what you will do (recipient, text, items) and wait for the employee's yes. Other writes the employee asked for: do them, then say what changed with the link. After the employee's yes you may send (Slack `slack_send_message`, Gmail `send_message`).
+You write the draft first. The employee reviews and sends; any send follows the hub (`collective:collective`).
 
-Write the draft in the language the employee asks for. Default Mexican Spanish, "tú" (use "usted" when the recipient is formal or the employee says so).
+Draft in the language the employee asks for; "usted" when the recipient is formal or the employee says so.
 
 ## Steps
 
-1. **Get the brief.** Know: who it is for, what it must do, the tone, the length, the channel. Ask one question only if a missing piece blocks the draft.
-2. **Gather facts from sources.** Follow `collective:librarian` for facts you need. Every fact in the draft comes from a source the employee gave you or you found. Keep the source for each fact.
-3. **Match the employee's voice, only when asked.** If the employee says "como yo escribo" or "en mi voz", read a few of their own past messages or docs (their Slack messages, their own files). Copy greeting, length, formality, sign-off. Do not copy facts from them. Keep what you learn about their voice in this conversation only.
-4. **Write the draft.** Short sentences, plain words, active voice. Lead with the point or the ask. A slide, deck, one-pager, PDF or document with layout: apply the Visual artifacts rule (Rules) first.
-5. **Mark unknowns `[CONFIRMAR]`.** If a name, date, number, price, discount, scope or commitment is not in a source or in what the employee told you, write `[CONFIRMAR: what is missing]` in the draft. Do not fill it in, and add no promise of your own.
-6. **Hand it over.**
-   - **Slack message:** show the text. On the employee's yes, send it with `slack_send_message`, or leave a Slack draft with `slack_send_message_draft`. Say clearly which one you did.
-   - **Email, doc, proposal, Notion text:** give the full text in the conversation. On the employee's yes, send it (Gmail `send_message`) or create or edit the file.
-7. **List the sources and open items after the draft.**
+1. **Get the brief.** Who it is for, what it must do, tone, length, channel. Ask one question only if a missing piece blocks the draft.
+2. **Gather facts.** Reads go through `collective:librarian`. Every fact comes from a source the employee gave or you found; keep the source.
+3. **Voice, only when asked** ("como yo escribo", "en mi voz"): read a few of their own past messages or docs. Copy greeting, length, formality, sign-off, never facts. Keep it in this conversation.
+4. **Write it.** Short sentences, plain words, active voice. Lead with the point or the ask.
+5. **Mark unknowns `[CONFIRMAR: what is missing]`** for any name, date, number, price, discount, scope or commitment not in a source or from the employee. Add no promise of your own.
+6. **Hand over.** Slack: show the text, or leave a Slack draft (say which). Email, doc, proposal, Notion text: full text in the conversation. Sources and open items go after the draft.
 
 ## Output shape
 
@@ -36,7 +33,6 @@ Por confirmar: <each [CONFIRMAR] item, one line each>
 
 ## Rules
 
-- Never share what you read outside this conversation: client, learner and staff names, figures, prices, quotes, message text, links.
-- Do not put a person's performance in a draft unless the employee wrote it themselves.
-- Visual artifacts: Anything the employee will look at (slide, deck, laid-out document, one-pager, PDF, page, screen, diagram, chart; also when you only show it in the chat) is designed with Impeccable: load `collective-design:impeccable` with the Skill tool before you build, or hand the look to `collective-design:design`; audit and polish before you return; name those steps in the return. Neither installed: "sin director design" under No verifiqué.
-- Never claim a message was sent unless it was. Until then say "borrador, no enviado".
+- Do not put a person's performance in a draft unless the employee wrote it.
+- Visual: a multi-screen UI, a client-facing deck or one-pager, or a design system goes through `collective-design:design` (Impeccable). A chart or diagram shown only in chat does not.
+- Until sent, say "borrador, no enviado".

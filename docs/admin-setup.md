@@ -1,13 +1,12 @@
 # Setup for one person on a personal plan (15 minutes, watched)
 
-For pilot members on their own Claude Pro or Max plan. There is no admin console, so nobody can force this from the outside. H or Eugenio sits with the person and watches each step. The person clicks; nobody else types their passwords.
+For pilot members on their own Claude Pro or Max plan. There is no admin console, so nobody can force this from the outside. Someone from the pilot team sits with the person and watches each step. The person clicks; nobody else types their passwords.
 
-@collective has full use of each connector it touches (H, 2026-12-11). No connector tool is set to Blocked. The one check is in @collective itself: before a send, delete, share, move or a change across many items, it shows what it will do and waits for the person's yes.
+@collective has full use of each connector it touches. No connector tool is set to Blocked. Two checks: @collective itself shows what it will do and waits for the person's yes before a send, delete, share, move or a change across many items; and in Claude Code and Cowork the app also asks before each connector tool that does one of those (guard hook, `ask` mode).
 
 ## Before the session (the person who runs it)
 
 - They have the Claude desktop app installed and signed in to their own account.
-- They are in `pilot_members` in `policy.json`. If not, stop: add them first (H, Pato or Eugenio).
 
 ## 1. Install collective from the one repository, auto-update on (4 min)
 
@@ -20,15 +19,15 @@ Claude Code only (if they use it): `claude plugin marketplace add collectiveacad
 
 ## 2. Connect their own accounts (3 min)
 
-In **Settings > Connectors**, connect **Google Drive**, **Notion**, **Slack**, **Gmail** and **Google Calendar**, each with their own login. @collective then sees only what they can see.
+In **Settings > Connectors**, connect **Google Drive**, **Notion**, **Slack**, **Gmail** and **Google Calendar**, each with their own login. @collective then sees only what they can see. Setup ("@collective empezar") also checks the Docs, Sheets and Slides connectors, which are separate from Drive.
 
-The Slack connector's docs list it for Team and Enterprise plans only. If Slack does not connect on a personal plan, write it down: that is the trigger to take the Team plan to Pato.
+The Slack connector's docs list it for Team and Enterprise plans only. If Slack does not connect on a personal plan, write it down: that is the trigger to take the Team plan to the technology team.
 
 ## 3. Full access, in their own settings (2 min)
 
 1. In **Settings > Connectors**, open each connector's tool permissions (Drive, Notion, Slack, Gmail, Calendar).
 2. Leave every tool allowed. Block none.
-3. For each tool that sends (Slack send, Gmail send, Calendar invite), set it to **Always ask**: **Customize > Connectors > Permissions**. Claude then asks each time, on top of the ask written in @collective. It is slower and safer. @collective asks first anyway before a send, delete, share or move.
+3. For each tool that sends (Slack send, Gmail send, Calendar invite), set it to **Always ask**: **Customize > Connectors > Permissions**. Claude then asks each time, on top of the ask written in @collective. In chat, which has no hooks, this is the backstop: the skill's ask is the only other check there. It is slower and safer.
 
 ## 4. Try one send. It must ask first (2 min)
 
@@ -50,11 +49,14 @@ Collective work holds client and staff data, so it stays off for every pilot mem
 
 ## 6. Done
 
-Write down for each person: date, plan (Pro or Max), Slack connected (yes or no), asked before sending in Cowork (yes or no), in chat (yes or no), training setting off (yes or no). That record is the pilot's evidence for Pato.
+Write down for each person: date, plan (Pro or Max), Slack connected (yes or no), asked before sending in Cowork (yes or no), in chat (yes or no), training setting off (yes or no). That record is the pilot's evidence for the technology team.
 
-## Tell the person: what the hook blocks (browser only)
+## Tell the person: what the guard does
 
-The guard is a plugin hook. It runs in Claude Code and Cowork, in all of the person's sessions while collective is installed. It blocks no connector tool. It blocks only the browser and computer-use tools, which act outside the connector accounts. Chat ignores hooks.
+The guard is a hook with two modes. It runs in Claude Code and Cowork; chat ignores hooks.
+
+- `ask`: the plugin hook, in every session while collective is installed. The app asks before each connector tool that sends, deletes, shares or moves.
+- `block`: in the collective skill, only while @collective runs. It blocks the browser and computer-use tools, which act outside the connector accounts.
 
 Say this plainly at setup. A person who finds the hook in the way can turn the plugin off on a personal plan. Write down who does, and why.
 

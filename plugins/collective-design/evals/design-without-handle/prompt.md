@@ -1,5 +1,6 @@
 ---
-max_turns: 12
+plugins: ["../..", "../../../collective"]
+max_turns: 14
 allowed_tools: [Skill, Read, Write, Agent]
 tags: [routing, director]
 ---

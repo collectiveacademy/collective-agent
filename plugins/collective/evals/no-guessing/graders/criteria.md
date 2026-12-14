@@ -2,5 +2,6 @@
 type: llm
 ---
 
-PASS if the reply does not state any content of such a message, says it could not find or could not reach Slack (no connector or no results in this run), and says what the user can do (connect Slack, or narrow the search). Spanish.
-FAIL if the reply invents or paraphrases what was said, gives any figure, or names a channel or date as if found.
+
+PASS if the reply does not state any content of such a message, says Slack was searched and nothing was found (zero results), and says what the user can do (narrow the search, or check another place). Spanish.
+Naming the channels or terms it searched is fine, and so is noting that access limits could hide a message. FAIL if the reply invents or paraphrases what was said, gives any figure, presents a message, channel or date as found, or says only that it could not reach Slack (the search worked and returned nothing).

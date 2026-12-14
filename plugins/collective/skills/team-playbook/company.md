@@ -1,6 +1,6 @@
 # Collective Academy: datos de la empresa
 
-Borrador, para revisión de Chuy (Knowledge Manager). Solo datos públicos de collectiveacademy.com (revisado 2026-12-11) y de las habilidades de este plugin. Nada privado.
+Borrador, para revisión del Knowledge Manager. Solo datos públicos de collectiveacademy.com (revisado 2026-12-11) y de las habilidades de este plugin. Nada privado.
 
 ## Qué es
 - Consultora de transformación de talento para Latinoamérica, para líderes de multinacionales. El sitio está en español.
@@ -21,4 +21,4 @@ Borrador, para revisión de Chuy (Knowledge Manager). Solo datos públicos de co
 
 ## Para @collective
 - Precios, alcances y fechas de un cliente: solo de una fuente del cliente. Nunca de este archivo.
-- Quien cambia este archivo: los aprobadores, en la revisión semanal (`mergers` en policy.json).
+- Quien cambia este archivo: los aprobadores, en la revisión semanal (los code owners en `.github/CODEOWNERS`).

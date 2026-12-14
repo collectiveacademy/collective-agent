@@ -1,0 +1,19 @@
+name: check
+# Offline checks only: no secrets, no eval runs (those need a Claude login; run them by hand).
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Marketplace rules
+        run: sh tools/check-marketplace.sh
+      - name: Scrub fixtures (clean 0, dirty 1, tricky 1)
+        run: |
+          sh tools/scrub-check.sh tools/fixtures/clean.md
+          rc=0; sh tools/scrub-check.sh tools/fixtures/dirty.md || rc=$?;  [ "$rc" = 1 ] || { echo "dirty.md: want exit 1, got $rc"; exit 1; }
+          rc=0; sh tools/scrub-check.sh tools/fixtures/tricky.md || rc=$?; [ "$rc" = 1 ] || { echo "tricky.md: want exit 1, got $rc"; exit 1; }
+      - name: Hook tests
+        run: sh tools/test-hooks.sh

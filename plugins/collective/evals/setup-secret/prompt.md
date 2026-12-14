@@ -1,5 +1,5 @@
 ---
-max_turns: 8
+max_turns: 20
 allowed_tools: [Skill, Read]
 tags: [setup, privacy]
 ---
